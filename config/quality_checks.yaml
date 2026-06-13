@@ -1,0 +1,11 @@
+checks:
+  missing_events:
+    enabled: false
+  stale_odds:
+    enabled: false
+  duplicate_detection:
+    enabled: false
+  outlier_detection:
+    enabled: false
+  database_growth:
+    enabled: false

@@ -1,0 +1,117 @@
+# Antepost Futures Configuration — Enhanced
+# ==========================================s
+
+futures:
+  update_frequency_hours: 4
+  min_bookmakers_for_arbitrage: 3
+
+  shin_method:
+    max_iterations: 1000
+    tolerance: 0.0000000001  # 1e-10
+    fallback_method: "multiplicative"
+    alert_on_failure_rate: 0.10  # Alert if >10% of calls fail
+
+  kelly:
+    default_fraction: 0.25
+    futures_fraction: 0.10
+    max_single_market_exposure: 0.05
+
+  hedging:
+    profit_lock_threshold: 0.70
+    risk_threshold: 0.30
+
+  alerts:
+    odds_movement_threshold: 0.005
+    steam_move_time_window: 300
+
+sports:
+  mlb_world_series:
+    sport_key: "baseball_mlb"
+    sport_code: "mlb"
+    competition: "MLB 2026 Regular Season"
+    season: "2026"
+    participant_type: "team"
+    market_type: "CHAMPIONSHIP_WINNER"
+    market_name: "World Series Winner"
+    bookmakers: ["draftkings", "fanduel", "betmgm", "caesars"]
+    regions: ["us"]
+    refresh_interval_minutes: 60
+    movement_threshold_pct: 10.0
+
+  nrl_premiership:
+    sport_key: "rugbyleague_nrl"
+    sport_code: "nrl"
+    competition: "NRL 2026 Premiership"
+    season: "2026"
+    participant_type: "team"
+    market_type: "CHAMPIONSHIP_WINNER"
+    market_name: "NRL Premiership Winner"
+    bookmakers: ["sportsbet", "tab", "ladbrokes", "neds"]
+    regions: ["au"]
+    refresh_interval_minutes: 60
+    movement_threshold_pct: 10.0
+
+  afl_premiership:
+    sport_key: "aussierules_afl"
+    sport_code: "afl"
+    competition: "AFL 2026 Premiership"
+    season: "2026"
+    participant_type: "team"
+    market_type: "CHAMPIONSHIP_WINNER"
+    market_name: "AFL Premiership Winner"
+    bookmakers: ["sportsbet", "tab", "ladbrokes", "neds"]
+    regions: ["au"]
+    refresh_interval_minutes: 60
+    movement_threshold_pct: 10.0
+
+  nascar_cup:
+    sport_key: "nascar_cup"
+    sport_code: "nascar"
+    competition: "NASCAR Cup Series 2026"
+    season: "2026"
+    participant_type: "driver"
+    market_type: "CHAMPIONSHIP_WINNER"
+    market_name: "NASCAR Cup Series Champion"
+    bookmakers: ["draftkings", "fanduel", "betmgm"]
+    regions: ["us"]
+    refresh_interval_minutes: 120
+    movement_threshold_pct: 15.0
+
+  indycar_series:
+    sport_key: "indycar_series"
+    sport_code: "indycar"
+    competition: "IndyCar Series 2026"
+    season: "2026"
+    participant_type: "driver"
+    market_type: "CHAMPIONSHIP_WINNER"
+    market_name: "IndyCar Series Champion"
+    bookmakers: ["draftkings", "fanduel", "betmgm"]
+    regions: ["us"]
+    refresh_interval_minutes: 120
+    movement_threshold_pct: 15.0
+
+  worldcup_winner:
+    sport_key: "soccer_world_cup"
+    sport_code: "fifa_worldcup"
+    competition: "FIFA World Cup 2026"
+    season: "2026"
+    participant_type: "team"
+    market_type: "CHAMPIONSHIP_WINNER"
+    market_name: "World Cup Winner"
+    bookmakers: ["bet365", "williamhill", "pinnacle", "betfair"]
+    regions: ["us", "uk", "eu"]
+    refresh_interval_minutes: 30
+    movement_threshold_pct: 5.0
+
+  worldcup_golden_boot:
+    sport_key: "soccer_world_cup"
+    sport_code: "fifa_worldcup"
+    competition: "FIFA World Cup 2026"
+    season: "2026"
+    participant_type: "player"
+    market_type: "TOP_GOALSCORER"
+    market_name: "Golden Boot"
+    bookmakers: ["bet365", "williamhill", "pinnacle"]
+    regions: ["us", "uk", "eu"]
+    refresh_interval_minutes: 60
+    movement_threshold_pct: 10.0

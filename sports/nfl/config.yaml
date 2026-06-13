@@ -1,0 +1,42 @@
+nfl:
+  api:
+    base_url: "https://site.api.espn.com/apis/site/v2/sports/football/nfl"
+    schedule_endpoint: "/scoreboard"
+    match_detail_endpoint: "/summary"
+  odds_api:
+    sport_key: "americanfootball_nfl"
+    regions: ["us"]
+  season: 2026
+  teams:
+    1: {name: "Arizona Cardinals", short: "Cardinals", abbr: "ARI", conference: "NFC", division: "West"}
+    2: {name: "Atlanta Falcons", short: "Falcons", abbr: "ATL", conference: "NFC", division: "South"}
+    3: {name: "Baltimore Ravens", short: "Ravens", abbr: "BAL", conference: "AFC", division: "North"}
+    4: {name: "Buffalo Bills", short: "Bills", abbr: "BUF", conference: "AFC", division: "East"}
+    5: {name: "Carolina Panthers", short: "Panthers", abbr: "CAR", conference: "NFC", division: "South"}
+    6: {name: "Chicago Bears", short: "Bears", abbr: "CHI", conference: "NFC", division: "North"}
+    7: {name: "Cincinnati Bengals", short: "Bengals", abbr: "CIN", conference: "AFC", division: "North"}
+    8: {name: "Cleveland Browns", short: "Browns", abbr: "CLE", conference: "AFC", division: "North"}
+    9: {name: "Dallas Cowboys", short: "Cowboys", abbr: "DAL", conference: "NFC", division: "East"}
+    10: {name: "Denver Broncos", short: "Broncos", abbr: "DEN", conference: "AFC", division: "West"}
+    11: {name: "Detroit Lions", short: "Lions", abbr: "DET", conference: "NFC", division: "North"}
+    12: {name: "Green Bay Packers", short: "Packers", abbr: "GB", conference: "NFC", division: "North"}
+    13: {name: "Houston Texans", short: "Texans", abbr: "HOU", conference: "AFC", division: "South"}
+    14: {name: "Indianapolis Colts", short: "Colts", abbr: "IND", conference: "AFC", division: "South"}
+    15: {name: "Jacksonville Jaguars", short: "Jaguars", abbr: "JAX", conference: "AFC", division: "South"}
+    16: {name: "Kansas City Chiefs", short: "Chiefs", abbr: "KC", conference: "AFC", division: "West"}
+    17: {name: "Las Vegas Raiders", short: "Raiders", abbr: "LV", conference: "AFC", division: "West"}
+    18: {name: "Los Angeles Chargers", short: "Chargers", abbr: "LAC", conference: "AFC", division: "West"}
+    19: {name: "Los Angeles Rams", short: "Rams", abbr: "LAR", conference: "NFC", division: "West"}
+    20: {name: "Miami Dolphins", short: "Dolphins", abbr: "MIA", conference: "AFC", division: "East"}
+    21: {name: "Minnesota Vikings", short: "Vikings", abbr: "MIN", conference: "NFC", division: "North"}
+    22: {name: "New England Patriots", short: "Patriots", abbr: "NE", conference: "AFC", division: "East"}
+    23: {name: "New Orleans Saints", short: "Saints", abbr: "NO", conference: "NFC", division: "South"}
+    24: {name: "New York Giants", short: "Giants", abbr: "NYG", conference: "NFC", division: "East"}
+    25: {name: "New York Jets", short: "Jets", abbr: "NYJ", conference: "AFC", division: "East"}
+    26: {name: "Philadelphia Eagles", short: "Eagles", abbr: "PHI", conference: "NFC", division: "East"}
+    27: {name: "Pittsburgh Steelers", short: "Steelers", abbr: "PIT", conference: "AFC", division: "North"}
+    28: {name: "San Francisco 49ers", short: "49ers", abbr: "SF", conference: "NFC", division: "West"}
+    29: {name: "Seattle Seahawks", short: "Seahawks", abbr: "SEA", conference: "NFC", division: "West"}
+    30: {name: "Tampa Bay Buccaneers", short: "Buccaneers", abbr: "TB", conference: "NFC", division: "South"}
+    31: {name: "Tennessee Titans", short: "Titans", abbr: "TEN", conference: "AFC", division: "South"}
+    32: {name: "Washington Commanders", short: "Commanders", abbr: "WAS", conference: "NFC", division: "East"}

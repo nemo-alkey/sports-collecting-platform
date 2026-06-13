@@ -1,0 +1,22 @@
+indycar:
+  drivers:
+    1: {name: "Alexander Rossi"}
+    2: {name: "Josef Newgarden"}
+    3: {name: "Will Power"}
+    4: {name: "Scott Dixon"}
+    5: {name: "Pato O'Ward"}
+    6: {name: "Colton Herta"}
+    7: {name: "Scott McLaughlin"}
+    8: {name: "Romain Grosjean"}
+    9: {name: "Marcus Ericsson"}
+    10: {name: "Alex Palou"}
+    11: {name: "Felix Rosenqvist"}
+    12: {name: "Simon Pagenaud"}
+    13: {name: "Graham Rahal"}
+    14: {name: "Rinus VeeKay"}
+    15: {name: "Conor Daly"}
+    16: {name: "Takuma Sato"}
+    17: {name: "Jack Harvey"}
+    18: {name: "Helio Castroneves"}
+    19: {name: "Santino Ferrucci"}
+    20: {name: "Kyle Kirkwood"}

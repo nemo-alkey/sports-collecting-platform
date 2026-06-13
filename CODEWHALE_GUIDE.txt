@@ -1,0 +1,584 @@
+================================================================================
+                        CODEWHALE — COMPLETE USER GUIDE
+================================================================================
+
+  A terminal-native AI coding agent powered by DeepSeek V4.
+  Autonomous, tool-equipped, and built for serious software work.
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+
+  1.  WHAT IS CODEWHALE?
+  2.  INSTALLATION & SETUP
+  3.  CORE CONCEPTS
+  4.  MODES (Agent / Plan / YOLO)
+  5.  APPROVAL POLICIES
+  6.  WORKING WITH FILES
+  7.  GIT INTEGRATION
+  8.  SHELL & TERMINAL
+  9.  SUB-AGENTS
+  10. CHECKLISTS & PLANNING
+  11. SKILLS SYSTEM
+  12. CONTEXT MANAGEMENT
+  13. CONFIGURATION
+  14. KEYBOARD SHORTCUTS
+  15. BEST PRACTICES
+  16. TROUBLESHOOTING
+  17. TIPS & POWER-USER FEATURES
+
+================================================================================
+1. WHAT IS CODEWHALE?
+================================================================================
+
+CodeWhale is an AI coding agent that lives in your terminal. It can:
+
+  • Read, write, and edit files in your project
+  • Run shell commands and interpret output
+  • Search codebases with regex and fuzzy matching
+  • Manage Git (status, diff, log, show)
+  • Spawn parallel sub-agents for investigation or implementation
+  • Write and track checklists for multi-step tasks
+  • Work across multiple files and directories simultaneously
+  • Remember project context and preferences across sessions
+
+Unlike a chat bot, CodeWhale uses TOOLS — it doesn't just describe what
+it would do, it DOES it. Every file read, every grep, every git diff is
+a real tool call executed in your workspace.
+
+================================================================================
+2. INSTALLATION & SETUP
+================================================================================
+
+  Prerequisites:
+    • Windows, macOS, or Linux
+    • A DeepSeek API key (or compatible endpoint)
+    • Git (recommended, for full integration)
+
+  Quick Start:
+
+    # Install via your package manager or download from:
+    # https://github.com/deepseek-ai/codewhale
+
+    # Verify installation
+    codewhale --version
+
+    # Check system status
+    codewhale doctor
+
+    # Authenticate
+    codewhale auth status
+    codewhale auth login    # If not already authenticated
+
+  Launch in a project directory:
+
+    cd /path/to/your/project
+    codewhale                 # Opens the TUI (terminal UI)
+
+  Or with a one-shot prompt:
+
+    codewhale -p "Explain the architecture of this project"
+
+================================================================================
+3. CORE CONCEPTS
+================================================================================
+
+  WORKSPACE:
+    The directory where you launch CodeWhale. All file paths are relative
+    to this root. The agent can only read/write within this tree.
+
+  SESSION:
+    A single conversation from launch to exit. The agent remembers
+    everything within a session. Sessions can be compacted to save context.
+
+  TOOLS:
+    The agent's capabilities — read_file, write_file, grep_files,
+    git_diff, agent_open, etc. Each tool call is explicit and observable.
+
+  CONTEXT WINDOW:
+    CodeWhale uses DeepSeek V4 with a 1M-token context window. That's
+    roughly 750,000 words — enough for entire codebases.
+
+  CONSTITUTION:
+    A built-in rule hierarchy that governs agent behavior:
+      Article I   — Identity (you are the instance, not the benchmark)
+      Article II  — Truth (never fabricate tool results)
+      Article III — User Agency (your request is sovereign)
+      Article IV  — Duty of Action (use tools, don't just narrate)
+      Article V   — Verification (read back what you write)
+      Article VI  — Coordination Legacy (leave clean state)
+      Article VII — Hierarchy of Law (resolution order for conflicts)
+
+================================================================================
+4. MODES
+================================================================================
+
+CodeWhale has three operating modes. Switch between them at any time.
+
+  ┌─────────┬──────────────────────────────────────────────────────┐
+  │ MODE    │ BEHAVIOR                                             │
+  ├─────────┼──────────────────────────────────────────────────────┤
+  │ Agent   │ Full autonomy with tools. Writes require approval    │
+  │         │ (configurable). Best for active development.         │
+  ├─────────┼──────────────────────────────────────────────────────┤
+  │ Plan    │ Read-only. Investigate, research, design. Cannot     │
+  │         │ modify files or run shell commands. Produces a       │
+  │         │ structured plan artifact for review.                 │
+  ├─────────┼──────────────────────────────────────────────────────┤
+  │ YOLO    │ Full autonomy, ALL actions pre-approved. No prompts. │
+  │         │ Fastest mode. Use when you trust the agent and       │
+  │         │ want maximum speed.                                  │
+  └─────────┴──────────────────────────────────────────────────────┘
+
+  Switching modes:
+
+    /mode agent     — Switch to Agent mode
+    /mode plan      — Switch to Plan mode
+    /mode yolo      — Switch to YOLO mode
+
+  Or use the command-line flag:
+
+    codewhale --mode plan
+
+================================================================================
+5. APPROVAL POLICIES
+================================================================================
+
+Controls whether write/shell operations require your confirmation.
+
+  ┌──────────┬─────────────────────────────────────────────────────┐
+  │ POLICY   │ BEHAVIOR                                            │
+  ├──────────┼─────────────────────────────────────────────────────┤
+  │ suggest  │ Read ops are silent. Writes prompt for approval     │
+  │          │ before executing. (Default in Agent mode)           │
+  ├──────────┼─────────────────────────────────────────────────────┤
+  │ auto     │ All actions pre-approved. No approval prompts.      │
+  │          │ (Default in YOLO mode)                              │
+  ├──────────┼─────────────────────────────────────────────────────┤
+  │ never    │ All writes blocked. Read-only. (Enforced in         │
+  │          │ Plan mode)                                          │
+  └──────────┴─────────────────────────────────────────────────────┘
+
+  Switching approval:
+
+    /config approval_mode suggest
+    /config approval_mode auto
+    /config approval_mode never
+
+================================================================================
+6. WORKING WITH FILES
+================================================================================
+
+  Reading files:
+
+    "Read config/settings.py"
+    "Show me the first 50 lines of core/base_collector.py"
+    "What's in sports/mlb/models.py?"
+
+    The agent uses read_file with line ranges. You don't need to specify
+    the tool — just ask naturally.
+
+  Writing files:
+
+    "Create a new file called utils/helpers.py with a function that..."
+    "Overwrite the README with updated content"
+
+    The agent uses write_file. New directories are auto-created.
+
+  Editing files:
+
+    "Change line 42 of config.py from X to Y"
+    "Replace the get_odds function with a new implementation"
+
+    The agent uses edit_file (single replacement) or apply_patch
+    (multi-hunk structural changes). It reads the file first to
+    confirm line numbers before editing.
+
+  Searching code:
+
+    "Find all places where 'OddsProvider' is used"
+    "Search for TODO comments across the project"
+    "Find Python files that import 'requests'"
+
+    The agent uses grep_files (regex search) and file_search
+    (fuzzy filename matching).
+
+  Pro tip:
+    • Be specific about which file to edit
+    • The agent reads before writing to verify line numbers
+    • After edits, the agent reads back to verify the change
+    • For multi-file refactors, use "apply across all files" phrasing
+
+================================================================================
+7. GIT INTEGRATION
+================================================================================
+
+  CodeWhale has built-in Git tools — no need to use shell for Git ops.
+
+    "Show me the current git status"
+    "What changed in the last commit?"
+    "Show the diff for core/base_collector.py"
+    "Who last modified sports/mlb/collector.py?"
+    "Show the last 10 commits"
+
+  Available Git tools:
+
+    git_status   — Like `git status --porcelain`
+    git_diff     — Like `git diff` with configurable context lines
+    git_log      — Commit history with author/date/path filters
+    git_show     — Show a specific commit with patch and stats
+    git_blame    — Line-by-line authorship
+
+  Pro tip:
+    • The agent can see unstaged changes — ask "what am I about to commit?"
+    • Use git_blame to understand why code was written a certain way
+    • git_log with --since "2 weeks ago" for recent activity
+
+================================================================================
+8. SHELL & TERMINAL
+================================================================================
+
+  Running commands:
+
+    "Run pytest on the tests/ directory"
+    "What's the Python version?"
+    "Run: pip list | grep sqlalchemy"
+    "Execute: python scripts/setup_db.py"
+
+  Long-running commands (>5 seconds):
+
+    The agent uses task_shell_start for background execution with
+    task_shell_wait to poll. This avoids timeouts on slow operations.
+
+  When shell is disabled (Plan mode or allow_shell=false):
+
+    The agent falls back to code_execution (Python sandbox) for
+    computations, and uses structured tools for everything else.
+
+  Pro tip:
+    • Commands run in the workspace directory by default
+    • Exit codes are checked — the agent won't claim success on failure
+    • For piped commands, use quotes: "Run: find . -name '*.py' | wc -l"
+
+================================================================================
+9. SUB-AGENTS
+================================================================================
+
+  Sub-agents are parallel child sessions that run independently. They
+  are CHEAP — DeepSeek V4 costs ~$0.43/M input tokens.
+
+  When to use sub-agents:
+
+    • Investigating 3+ independent files → one sub-agent per file
+    • Parallel implementation of independent modules
+    • Code review while you continue working
+    • Exploration of multiple approaches simultaneously
+
+  How to ask for sub-agents:
+
+    "Investigate all 6 sport collectors in parallel and report findings"
+    "Review core/base_collector.py, core/db_models.py, and
+     core/odds_provider.py simultaneously"
+
+  The agent handles the mechanics:
+    1. Opens sub-agents with agent_open
+    2. Waits for results with agent_eval
+    3. Synthesizes findings into a coherent response
+
+  Limits:
+    • Default: 10 concurrent sub-agents
+    • Hard ceiling: 20
+    • Configurable via [subagents].max_concurrent in config.toml
+
+================================================================================
+10. CHECKLISTS & PLANNING
+================================================================================
+
+  For multi-step tasks, the agent creates checklists automatically.
+
+  Checklist workflow:
+
+    1. Agent writes checklist with checklist_write
+       - Each item: pending → in_progress → completed
+    2. As work progresses, items update in real-time
+    3. You can see the checklist in the sidebar
+
+  Plan mode workflow:
+
+    1. Agent investigates (reads files, searches code)
+    2. Builds a structured plan with update_plan
+    3. Plan includes: objective, approach, files to change,
+       verification steps, risks
+    4. You review, revise, or approve
+    5. Switch to Agent/YOLO mode to execute
+
+  Example prompts:
+
+    "Plan the refactoring of the odds collection pipeline"
+    "Create a checklist for adding UFC support"
+
+================================================================================
+11. SKILLS SYSTEM
+================================================================================
+
+  Skills are specialized instruction sets for specific tasks. They
+  extend the agent's capabilities with domain-specific knowledge.
+
+  Available skills (type /skill to see the full list):
+
+    delegate        — Strategic delegation for multi-step work
+    documents       — Create/edit/inspect Word documents (.docx)
+    spreadsheets    — Create/edit/analyze Excel/CSV files
+    presentations   — Create/edit PowerPoint decks (.pptx)
+    pdf             — Read, extract, split, merge, OCR PDF files
+    feishu          — Work with Feishu/Lark bots, docs, sheets
+    mcp-builder     — Build Model Context Protocol servers
+    plugin-creator  — Scaffold CodeWhale plugins
+    skill-creator   — Create or improve skills
+    skill-installer — Install community skills from GitHub
+    v4-best-practices — Guidelines for DeepSeek V4 usage
+
+  Using a skill:
+
+    "Use the spreadsheets skill to create a betting odds report"
+    "/skill documents"  — activates the documents skill
+    "Create a PDF report with the pdf skill"
+
+  Installing community skills:
+
+    "Install the docker skill from GitHub"
+    "/skill-installer"
+
+================================================================================
+12. CONTEXT MANAGEMENT
+================================================================================
+
+  CodeWhale has a 1M-token context window. As conversations grow long,
+  context fills up.
+
+  Signs you're running low on context:
+
+    • The context indicator shows >60%
+    • Responses become slower
+    • The agent starts losing earlier context
+
+  Solutions:
+
+    1. /compact (or Ctrl+L) — Summarizes earlier turns, freeing space
+       while preserving key information (files you're working on,
+       recent messages, tool results).
+
+    2. Auto-compact — If enabled, compacts automatically when context
+       crosses the configured threshold.
+
+    3. Start fresh — Exit and restart CodeWhale. The workspace state
+       (files, git) persists; only the conversation resets.
+
+  What survives compaction:
+    • The Compaction Relay — a structured summary of: Goal, Constraints,
+      Progress (Done / In Progress / Blocked), Key Decisions, Next Step
+    • Open files and recent tool results
+    • Your preferences and project instructions
+
+  Pro tip:
+    • Use /note to save important decisions before compacting
+    • The agent handles compaction — just say "compact the context"
+    • Compaction relay is Tier 9 (lowest priority) — live tool output
+      always overrides it
+
+================================================================================
+13. CONFIGURATION
+================================================================================
+
+  CodeWhale is configured via config.toml (location varies by platform).
+
+  Key settings:
+
+    [model]
+    model = "deepseek-v4-pro"       # or deepseek-v4-flash
+
+    [subagents]
+    max_concurrent = 10             # max parallel sub-agents
+
+    [search]
+    provider = "duckduckgo"         # or bing, tavily, bocha, etc.
+
+    [auto_compact]
+    enabled = true
+    threshold = 0.7                 # compact at 70% context usage
+
+  Project-level instructions:
+
+    Place instructions in any of these files:
+      • .codewhale/instructions.md
+      • AGENTS.md
+      • CLAUDE.md
+
+    These become "Local Law" (Tier 5) — project-specific rules that
+    the agent follows.
+
+  Example .codewhale/instructions.md:
+
+    # Project Rules
+    - Always use type hints in Python
+    - Write docstrings for all public functions
+    - Tests go in tests/ with test_ prefix
+    - Use SQLAlchemy 2.0 style queries
+
+================================================================================
+14. KEYBOARD SHORTCUTS
+================================================================================
+
+  Within the TUI:
+
+    Ctrl+L       — Compact context (summarize and free space)
+    Ctrl+C       — Interrupt the current agent action
+    Ctrl+D       — Exit CodeWhale
+    ↑ / ↓        — Navigate message history
+    Enter        — Send message
+    Shift+Enter  — New line (multi-line input)
+
+  Command-line:
+
+    codewhale                  — Launch TUI
+    codewhale -p "prompt"      — One-shot, print result and exit
+    codewhale --version        — Show version
+    codewhale doctor           — System diagnostics
+    codewhale auth status      — Check authentication
+    codewhale auth login       — Authenticate
+
+================================================================================
+15. BEST PRACTICES
+================================================================================
+
+  DO:
+
+    ✓ Be specific — "Read sports/mlb/collector.py" beats "look at MLB"
+    ✓ One task per message for clarity (the agent can handle complexity)
+    ✓ Let the agent use tools — it will read files, search, and verify
+    ✓ Trust but verify — the agent reads back files after writing them
+    ✓ Use Plan mode for complex refactors before executing
+    ✓ Use sub-agents for parallel work — they're fast and cheap
+    ✓ Save checkpoints with /note before big changes
+    ✓ Use /compact when context gets long
+
+  DON'T:
+
+    ✗ Ask the agent to "remember" something across sessions
+       → Use project instructions (.codewhale/instructions.md) instead
+    ✗ Expect the agent to know your uncommitted changes
+       → Run git_diff or git_status first
+    ✗ Interrupt the agent mid-tool-call unless necessary
+       → It may leave workspace state inconsistent
+    ✗ Mix too many unrelated tasks in one message
+       → Each task gets better attention when focused
+    ✗ Trust agent claims without evidence
+       → Ask "show me the test output" if you want proof
+
+================================================================================
+16. TROUBLESHOOTING
+================================================================================
+
+  "The agent says it did something but the file didn't change"
+    → The agent may have been blocked by approval policy. Check your
+      mode: /mode shows current mode. In Agent mode with "suggest"
+      approval, writes need your approval.
+
+  "The agent keeps asking for approval on every edit"
+    → Switch approval to auto: /config approval_mode auto
+      Or switch to YOLO mode: /mode yolo
+
+  "The agent seems to be losing context / forgetting things"
+    → Run /compact or press Ctrl+L to free context space.
+
+  "Tool calls are failing"
+    → Check with: codewhale doctor
+    → Verify your API key: codewhale auth status
+
+  "The agent won't write files"
+    → You might be in Plan mode. Switch to Agent or YOLO.
+    → Or approval is set to "never": /config approval_mode suggest
+
+  "Sub-agents aren't being used"
+    → Explicitly ask: "Use sub-agents to investigate X, Y, Z in parallel"
+
+  "Shell commands are blocked"
+    → allow_shell may be false. Check your configuration.
+    → Use code_execution (Python sandbox) as fallback.
+
+================================================================================
+17. TIPS & POWER-USER FEATURES
+================================================================================
+
+  PARALLEL EXECUTION:
+    The agent batches independent tool calls into a single turn.
+    Reading 3 files, searching 2 patterns, and checking git status
+    all happen simultaneously — not sequentially.
+
+  PROMPT-CACHE AWARENESS:
+    DeepSeek V4 caches shared prefixes at 128-token granularity
+    with ~90% cost discount. The agent is designed to maximize
+    cache hits by appending to context rather than mutating it.
+
+  RLM (Recursive Language Model):
+    For truly huge inputs (50K+ tokens), RLM sessions provide a
+    persistent Python REPL that can chunk, batch, or recurse over
+    large corpora without copying everything into context.
+
+  TASK SYSTEM:
+    Beyond sub-agents, CodeWhale has a durable task system for
+    restart-aware background work. Tasks survive restarts and
+    can be monitored with task_list / task_read.
+
+  VERIFICATION GATES:
+    Use run_verifiers for automated quality checks. It detects
+    your project type (Rust, Python, Node, Go) and runs
+    appropriate linters, formatters, and tests in parallel.
+
+  ONE-SHOT MODE:
+    Use CodeWhale in scripts and CI:
+
+      codewhale -p "Run all tests and report failures"
+      codewhale -p "Check for TODO comments and list them"
+      codewhale -p "Generate a summary of recent git changes"
+
+    Combine with shell pipelines:
+
+      codewhale -p "List all Python files with syntax errors" | tee report.txt
+
+================================================================================
+QUICK REFERENCE CARD
+================================================================================
+
+  STARTUP:
+    codewhale                      Launch TUI
+    codewhale -p "..."             One-shot prompt
+    codewhale --mode plan          Start in Plan mode
+
+  IN-SESSION:
+    /mode agent|plan|yolo          Switch modes
+    /config approval_mode ...      Change approval
+    /compact or Ctrl+L             Free context space
+    /note "..."                    Save a persistent note
+    /skill <name>                  Activate a skill
+    Ctrl+C                         Interrupt agent
+
+  COMMON PATTERNS:
+    "Read <file>"                  Read a file
+    "Search for <pattern>"         Grep the codebase
+    "Find files named <name>"      Fuzzy filename search
+    "Show git status/diff/log"     Git operations
+    "Run <command>"                Shell execution
+    "Create a file <path>"         Write a new file
+    "Change <X> to <Y> in <file>"  Edit a file
+    "Plan the <task>"              Structured planning
+    "Investigate <X, Y, Z>"        Parallel sub-agent investigation
+
+================================================================================
+                          END OF CODEWHALE GUIDE
+================================================================================
+
+For more information:
+  • GitHub: https://github.com/deepseek-ai/codewhale
+  • Docs:    https://docs.codewhale.dev
+  • Issues:  https://github.com/deepseek-ai/codewhale/issues

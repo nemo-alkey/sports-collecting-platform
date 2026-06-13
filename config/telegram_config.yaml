@@ -1,0 +1,18 @@
+telegram:
+  bot_token: "${TELEGRAM_BOT_TOKEN}"
+  chat_id: "${TELEGRAM_CHAT_ID}"
+  rate_limit_per_second: 5
+  batch_window_s: 30
+  formatting:
+    use_emoji: true
+    use_html: true
+    max_message_length: 4096
+  alert_types:
+    - ARBITRAGE
+    - STEAM_MOVE
+    - VALUE_BET
+    - DRAWDOWN
+    - KELLY_THRESHOLD
+    - INTEGRITY_FLAG
+    - ANOMALOUS_ODDS
+    - DAILY_SUMMARY

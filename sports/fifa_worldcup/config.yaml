@@ -1,0 +1,58 @@
+fifa_worldcup:
+  api:
+    base_url: "https://api.example.com/worldcup/v1"
+    schedule_endpoint: "/matches"
+    match_detail_endpoint: "/matches/{match_id}"
+  odds_api:
+    sport_key: "soccer_world_cup"
+    regions: ["us","uk","eu"]
+  season: "2026"
+  teams:
+    ARG: {name: "Argentina", group: "A", fifa_code: "ARG"}
+    AUS: {name: "Australia", group: "A", fifa_code: "AUS"}
+    BEL: {name: "Belgium", group: "A", fifa_code: "BEL"}
+    BRA: {name: "Brazil", group: "A", fifa_code: "BRA"}
+    CAM: {name: "Cameroon", group: "A", fifa_code: "CAM"}
+    CAN: {name: "Canada", group: "A", fifa_code: "CAN"}
+    CHI: {name: "Chile", group: "A", fifa_code: "CHI"}
+    COL: {name: "Colombia", group: "A", fifa_code: "COL"}
+    CRO: {name: "Croatia", group: "A", fifa_code: "CRO"}
+    DEN: {name: "Denmark", group: "A", fifa_code: "DEN"}
+    ECU: {name: "Ecuador", group: "A", fifa_code: "ECU"}
+    EGY: {name: "Egypt", group: "A", fifa_code: "EGY"}
+    ENG: {name: "England", group: "A", fifa_code: "ENG"}
+    FRA: {name: "France", group: "A", fifa_code: "FRA"}
+    GER: {name: "Germany", group: "A", fifa_code: "GER"}
+    GHA: {name: "Ghana", group: "A", fifa_code: "GHA"}
+    IRA: {name: "Iran", group: "A", fifa_code: "IRA"}
+    ITA: {name: "Italy", group: "A", fifa_code: "ITA"}
+    IVO: {name: "Ivory Coast", group: "A", fifa_code: "IVO"}
+    JAP: {name: "Japan", group: "A", fifa_code: "JAP"}
+    MEX: {name: "Mexico", group: "A", fifa_code: "MEX"}
+    MOR: {name: "Morocco", group: "A", fifa_code: "MOR"}
+    NET: {name: "Netherlands", group: "A", fifa_code: "NET"}
+    NEW: {name: "New Zealand", group: "A", fifa_code: "NEW"}
+    NIG: {name: "Nigeria", group: "A", fifa_code: "NIG"}
+    NOR: {name: "Norway", group: "A", fifa_code: "NOR"}
+    PAR: {name: "Paraguay", group: "A", fifa_code: "PAR"}
+    PER: {name: "Peru", group: "A", fifa_code: "PER"}
+    POL: {name: "Poland", group: "A", fifa_code: "POL"}
+    POR: {name: "Portugal", group: "A", fifa_code: "POR"}
+    QAT: {name: "Qatar", group: "A", fifa_code: "QAT"}
+    SAU: {name: "Saudi Arabia", group: "A", fifa_code: "SAU"}
+    SEN: {name: "Senegal", group: "A", fifa_code: "SEN"}
+    SER: {name: "Serbia", group: "A", fifa_code: "SER"}
+    SOU: {name: "South Africa", group: "A", fifa_code: "SOU"}
+    KOR: {name: "South Korea", group: "A", fifa_code: "KOR"}
+    SPA: {name: "Spain", group: "A", fifa_code: "SPA"}
+    SWE: {name: "Sweden", group: "A", fifa_code: "SWE"}
+    SWI: {name: "Switzerland", group: "A", fifa_code: "SWI"}
+    TUN: {name: "Tunisia", group: "A", fifa_code: "TUN"}
+    TUR: {name: "Turkey", group: "A", fifa_code: "TUR"}
+    USA: {name: "USA", group: "A", fifa_code: "USA"}
+    UKR: {name: "Ukraine", group: "A", fifa_code: "UKR"}
+    URU: {name: "Uruguay", group: "A", fifa_code: "URU"}
+    VEN: {name: "Venezuela", group: "A", fifa_code: "VEN"}
+    WAL: {name: "Wales", group: "A", fifa_code: "WAL"}
+    ZAM: {name: "Zambia", group: "A", fifa_code: "ZAM"}
+    ZIM: {name: "Zimbabwe", group: "A", fifa_code: "ZIM"}

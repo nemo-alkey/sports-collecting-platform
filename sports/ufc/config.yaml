@@ -1,0 +1,22 @@
+ufc:
+  weight_classes:
+    - "Heavyweight"
+    - "Light Heavyweight"
+    - "Middleweight"
+    - "Welterweight"
+    - "Lightweight"
+    - "Featherweight"
+    - "Bantamweight"
+    - "Flyweight"
+    - "Women's Bantamweight"
+    - "Women's Flyweight"
+    - "Women's Strawweight"
+  market_types:
+    - WIN
+    - METHOD_OF_VICTORY
+    - TOTAL_ROUNDS
+    - FIGHT_TO_GO_DISTANCE
+  method_categories:
+    - "KO/TKO"
+    - "Submission"
+    - "Decision"

@@ -1,0 +1,13 @@
+# monitoring/prometheus/prometheus.yml
+# Scrape configuration for the sports collecting platform.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "sports_collector"
+    static_configs:
+      - targets: ["app:9090"]
+    metrics_path: "/metrics"
+    scrape_interval: 30s

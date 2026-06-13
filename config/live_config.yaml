@@ -1,0 +1,23 @@
+# Live sports configuration
+live:
+  websocket_enabled: true
+  polling_interval: 30
+  bookmakers: [pinnacle, betfair, draftkings]
+  alert_on_score_change: true
+  max_live_events: 50
+
+  websocket:
+    betfair:
+      url: "wss://stream-api.betfair.com:443/stream/api"
+      app_key: "${BETFAIR_APP_KEY}"
+      session_token: "${BETFAIR_SESSION_TOKEN}"
+      reconnect_attempts: 10
+      backoff_base_s: 2.0
+      max_backoff_s: 120.0
+      ping_interval_s: 30.0
+    stake:
+      url: "wss://api.stake.com/websocket"
+      auth_token: "${STAKE_API_KEY}"
+    pinnacle:
+      url: "wss://api.pinnacle.com/v1/ws"
+      auth_token: "${PINNACLE_API_KEY}"

@@ -1,0 +1,19 @@
+nrl:
+  teams:
+    1: {name: "Brisbane Broncos"}
+    2: {name: "Canberra Raiders"}
+    3: {name: "Canterbury Bulldogs"}
+    4: {name: "Cronulla Sharks"}
+    5: {name: "Gold Coast Titans"}
+    6: {name: "Manly Sea Eagles"}
+    7: {name: "Melbourne Storm"}
+    8: {name: "Newcastle Knights"}
+    9: {name: "North Queensland Cowboys"}
+    10: {name: "Parramatta Eels"}
+    11: {name: "Penrith Panthers"}
+    12: {name: "South Sydney Rabbitohs"}
+    13: {name: "St George Illawarra Dragons"}
+    14: {name: "Sydney Roosters"}
+    15: {name: "Warriors"}
+    16: {name: "Wests Tigers"}
+    17: {name: "Dolphins"}

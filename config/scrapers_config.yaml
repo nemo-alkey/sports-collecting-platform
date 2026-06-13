@@ -1,0 +1,165 @@
+# =============================================================================
+# Scraper Configuration — rate limits, user agents, proxies, retry, storage
+# =============================================================================
+#
+# This file governs all web scraping behaviour across the platform.
+# Each sport inherits defaults and can override per-sport rate limits.
+#
+# Integration:
+#   - ``core/base_collector.py`` — BaseSportScraper reads user_agents list.
+#   - ``sports/*/scraper.py``    — each scraper reads its sport-specific
+#     rate limit from ``scrapers.rate_limits``.
+#   - ``scripts/schedule_crawler.py`` — reads ``scrapers.storage`` for
+#     CSV export paths.
+#   - ``pipelines/etl_schedule.py`` — daily schedule fetch at midnight.
+
+scrapers:
+
+  # ------------------------------------------------------------------
+  # Rate limits (seconds between requests)
+  # MLB's Stats API is more generous; FIFA and motorsports are scraped
+  # more slowly to avoid bot detection.
+  # ------------------------------------------------------------------
+  rate_limits:
+    mlb: 1.0
+    nrl: 2.0
+    afl: 2.0
+    fifa: 3.0
+    nascar: 2.0
+    indycar: 2.0
+    ufc: 2.0
+
+  # ------------------------------------------------------------------
+  # User-Agent rotation pool (Chapter 17)
+  # The BaseSportScraper picks a random UA before each session.
+  # ------------------------------------------------------------------
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+
+  # ------------------------------------------------------------------
+  # Proxy support (Chapter 20 — IP rotation)
+  # When ``enabled`` is true, every HTTP request is routed through a
+  # proxy from ``proxy_list_file``.
+  # ------------------------------------------------------------------
+  proxies:
+    enabled: false
+    rotation_strategy: "round_robin"     # round_robin | random
+    proxy_list_file: "proxies.txt"       # one ``host:port`` per line
+
+  # ------------------------------------------------------------------
+  # Retry / back-off parameters
+  # Applied by the ``retry`` decorator in ``core/base_collector.py``.
+  # ------------------------------------------------------------------
+  retry:
+    max_retries: 3
+    backoff_base: 2                      # multiplier for exponential back-off
+    max_backoff: 60                      # seconds
+
+  # ------------------------------------------------------------------
+  # Storage configuration
+  # ------------------------------------------------------------------
+  storage:
+    database: true                       # write events to SQLAlchemy DB
+    csv_export: true                     # also dump to CSV
+    csv_directory: "./exports/schedules" # relative to project root
+
+# =============================================================================
+# Per-sport scraper URL overrides (optional)
+# =============================================================================
+#
+# If you need to point a scraper at a different base URL (staging, mirror)
+# override it here.  Leave blank to use the scraper's default.
+sport_urls:
+  mlb: ""
+  nrl: ""
+  afl: ""
+  fifa: ""
+  nascar: ""
+  indycar: ""
+
+# =============================================================================
+# Odds scraping configuration
+# =============================================================================
+#
+# Controls the advanced odds scraping subsystem:
+#   - ``core/advanced_odds_scraper.py``   (Selenium + static odds)
+#   - ``core/api_discovery.py``           (undocumented API discovery)
+#   - ``core/base_collector.py``          (AntiDetectionScraper)
+#   - ``pipelines/odds_updater.py``       (RealTimeOddsMonitor)
+#   - ``core/db_models.py``               (OddsStorage)
+#   - ``core/multi_bookmaker.py``         (MultiBookmakerAggregator)
+
+odds_scraping:
+
+  # ------------------------------------------------------------------
+  # Selenium / browser-based scraping
+  # ------------------------------------------------------------------
+  selenium:
+    headless: true
+    page_load_timeout: 30              # seconds
+    implicit_wait: 10                  # seconds
+    window_size: "1920,1080"
+    anti_bot_measures: true            # navigator.webdriver override
+
+  # ------------------------------------------------------------------
+  # Anti-detection (Chapter 17)
+  # ------------------------------------------------------------------
+  anti_detection:
+    rotate_user_agents: true
+    simulate_human_behavior: true       # random delays, reading pauses
+    detect_honeypots: true              # skip hidden traps
+    sec_fetch_headers: true             # modern browser fingerprint
+
+  # ------------------------------------------------------------------
+  # API discovery (Chapter 15)
+  # ------------------------------------------------------------------
+  apis:
+    discover_undocumented: true         # selenium-wire network monitoring
+    prefer_api_over_browser: true       # direct HTTP when endpoint found
+    max_discovery_pages: 3              # breadth-first crawl depth
+    api_timeout_s: 30
+
+  # ------------------------------------------------------------------
+  # Real-time monitoring
+  # ------------------------------------------------------------------
+  monitoring:
+    poll_interval: 30                   # seconds between odds polls
+    alert_threshold: 0.05               # 5 % movement triggers alert
+    history_retention: 90               # days of snapshots to keep
+
+  # ------------------------------------------------------------------
+  # Bookmaker registry
+  # ------------------------------------------------------------------
+  bookmakers:
+    - name: bet365
+      type: SQUARE
+      voiding_risk: high
+    - name: pinnacle
+      type: SHARP
+      voiding_risk: low
+    - name: william_hill
+      type: SQUARE
+      voiding_risk: medium
+    - name: betfair
+      type: EXCHANGE
+      voiding_risk: low
+    - name: draftkings
+      type: SQUARE
+      voiding_risk: low
+    - name: fanduel
+      type: SQUARE
+      voiding_risk: low
+    - name: circa
+      type: SHARP
+      voiding_risk: low
+    - name: bookmaker_eu
+      type: SHARP
+      voiding_risk: low
+    - name: betmgm
+      type: SQUARE
+      voiding_risk: medium
+    - name: caesars
+      type: SQUARE
+      voiding_risk: low

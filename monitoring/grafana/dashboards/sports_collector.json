@@ -1,0 +1,65 @@
+{
+  "title": "Sports Collector",
+  "panels": [
+    {
+      "title": "Scrape Duration by Sport",
+      "type": "barchart",
+      "targets": [
+        {
+          "expr": "rate(scrape_duration_seconds_bucket[5m])",
+          "legendFormat": "{{sport}}"
+        }
+      ]
+    },
+    {
+      "title": "Events Collected",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(rate(events_collected_total[5m])) by (sport)",
+          "legendFormat": "{{sport}}"
+        }
+      ]
+    },
+    {
+      "title": "Odds Updates",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "rate(odds_updates_total[5m])",
+          "legendFormat": "rate"
+        }
+      ]
+    },
+    {
+      "title": "Alerts Fired",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(rate(alerts_fired_total[5m])) by (severity)",
+          "legendFormat": "{{severity}}"
+        }
+      ]
+    },
+    {
+      "title": "Pipeline Errors",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "sum(rate(pipeline_errors_total[5m])) by (sport)",
+          "legendFormat": "{{sport}}"
+        }
+      ]
+    },
+    {
+      "title": "DB Connections",
+      "type": "gauge",
+      "targets": [
+        {
+          "expr": "db_connections_active",
+          "legendFormat": "active"
+        }
+      ]
+    }
+  ]
+}

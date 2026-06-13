@@ -1,0 +1,9 @@
+teams:
+  - id: 147
+    name: "New York Yankees"
+  - id: 111
+    name: "Boston Red Sox"
+  - id: 119
+    name: "Los Angeles Dodgers"
+  - id: 137
+    name: "San Francisco Giants"

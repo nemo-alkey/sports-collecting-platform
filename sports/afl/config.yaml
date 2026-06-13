@@ -1,0 +1,20 @@
+afl:
+  teams:
+    1: {name: "Adelaide Crows"}
+    2: {name: "Brisbane Lions"}
+    3: {name: "Carlton"}
+    4: {name: "Collingwood"}
+    5: {name: "Essendon"}
+    6: {name: "Fremantle"}
+    7: {name: "Geelong Cats"}
+    8: {name: "Gold Coast Suns"}
+    9: {name: "GWS Giants"}
+    10: {name: "Hawthorn"}
+    11: {name: "Melbourne"}
+    12: {name: "North Melbourne"}
+    13: {name: "Port Adelaide"}
+    14: {name: "Richmond"}
+    15: {name: "St Kilda"}
+    16: {name: "Sydney Swans"}
+    17: {name: "West Coast Eagles"}
+    18: {name: "Western Bulldogs"}

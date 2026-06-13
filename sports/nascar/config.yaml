@@ -1,0 +1,33 @@
+nascar:
+  drivers:
+    1: {name: "Ross Chastain"}
+    2: {name: "Austin Cindric"}
+    3: {name: "Austin Dillon"}
+    4: {name: "Ty Dillon"}
+    5: {name: "Chase Elliott"}
+    6: {name: "Denny Hamlin"}
+    7: {name: "Kevin Harvick"}
+    8: {name: "Kyle Busch"}
+    9: {name: "Brad Keselowski"}
+    10: {name: "Joey Logano"}
+    11: {name: "Kyle Larson"}
+    12: {name: "Martin Truex Jr."}
+    13: {name: "Bubba Wallace"}
+    14: {name: "Tyler Reddick"}
+    15: {name: "William Byron"}
+    16: {name: "Christopher Bell"}
+    17: {name: "Ryan Blaney"}
+    18: {name: "Chris Buescher"}
+    19: {name: "Alex Bowman"}
+    20: {name: "Erik Jones"}
+    21: {name: "Daniel Suarez"}
+    22: {name: "Michael McDowell"}
+    23: {name: "AJ Allmendinger"}
+    24: {name: "Chase Briscoe"}
+    25: {name: "Ricky Stenhouse Jr."}
+    26: {name: "Todd Gilliland"}
+    27: {name: "Corey LaJoie"}
+    28: {name: "Justin Haley"}
+    29: {name: "Harrison Burton"}
+    30: {name: "Ty Gibbs"}
+    31: {name: "Noah Gragson"}

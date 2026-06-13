@@ -1,0 +1,26 @@
+# TAB NZ scraper configuration
+# CSS selectors must match TAB NZ's current DOM structure (subject to change).
+# The site loads odds via JavaScript — use SeleniumOddsScraper.
+tab_nz:
+  base_url: "https://www.tab.co.nz/sports"
+  
+  # NRL markets
+  nrl_margin_selector: ".margin-betting .outcome"
+  nrl_powerplay_selector: ".powerplay-market .selection"
+  
+  # AFL markets
+  afl_margin_selector: ".margin-betting .outcome"
+  afl_first_goalkicker_selector: ".first-goal-kicker .runner"
+  
+  # Auth
+  login_required: false
+  
+  # Timing
+  page_load_timeout_s: 20
+  
+  # Same‑Game Multi markets
+  sgm:
+    sgm_container_selector: "#same-game-multi, .sgm-container"
+    sgm_leg_selector: ".sgm-leg, .multi-leg-item"
+    sgm_combined_odds_selector: ".combined-odds, .sgm-price"
+    sgm_leg_odds_selector: ".leg-odds, .individual-odds"

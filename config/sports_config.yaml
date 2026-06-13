@@ -1,0 +1,141 @@
+# Sports Platform — Active Sports Configuration
+# =============================================
+# Defines which sports are active, their season windows, and pipeline
+# schedule intervals.  Used by pipelines/etl_schedule.py and
+# pipelines/odds_updater.py.
+
+pipeline:
+  # Global settings
+  timezone: "UTC"
+  failure_alert_email: ""              # set to enable email alerts
+  failure_alert_webhook: ""            # Slack / Discord webhook URL
+
+  # How often to check for newly-finished events (post-match results)
+  result_poll_interval_minutes: 15
+
+sports:
+  mlb:
+    active: true
+    sport_code: "mlb"
+    season: "2026"
+    season_start: "2026-03-27"
+    season_end: "2026-11-01"
+    collector_module: "sports.mlb.collector"
+    collector_class: "MLBCollector"
+    schedule:
+      daily_fetch_hour: 6              # UTC hour for daily schedule refresh
+      odds_interval_minutes: 60        # how often to refresh pre-match odds
+      futures_interval_hours: 24
+
+  nrl:
+    active: true
+    sport_code: "nrl"
+    season: "2026"
+    season_start: "2026-03-05"
+    season_end: "2026-10-04"
+    collector_module: "sports.nrl.collector"
+    collector_class: "NRLCollector"
+    schedule:
+      daily_fetch_hour: 20             # evening in AU (6am AEST ≈ 20:00 UTC)
+      odds_interval_minutes: 60
+      futures_interval_hours: 24
+
+  afl:
+    active: true
+    sport_code: "afl"
+    season: "2026"
+    season_start: "2026-03-19"
+    season_end: "2026-09-26"
+    collector_module: "sports.afl.collector"
+    collector_class: "AFLCollector"
+    schedule:
+      daily_fetch_hour: 20
+      odds_interval_minutes: 60
+      futures_interval_hours: 24
+
+  nascar:
+    active: true
+    sport_code: "nascar"
+    season: "2026"
+    season_start: "2026-02-02"
+    season_end: "2026-11-08"
+    collector_module: "sports.nascar.collector"
+    collector_class: "NASCARCollector"
+    schedule:
+      daily_fetch_hour: 10
+      odds_interval_minutes: 120
+      futures_interval_hours: 24
+
+  indycar:
+    active: true
+    sport_code: "indycar"
+    season: "2026"
+    season_start: "2026-03-01"
+    season_end: "2026-09-13"
+    collector_module: "sports.indycar.collector"
+    collector_class: "IndyCarCollector"
+    schedule:
+      daily_fetch_hour: 10
+      odds_interval_minutes: 120
+      futures_interval_hours: 24
+
+  nfl:
+    active: true
+    sport_code: "nfl"
+    season: "2026"
+    season_start: "2026-09-04"
+    season_end: "2027-01-10"
+    collector_module: "sports.nfl.collector"
+    collector_class: "NFLCollector"
+    schedule:
+      daily_fetch_hour: 8              # Thursday schedule release
+      odds_interval_minutes: 60
+      futures_interval_hours: 24
+
+  ufc:
+    active: true
+    sport_code: "ufc"
+    season: "2026"
+    season_start: "2026-01-01"
+    season_end: "2026-12-31"
+    collector_module: "sports.ufc.collector"
+    collector_class: "UFCCollector"
+    schedule:
+      daily_fetch_hour: 8
+      odds_interval_minutes: 360
+      futures_interval_hours: 24
+
+  fifa_worldcup:
+    active: false                      # activate when tournament approaches
+    sport_code: "fifa_worldcup"
+    season: "2026"
+    season_start: "2026-06-11"
+    season_end: "2026-07-19"
+    collector_module: "sports.fifa_worldcup.collector"
+    collector_class: "FIFAWorldCupCollector"
+    schedule:
+      daily_fetch_hour: 8
+      odds_interval_minutes: 30
+      futures_interval_hours: 12
+
+# ---------------------------------------------------------------------------
+# Bookmaker registry
+# ---------------------------------------------------------------------------
+bookmakers:
+  tab_nz:
+    name: "TAB NZ"
+    type: "SQUARE"
+    enabled: true
+    scraper_class: "core.tab_nz_scraper.TABNZScraper"
+    sports: ["nrl", "afl"]
+    markets:
+      nrl:
+        - margin      # 5‑point winning margin
+        - powerplay   # team to win + margin band
+      afl:
+        - margin      # 10‑point winning margin
+        - first_goal_kicker
+    staking_limits:
+      default: 500
+      maximum: 1000
+    rate_limit_rps: 0.2        # one request every 5s (Selenium is slow)

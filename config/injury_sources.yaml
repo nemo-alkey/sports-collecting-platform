@@ -1,0 +1,108 @@
+# =============================================================================
+# Injury & Team News Source Configuration
+# =============================================================================
+#
+# Used by: ``pipelines/injury_monitor.py`` (InjurySourceConfig, InjuryMonitor)
+#
+# Each sport defines:
+#   sources:        URLs to scrape for injury reports (html/rss).
+#   star_players:   key players whose absence triggers CRITICAL alerts.
+#   team_news_urls: URLs for team‑selection / lineup pages.
+
+mlb:
+  sources:
+    - url: "https://www.mlb.com/injuries"
+      type: html
+    - url: "https://www.rotowire.com/baseball/injuries.php"
+      type: html
+    - url: "https://nitter.net/MLBInjuryNews/rss"
+      type: rss
+  star_players:
+    - "Shohei Ohtani"
+    - "Aaron Judge"
+    - "Mookie Betts"
+    - "Ronald Acuna"
+    - "Juan Soto"
+    - "Mike Trout"
+    - "Corbin Burnes"
+    - "Gerrit Cole"
+    - "Jacob deGrom"
+    - "Spencer Strider"
+  team_news_urls:
+    - "https://www.mlb.com/starting-lineups"
+
+nrl:
+  sources:
+    - url: "https://www.nrl.com/news/topic/injuries/"
+      type: html
+    - url: "https://www.foxsports.com.au/nrl/nrl-premiership/injuries"
+      type: html
+  star_players:
+    - "Nathan Cleary"
+    - "Cameron Munster"
+    - "Latrell Mitchell"
+    - "James Tedesco"
+    - "Payne Haas"
+    - "Harry Grant"
+    - "Kalyn Ponga"
+    - "Jahrome Hughes"
+  team_news_urls:
+    - "https://www.nrl.com/draw/?round=1"
+
+afl:
+  sources:
+    - url: "https://www.afl.com.au/news/tag/injuries"
+      type: html
+  star_players:
+    - "Marcus Bontempelli"
+    - "Christian Petracca"
+    - "Nick Daicos"
+    - "Patrick Cripps"
+    - "Lachie Neale"
+    - "Charlie Curnow"
+    - "Jeremy Cameron"
+    - "Toby Greene"
+  team_news_urls:
+    - "https://www.afl.com.au/fixtures"
+
+fifa:
+  sources:
+    - url: "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/tag/injuries"
+      type: html
+  star_players:
+    - "Kylian Mbappe"
+    - "Erling Haaland"
+    - "Jude Bellingham"
+    - "Vinicius Jr"
+    - "Lamine Yamal"
+    - "Harry Kane"
+    - "Lionel Messi"
+    - "Cristiano Ronaldo"
+  team_news_urls:
+    - "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/teams"
+
+nascar:
+  sources:
+    - url: "https://www.nascar.com/news/"
+      type: html
+  star_players:
+    - "Kyle Larson"
+    - "Chase Elliott"
+    - "William Byron"
+    - "Denny Hamlin"
+    - "Joey Logano"
+    - "Ryan Blaney"
+    - "Christopher Bell"
+    - "Tyler Reddick"
+
+indycar:
+  sources:
+    - url: "https://www.indycar.com/News"
+      type: html
+  star_players:
+    - "Alex Palou"
+    - "Josef Newgarden"
+    - "Scott Dixon"
+    - "Pato O'Ward"
+    - "Colton Herta"
+    - "Will Power"

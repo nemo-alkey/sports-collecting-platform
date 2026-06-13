@@ -1,0 +1,70 @@
+"""
+sports/indycar/models.py — IndyCar-specific data models.
+
+Dataclasses for race schedule, entry lists, qualifying, results, and odds.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional
+
+
+@dataclass
+class IndyCarDriver:
+    """Normalised driver record from config or API."""
+    driver_id: int
+    name: str
+    car_number: str = ""
+    team: str = ""
+    engine: str = ""
+
+
+@dataclass
+class IndyCarRaceSummary:
+    """Lightweight schedule entry."""
+    race_id: str
+    race_name: str
+    track_name: str
+    race_date: str               # ISO-8601
+    scheduled_laps: int = 0
+    scheduled_distance: float = 0.0
+    status: str = "scheduled"
+    track_type: str = ""         # oval / road / street
+
+
+@dataclass
+class IndyCarRaceDetail(IndyCarRaceSummary):
+    """Full race detail with entry list, grid, practice/qualifying times."""
+    entries: List[Dict[str, Any]] = field(default_factory=list)
+    qualifying_results: List[Dict[str, Any]] = field(default_factory=list)
+    practice_times: List[Dict[str, Any]] = field(default_factory=list)
+    # IndyCar specific: push-to-pass seconds remaining per driver
+    push_to_pass: List[Dict[str, Any]] = field(default_factory=list)
+
+
+@dataclass
+class IndyCarOddsEntry:
+    """One odds line."""
+    event_id: str
+    market_type: str             # WIN / PLACE / HEAD_TO_HEAD / POLE_POSITION
+    market_name: str
+    bookmaker: str
+    driver_name: str
+    driver_external_id: str
+    odds: float
+    line: Optional[float] = None
+    timestamp: Optional[str] = None
+
+
+@dataclass
+class IndyCarResult:
+    """Race result."""
+    event_id: str
+    race_name: str = ""
+    finishing_order: List[Dict[str, Any]] = field(default_factory=list)
+    winner_driver_id: int = 0
+    cautions: int = 0
+    lead_changes: int = 0
+    status: str = "official"
+    completed_at: Optional[str] = None

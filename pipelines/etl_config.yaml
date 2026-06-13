@@ -1,0 +1,78 @@
+# ETL Pipeline Configuration
+# =========================
+
+schedules:
+  daily_fetch: "0 0 * * *"
+  hourly_odds: "0 * * * *"
+  futures_update: "0 */4 * * *"
+  results_collection: "*/15 * * * *"
+  live_monitoring: "*/30 * * * * *"
+  tab_nz_odds: "0 */3 * * *"            # every 3 hours (margin markets are slower)
+  ufc_odds: "0 */6 * * *"            # every 6 hours
+  bankroll_snapshot: "0 0 * * 0"        # weekly
+
+alerts:
+  email: "bettor@example.com"
+  sms: "+1234567890"
+  webhook: ""
+
+  conditions:
+    - type: "arbitrage_detected"
+      min_profit: 0.5
+    - type: "steam_move"
+      min_bookmakers: 3
+      time_window: 60
+    - type: "kelly_threshold"
+      fraction: 0.5
+    - type: "drawdown_alert"
+      percentage: 20
+    - type: "integrity_flag"
+      reason: "suspended_market"
+    - type: "integrity_flag"
+      reason: "anomalous_odds"
+
+# Sharp vs square bookmaker classification
+bookmakers:
+  sharp: ["pinnacle", "circa", "bookmaker_eu", "betcris"]
+  square: ["draftkings", "fanduel", "betmgm", "caesars"]
+  exchange: ["betfair"]
+
+# Steam move detection
+steam_detection:
+  min_sharp_books: 3
+  time_window_seconds: 60
+  min_probability_shift: 0.005
+
+# Arbitrage
+arbitrage:
+  min_profit_pct: 0.5
+  max_stake_fraction: 0.10
+  min_bookmakers: 2
+
+# Integrity checks
+integrity:
+  monitor_suspended_markets: true
+  anomalous_odds_threshold: 3.0          # standard deviations
+  venue_change_alert: true
+  late_withdrawal_alert: true
+
+# Bankroll alerts
+bankroll:
+  drawdown_alert_pct: 20                 # alert at 20% drawdown from peak
+  max_exposure_pct: 30                   # max bankroll exposure to open bets
+  risk_of_ruin_threshold: 0.02           # alert when RoR > 2%
+
+# Power rating updates
+power_ratings:
+  regression_to_mean_factor: 0.5         # pull toward 1500 each off-season
+  elo_k_factor: 32
+  update_after_final: true
+
+# Live sports to monitor
+live_sports:
+  - mlb
+  - nrl
+  - afl
+  - nascar
+  - indycar
+  - fifa_worldcup
