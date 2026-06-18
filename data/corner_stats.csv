@@ -1,0 +1,481 @@
+team,opponent,delivery_zone,attackers_in_box,def_rating,xg,outcome
+Arsenal,Bournemouth,near,4,1.12,0.009821,no_goal
+Arsenal,Wolves,short,6,1.02,0.011765,no_goal
+Arsenal,Crystal Palace,far,3,1.1,0.010909,no_goal
+Arsenal,Wolves,penalty,5,1.02,0.020588,no_goal
+Arsenal,Liverpool,near,7,0.78,0.025641,no_goal
+Arsenal,Brentford,penalty,7,1.05,0.025714,no_goal
+Arsenal,Tottenham,far,5,0.92,0.019565,no_goal
+Arsenal,Fulham,short,7,1.0,0.015,no_goal
+Arsenal,Aston Villa,penalty,8,0.88,0.034091,no_goal
+Arsenal,Everton,short,7,1.08,0.013889,no_goal
+Arsenal,Brighton,far,7,0.95,0.025263,no_goal
+Arsenal,Wolves,far,5,1.02,0.017647,no_goal
+Arsenal,Bournemouth,short,4,1.12,0.005357,no_goal
+Arsenal,Fulham,far,7,1.0,0.024,no_goal
+Arsenal,Fulham,far,8,1.0,0.027,no_goal
+Arsenal,Crystal Palace,penalty,5,1.1,0.019091,no_goal
+Arsenal,Liverpool,near,5,0.78,0.017949,no_goal
+Arsenal,Newcastle,far,3,0.82,0.014634,no_goal
+Arsenal,Brighton,far,8,0.95,0.028421,no_goal
+Arsenal,Fulham,penalty,5,1.0,0.021,no_goal
+Arsenal,Brentford,far,8,1.05,0.025714,no_goal
+Arsenal,West Ham,far,6,0.95,0.022105,no_goal
+Arsenal,Brentford,far,6,1.05,0.02,no_goal
+Arsenal,Crystal Palace,short,6,1.1,0.010909,no_goal
+Arsenal,Brighton,far,7,0.95,0.025263,no_goal
+Arsenal,Brighton,penalty,5,0.95,0.022105,no_goal
+Arsenal,Tottenham,penalty,8,0.92,0.032609,no_goal
+Arsenal,Brighton,penalty,4,0.95,0.018947,no_goal
+Arsenal,Newcastle,penalty,4,0.82,0.021951,no_goal
+Arsenal,Brighton,penalty,6,0.95,0.025263,no_goal
+Arsenal,Chelsea,penalty,7,0.85,0.031765,no_goal
+Arsenal,Brighton,far,5,0.95,0.018947,no_goal
+Arsenal,Bournemouth,near,4,1.12,0.009821,no_goal
+Arsenal,Chelsea,penalty,7,0.85,0.031765,no_goal
+Arsenal,Crystal Palace,near,5,1.1,0.012727,no_goal
+Arsenal,Tottenham,far,6,0.92,0.022826,no_goal
+Arsenal,Everton,penalty,9,1.08,0.030556,no_goal
+Arsenal,Chelsea,near,5,0.85,0.016471,no_goal
+Arsenal,Aston Villa,near,4,0.88,0.0125,no_goal
+Arsenal,Newcastle,penalty,5,0.82,0.02561,no_goal
+Liverpool,Crystal Palace,short,5,1.1,0.008182,no_goal
+Liverpool,West Ham,penalty,7,0.95,0.028421,goal
+Liverpool,Tottenham,near,6,0.92,0.018478,no_goal
+Liverpool,Man City,short,5,0.7,0.012857,no_goal
+Liverpool,Arsenal,far,5,0.75,0.024,no_goal
+Liverpool,Wolves,far,4,1.02,0.014706,no_goal
+Liverpool,Tottenham,near,4,0.92,0.011957,no_goal
+Liverpool,Everton,far,5,1.08,0.016667,no_goal
+Liverpool,Man City,far,7,0.7,0.034286,no_goal
+Liverpool,Man City,short,9,0.7,0.03,no_goal
+Liverpool,Man City,penalty,6,0.7,0.034286,no_goal
+Liverpool,Crystal Palace,far,8,1.1,0.024545,no_goal
+Liverpool,Newcastle,penalty,7,0.82,0.032927,no_goal
+Liverpool,West Ham,far,7,0.95,0.025263,no_goal
+Liverpool,Brighton,far,6,0.95,0.022105,no_goal
+Liverpool,West Ham,penalty,6,0.95,0.025263,no_goal
+Liverpool,Fulham,near,4,1.0,0.011,no_goal
+Liverpool,Bournemouth,penalty,5,1.12,0.01875,no_goal
+Liverpool,Brighton,far,6,0.95,0.022105,no_goal
+Liverpool,Crystal Palace,far,6,1.1,0.019091,no_goal
+Liverpool,Bournemouth,penalty,6,1.12,0.021429,no_goal
+Liverpool,Wolves,far,6,1.02,0.020588,no_goal
+Liverpool,Crystal Palace,far,5,1.1,0.016364,no_goal
+Liverpool,Aston Villa,far,5,0.88,0.020455,no_goal
+Liverpool,Arsenal,penalty,7,0.75,0.036,no_goal
+Liverpool,Brentford,near,7,1.05,0.019048,no_goal
+Liverpool,Arsenal,far,6,0.75,0.028,no_goal
+Liverpool,Bournemouth,far,3,1.12,0.010714,no_goal
+Liverpool,Man City,short,6,0.7,0.017143,no_goal
+Liverpool,Crystal Palace,penalty,6,1.1,0.021818,no_goal
+Liverpool,Aston Villa,short,7,0.88,0.017045,no_goal
+Liverpool,Wolves,penalty,6,1.02,0.023529,no_goal
+Liverpool,Brentford,penalty,5,1.05,0.02,no_goal
+Liverpool,West Ham,far,7,0.95,0.025263,no_goal
+Liverpool,Arsenal,far,1,0.75,0.008,no_goal
+Liverpool,Brentford,penalty,6,1.05,0.022857,no_goal
+Liverpool,Man City,far,5,0.7,0.025714,no_goal
+Liverpool,Man City,far,8,0.7,0.038571,no_goal
+Liverpool,Arsenal,far,5,0.75,0.024,no_goal
+Liverpool,Wolves,far,3,1.02,0.011765,no_goal
+Man City,Everton,penalty,3,1.08,0.013889,no_goal
+Man City,Liverpool,far,6,0.78,0.026923,no_goal
+Man City,Brentford,near,3,1.05,0.007619,no_goal
+Man City,Newcastle,far,6,0.82,0.02561,no_goal
+Man City,Chelsea,far,5,0.85,0.021176,no_goal
+Man City,Arsenal,far,6,0.75,0.028,no_goal
+Man City,Aston Villa,short,4,0.88,0.006818,no_goal
+Man City,Arsenal,far,3,0.75,0.016,no_goal
+Man City,Brentford,far,4,1.05,0.014286,no_goal
+Man City,Fulham,short,6,1.0,0.012,no_goal
+Man City,Tottenham,short,6,0.92,0.013043,no_goal
+Man City,Tottenham,penalty,2,0.92,0.013043,no_goal
+Man City,Arsenal,short,4,0.75,0.008,no_goal
+Man City,Bournemouth,penalty,4,1.12,0.016071,no_goal
+Man City,Tottenham,penalty,6,0.92,0.026087,no_goal
+Man City,Bournemouth,far,3,1.12,0.010714,no_goal
+Man City,Brighton,short,3,0.95,0.003158,no_goal
+Man City,Crystal Palace,far,6,1.1,0.019091,no_goal
+Man City,Brighton,far,5,0.95,0.018947,no_goal
+Man City,Bournemouth,short,6,1.12,0.010714,no_goal
+Man City,Newcastle,penalty,4,0.82,0.021951,no_goal
+Man City,Everton,far,5,1.08,0.016667,no_goal
+Man City,Fulham,penalty,7,1.0,0.027,no_goal
+Man City,Wolves,short,6,1.02,0.011765,no_goal
+Man City,Fulham,near,3,1.0,0.008,no_goal
+Man City,Fulham,penalty,6,1.0,0.024,no_goal
+Man City,Aston Villa,near,3,0.88,0.009091,no_goal
+Man City,Crystal Palace,penalty,6,1.1,0.021818,no_goal
+Man City,Newcastle,short,4,0.82,0.007317,no_goal
+Man City,Everton,far,6,1.08,0.019444,no_goal
+Man City,Tottenham,short,2,0.92,0.001,no_goal
+Man City,Fulham,short,2,1.0,0.001,no_goal
+Man City,Newcastle,penalty,5,0.82,0.02561,no_goal
+Man City,Brentford,near,6,1.05,0.01619,no_goal
+Man City,Tottenham,penalty,6,0.92,0.026087,no_goal
+Man City,Wolves,penalty,5,1.02,0.020588,no_goal
+Man City,Bournemouth,near,6,1.12,0.015179,no_goal
+Man City,Aston Villa,near,4,0.88,0.0125,no_goal
+Man City,Liverpool,penalty,3,0.78,0.019231,no_goal
+Man City,Tottenham,far,7,0.92,0.026087,no_goal
+Brentford,Crystal Palace,far,6,1.1,0.019091,no_goal
+Brentford,Crystal Palace,penalty,7,1.1,0.024545,no_goal
+Brentford,Brighton,penalty,7,0.95,0.028421,no_goal
+Brentford,Everton,near,8,1.08,0.021296,no_goal
+Brentford,West Ham,far,7,0.95,0.025263,no_goal
+Brentford,Aston Villa,far,8,0.88,0.030682,no_goal
+Brentford,Newcastle,near,8,0.82,0.028049,no_goal
+Brentford,Wolves,penalty,5,1.02,0.020588,no_goal
+Brentford,Chelsea,far,7,0.85,0.028235,no_goal
+Brentford,Liverpool,far,8,0.78,0.034615,no_goal
+Brentford,Crystal Palace,near,7,1.1,0.018182,no_goal
+Brentford,West Ham,near,8,0.95,0.024211,no_goal
+Brentford,Tottenham,near,6,0.92,0.018478,no_goal
+Brentford,West Ham,far,7,0.95,0.025263,no_goal
+Brentford,Brighton,penalty,9,0.95,0.034737,no_goal
+Brentford,Wolves,far,6,1.02,0.020588,no_goal
+Brentford,Brighton,short,7,0.95,0.015789,no_goal
+Brentford,Fulham,near,7,1.0,0.02,no_goal
+Brentford,West Ham,far,7,0.95,0.025263,no_goal
+Brentford,Newcastle,near,5,0.82,0.017073,no_goal
+Brentford,Crystal Palace,far,8,1.1,0.024545,no_goal
+Brentford,Chelsea,far,7,0.85,0.028235,no_goal
+Brentford,Crystal Palace,near,6,1.1,0.015455,goal
+Brentford,Aston Villa,near,7,0.88,0.022727,no_goal
+Brentford,Everton,short,8,1.08,0.016667,no_goal
+Brentford,Everton,far,9,1.08,0.027778,no_goal
+Brentford,Tottenham,far,7,0.92,0.026087,no_goal
+Brentford,Brighton,far,7,0.95,0.025263,no_goal
+Brentford,Aston Villa,short,9,0.88,0.023864,no_goal
+Brentford,West Ham,near,6,0.95,0.017895,no_goal
+Brentford,West Ham,penalty,7,0.95,0.028421,no_goal
+Brentford,Aston Villa,far,7,0.88,0.027273,no_goal
+Brentford,Bournemouth,penalty,7,1.12,0.024107,no_goal
+Brentford,Fulham,near,8,1.0,0.023,no_goal
+Brentford,Wolves,far,9,1.02,0.029412,no_goal
+Brentford,Bournemouth,far,8,1.12,0.024107,no_goal
+Brentford,Brighton,far,9,0.95,0.031579,no_goal
+Brentford,Wolves,far,8,1.02,0.026471,no_goal
+Brentford,Liverpool,near,10,0.78,0.037179,no_goal
+Brentford,Bournemouth,short,7,1.12,0.013393,no_goal
+Everton,Newcastle,penalty,4,0.82,0.021951,no_goal
+Everton,Tottenham,near,4,0.92,0.011957,no_goal
+Everton,Chelsea,far,4,0.85,0.017647,no_goal
+Everton,Liverpool,penalty,6,0.78,0.030769,no_goal
+Everton,Tottenham,penalty,4,0.92,0.019565,no_goal
+Everton,Newcastle,penalty,11,0.82,0.047561,no_goal
+Everton,Liverpool,far,9,0.78,0.038462,no_goal
+Everton,Fulham,penalty,6,1.0,0.024,no_goal
+Everton,Bournemouth,penalty,9,1.12,0.029464,no_goal
+Everton,Brighton,near,7,0.95,0.021053,no_goal
+Everton,Crystal Palace,near,8,1.1,0.020909,no_goal
+Everton,Wolves,near,9,1.02,0.02549,no_goal
+Everton,Brighton,short,8,0.95,0.018947,no_goal
+Everton,West Ham,far,6,0.95,0.022105,no_goal
+Everton,Brighton,far,7,0.95,0.025263,no_goal
+Everton,Arsenal,near,6,0.75,0.022667,no_goal
+Everton,Aston Villa,penalty,6,0.88,0.027273,no_goal
+Everton,Newcastle,near,4,0.82,0.013415,no_goal
+Everton,Bournemouth,near,6,1.12,0.015179,no_goal
+Everton,West Ham,near,6,0.95,0.017895,no_goal
+Everton,Tottenham,near,8,0.92,0.025,no_goal
+Everton,Newcastle,far,6,0.82,0.02561,no_goal
+Everton,Fulham,far,3,1.0,0.012,no_goal
+Everton,Newcastle,penalty,8,0.82,0.036585,no_goal
+Everton,Fulham,near,9,1.0,0.026,no_goal
+Everton,Newcastle,near,8,0.82,0.028049,no_goal
+Everton,Man City,near,11,0.7,0.045714,no_goal
+Everton,Wolves,near,5,1.02,0.013725,no_goal
+Everton,Brighton,near,6,0.95,0.017895,no_goal
+Everton,Aston Villa,near,7,0.88,0.022727,no_goal
+Everton,Aston Villa,near,7,0.88,0.022727,no_goal
+Everton,Fulham,far,5,1.0,0.018,no_goal
+Everton,Wolves,penalty,4,1.02,0.017647,no_goal
+Everton,Brighton,far,6,0.95,0.022105,no_goal
+Everton,Chelsea,far,6,0.85,0.024706,no_goal
+Everton,Man City,near,6,0.7,0.024286,no_goal
+Everton,Wolves,short,5,1.02,0.008824,no_goal
+Everton,Fulham,short,6,1.0,0.012,no_goal
+Everton,Arsenal,near,7,0.75,0.026667,no_goal
+Everton,Bournemouth,near,6,1.12,0.015179,no_goal
+Wolves,Fulham,short,6,1.0,0.012,no_goal
+Wolves,Bournemouth,penalty,5,1.12,0.01875,no_goal
+Wolves,Aston Villa,penalty,5,0.88,0.023864,no_goal
+Wolves,Newcastle,far,8,0.82,0.032927,no_goal
+Wolves,West Ham,far,7,0.95,0.025263,no_goal
+Wolves,Newcastle,near,5,0.82,0.017073,no_goal
+Wolves,Man City,far,5,0.7,0.025714,no_goal
+Wolves,Everton,near,5,1.08,0.012963,no_goal
+Wolves,Brighton,far,7,0.95,0.025263,no_goal
+Wolves,Bournemouth,penalty,7,1.12,0.024107,no_goal
+Wolves,Brighton,near,5,0.95,0.014737,no_goal
+Wolves,Newcastle,far,5,0.82,0.021951,no_goal
+Wolves,Crystal Palace,far,3,1.1,0.010909,no_goal
+Wolves,Tottenham,short,7,0.92,0.016304,no_goal
+Wolves,Liverpool,near,8,0.78,0.029487,no_goal
+Wolves,Arsenal,short,7,0.75,0.02,no_goal
+Wolves,Brentford,short,8,1.05,0.017143,no_goal
+Wolves,West Ham,far,7,0.95,0.025263,no_goal
+Wolves,Everton,near,10,1.08,0.026852,no_goal
+Wolves,Brentford,short,5,1.05,0.008571,no_goal
+Wolves,Brentford,short,9,1.05,0.02,no_goal
+Wolves,Chelsea,far,4,0.85,0.017647,no_goal
+Wolves,Fulham,penalty,6,1.0,0.024,no_goal
+Wolves,Chelsea,far,6,0.85,0.024706,no_goal
+Wolves,Brighton,penalty,4,0.95,0.018947,no_goal
+Wolves,Bournemouth,near,5,1.12,0.0125,no_goal
+Wolves,Newcastle,far,4,0.82,0.018293,no_goal
+Wolves,Brighton,far,6,0.95,0.022105,no_goal
+Wolves,Brighton,penalty,6,0.95,0.025263,no_goal
+Wolves,Tottenham,penalty,7,0.92,0.029348,no_goal
+Wolves,Aston Villa,far,6,0.88,0.023864,no_goal
+Wolves,Fulham,penalty,7,1.0,0.027,no_goal
+Wolves,Everton,penalty,7,1.08,0.025,no_goal
+Wolves,Liverpool,penalty,4,0.78,0.023077,no_goal
+Wolves,Everton,near,7,1.08,0.018519,no_goal
+Wolves,Fulham,far,6,1.0,0.021,no_goal
+Wolves,Man City,short,8,0.7,0.025714,no_goal
+Wolves,Tottenham,near,7,0.92,0.021739,no_goal
+Wolves,Fulham,short,4,1.0,0.006,no_goal
+Wolves,Man City,penalty,5,0.7,0.03,no_goal
+Chelsea,Wolves,far,5,1.02,0.017647,no_goal
+Chelsea,Crystal Palace,penalty,3,1.1,0.013636,no_goal
+Chelsea,Arsenal,penalty,3,0.75,0.02,no_goal
+Chelsea,Fulham,near,5,1.0,0.014,no_goal
+Chelsea,Aston Villa,far,5,0.88,0.020455,no_goal
+Chelsea,Brentford,far,7,1.05,0.022857,goal
+Chelsea,Brighton,penalty,7,0.95,0.028421,no_goal
+Chelsea,Aston Villa,short,7,0.88,0.017045,no_goal
+Chelsea,Brighton,far,6,0.95,0.022105,no_goal
+Chelsea,Aston Villa,far,5,0.88,0.020455,no_goal
+Chelsea,Newcastle,short,7,0.82,0.018293,no_goal
+Chelsea,Everton,penalty,6,1.08,0.022222,no_goal
+Chelsea,Tottenham,short,5,0.92,0.009783,no_goal
+Chelsea,West Ham,near,7,0.95,0.021053,no_goal
+Chelsea,Fulham,far,4,1.0,0.015,no_goal
+Chelsea,West Ham,penalty,5,0.95,0.022105,no_goal
+Chelsea,Fulham,far,6,1.0,0.021,no_goal
+Chelsea,Bournemouth,penalty,4,1.12,0.016071,no_goal
+Chelsea,Brighton,near,3,0.95,0.008421,no_goal
+Chelsea,Brentford,penalty,6,1.05,0.022857,no_goal
+Chelsea,Tottenham,far,7,0.92,0.026087,no_goal
+Chelsea,Newcastle,short,5,0.82,0.010976,no_goal
+Chelsea,Fulham,penalty,2,1.0,0.012,no_goal
+Chelsea,Wolves,penalty,4,1.02,0.017647,no_goal
+Chelsea,Newcastle,short,4,0.82,0.007317,no_goal
+Chelsea,West Ham,penalty,6,0.95,0.025263,no_goal
+Chelsea,Fulham,short,7,1.0,0.015,no_goal
+Chelsea,Everton,far,3,1.08,0.011111,no_goal
+Chelsea,Wolves,near,5,1.02,0.013725,no_goal
+Chelsea,Liverpool,short,6,0.78,0.015385,no_goal
+Chelsea,Arsenal,near,6,0.75,0.022667,no_goal
+Chelsea,Brighton,far,5,0.95,0.018947,no_goal
+Chelsea,West Ham,penalty,7,0.95,0.028421,no_goal
+Chelsea,Man City,far,5,0.7,0.025714,no_goal
+Chelsea,Brentford,near,5,1.05,0.013333,no_goal
+Chelsea,Bournemouth,penalty,6,1.12,0.021429,no_goal
+Chelsea,Wolves,short,3,1.02,0.002941,no_goal
+Chelsea,Newcastle,near,4,0.82,0.013415,no_goal
+Chelsea,Fulham,far,5,1.0,0.018,no_goal
+Chelsea,Liverpool,far,4,0.78,0.019231,no_goal
+Newcastle,Brighton,penalty,1,0.95,0.009474,no_goal
+Newcastle,Tottenham,far,7,0.92,0.026087,no_goal
+Newcastle,Arsenal,short,4,0.75,0.008,no_goal
+Newcastle,Chelsea,far,6,0.85,0.024706,no_goal
+Newcastle,Wolves,far,6,1.02,0.020588,no_goal
+Newcastle,Crystal Palace,far,8,1.1,0.024545,no_goal
+Newcastle,Crystal Palace,penalty,5,1.1,0.019091,no_goal
+Newcastle,Arsenal,short,4,0.75,0.008,no_goal
+Newcastle,Bournemouth,penalty,4,1.12,0.016071,no_goal
+Newcastle,Bournemouth,near,8,1.12,0.020536,no_goal
+Newcastle,Wolves,near,5,1.02,0.013725,no_goal
+Newcastle,West Ham,far,5,0.95,0.018947,no_goal
+Newcastle,Everton,short,6,1.08,0.011111,no_goal
+Newcastle,Bournemouth,near,8,1.12,0.020536,no_goal
+Newcastle,Chelsea,short,4,0.85,0.007059,goal
+Newcastle,Wolves,near,8,1.02,0.022549,no_goal
+Newcastle,Brentford,far,7,1.05,0.022857,no_goal
+Newcastle,Wolves,penalty,4,1.02,0.017647,no_goal
+Newcastle,Bournemouth,far,6,1.12,0.01875,no_goal
+Newcastle,Brighton,penalty,6,0.95,0.025263,no_goal
+Newcastle,West Ham,penalty,3,0.95,0.015789,no_goal
+Newcastle,Crystal Palace,penalty,7,1.1,0.024545,no_goal
+Newcastle,Bournemouth,far,3,1.12,0.010714,no_goal
+Newcastle,Fulham,far,5,1.0,0.018,no_goal
+Newcastle,Aston Villa,near,4,0.88,0.0125,no_goal
+Newcastle,Aston Villa,short,6,0.88,0.013636,goal
+Newcastle,Everton,near,6,1.08,0.015741,no_goal
+Newcastle,Wolves,short,5,1.02,0.008824,no_goal
+Newcastle,Wolves,near,4,1.02,0.010784,no_goal
+Newcastle,Bournemouth,near,4,1.12,0.009821,no_goal
+Newcastle,Crystal Palace,near,8,1.1,0.020909,no_goal
+Newcastle,Bournemouth,short,5,1.12,0.008036,no_goal
+Newcastle,Fulham,far,8,1.0,0.027,no_goal
+Newcastle,Bournemouth,penalty,8,1.12,0.026786,no_goal
+Newcastle,Brighton,short,2,0.95,0.001,no_goal
+Newcastle,Aston Villa,near,4,0.88,0.0125,no_goal
+Newcastle,West Ham,penalty,6,0.95,0.025263,no_goal
+Newcastle,Wolves,near,5,1.02,0.013725,no_goal
+Newcastle,Man City,far,4,0.7,0.021429,no_goal
+Newcastle,Crystal Palace,penalty,4,1.1,0.016364,no_goal
+Tottenham,Wolves,near,6,1.02,0.016667,no_goal
+Tottenham,Crystal Palace,far,4,1.1,0.013636,no_goal
+Tottenham,West Ham,far,5,0.95,0.018947,no_goal
+Tottenham,Arsenal,far,4,0.75,0.02,no_goal
+Tottenham,Fulham,near,4,1.0,0.011,no_goal
+Tottenham,Arsenal,far,4,0.75,0.02,no_goal
+Tottenham,Newcastle,penalty,5,0.82,0.02561,no_goal
+Tottenham,Crystal Palace,far,4,1.1,0.013636,no_goal
+Tottenham,Arsenal,near,5,0.75,0.018667,no_goal
+Tottenham,Brighton,penalty,6,0.95,0.025263,no_goal
+Tottenham,Arsenal,near,5,0.75,0.018667,no_goal
+Tottenham,Wolves,penalty,6,1.02,0.023529,no_goal
+Tottenham,Fulham,penalty,5,1.0,0.021,no_goal
+Tottenham,Everton,short,4,1.08,0.005556,no_goal
+Tottenham,Chelsea,penalty,6,0.85,0.028235,no_goal
+Tottenham,Everton,short,5,1.08,0.008333,no_goal
+Tottenham,West Ham,far,4,0.95,0.015789,no_goal
+Tottenham,Chelsea,far,7,0.85,0.028235,no_goal
+Tottenham,Arsenal,short,5,0.75,0.012,no_goal
+Tottenham,Newcastle,far,4,0.82,0.018293,no_goal
+Tottenham,Newcastle,short,9,0.82,0.02561,no_goal
+Tottenham,Arsenal,short,5,0.75,0.012,no_goal
+Tottenham,Fulham,short,6,1.0,0.012,no_goal
+Tottenham,Aston Villa,near,3,0.88,0.009091,no_goal
+Tottenham,Everton,penalty,2,1.08,0.011111,no_goal
+Tottenham,Aston Villa,penalty,5,0.88,0.023864,no_goal
+Tottenham,Fulham,near,6,1.0,0.017,no_goal
+Tottenham,Bournemouth,far,4,1.12,0.013393,no_goal
+Tottenham,West Ham,penalty,7,0.95,0.028421,no_goal
+Tottenham,Brentford,penalty,3,1.05,0.014286,no_goal
+Tottenham,Arsenal,far,6,0.75,0.028,no_goal
+Tottenham,Aston Villa,penalty,3,0.88,0.017045,no_goal
+Tottenham,Newcastle,far,5,0.82,0.021951,no_goal
+Tottenham,Brentford,near,6,1.05,0.01619,goal
+Tottenham,Liverpool,near,6,0.78,0.021795,no_goal
+Tottenham,Brentford,short,4,1.05,0.005714,no_goal
+Tottenham,Crystal Palace,near,4,1.1,0.01,no_goal
+Tottenham,West Ham,far,4,0.95,0.015789,no_goal
+Tottenham,Bournemouth,near,2,1.12,0.004464,no_goal
+Tottenham,Wolves,far,6,1.02,0.020588,no_goal
+West Ham,Everton,penalty,3,1.08,0.013889,no_goal
+West Ham,Everton,short,6,1.08,0.011111,no_goal
+West Ham,Chelsea,near,6,0.85,0.02,no_goal
+West Ham,Newcastle,far,6,0.82,0.02561,no_goal
+West Ham,Bournemouth,near,5,1.12,0.0125,no_goal
+West Ham,Bournemouth,short,7,1.12,0.013393,no_goal
+West Ham,Man City,short,5,0.7,0.012857,no_goal
+West Ham,Brighton,short,6,0.95,0.012632,no_goal
+West Ham,Fulham,penalty,6,1.0,0.024,no_goal
+West Ham,Arsenal,near,2,0.75,0.006667,no_goal
+West Ham,Bournemouth,penalty,6,1.12,0.021429,no_goal
+West Ham,Crystal Palace,short,6,1.1,0.010909,no_goal
+West Ham,Chelsea,near,6,0.85,0.02,goal
+West Ham,Liverpool,near,8,0.78,0.029487,no_goal
+West Ham,Fulham,near,4,1.0,0.011,no_goal
+West Ham,Arsenal,short,6,0.75,0.016,no_goal
+West Ham,Liverpool,near,6,0.78,0.021795,no_goal
+West Ham,Aston Villa,near,4,0.88,0.0125,no_goal
+West Ham,Arsenal,far,7,0.75,0.032,no_goal
+West Ham,Everton,near,6,1.08,0.015741,no_goal
+West Ham,Man City,near,6,0.7,0.024286,no_goal
+West Ham,Arsenal,far,6,0.75,0.028,no_goal
+West Ham,Brighton,near,6,0.95,0.017895,no_goal
+West Ham,Aston Villa,near,3,0.88,0.009091,no_goal
+West Ham,Brighton,near,4,0.95,0.011579,no_goal
+West Ham,Crystal Palace,far,10,1.1,0.03,no_goal
+West Ham,Arsenal,far,5,0.75,0.024,no_goal
+West Ham,Arsenal,near,3,0.75,0.010667,no_goal
+West Ham,Man City,near,6,0.7,0.024286,no_goal
+West Ham,Brentford,near,7,1.05,0.019048,no_goal
+West Ham,Crystal Palace,short,5,1.1,0.008182,no_goal
+West Ham,Tottenham,near,7,0.92,0.021739,no_goal
+West Ham,Newcastle,near,4,0.82,0.013415,no_goal
+West Ham,Liverpool,near,8,0.78,0.029487,no_goal
+West Ham,Crystal Palace,near,5,1.1,0.012727,no_goal
+West Ham,Brighton,penalty,3,0.95,0.015789,no_goal
+West Ham,Wolves,near,3,1.02,0.007843,no_goal
+West Ham,Wolves,near,6,1.02,0.016667,no_goal
+West Ham,Brighton,near,6,0.95,0.017895,no_goal
+West Ham,Brighton,near,5,0.95,0.014737,no_goal
+Fulham,Bournemouth,near,4,1.12,0.009821,no_goal
+Fulham,Bournemouth,penalty,6,1.12,0.021429,no_goal
+Fulham,Man City,far,9,0.7,0.042857,no_goal
+Fulham,Aston Villa,far,3,0.88,0.013636,no_goal
+Fulham,Newcastle,far,5,0.82,0.021951,no_goal
+Fulham,West Ham,near,7,0.95,0.021053,no_goal
+Fulham,Aston Villa,penalty,7,0.88,0.030682,no_goal
+Fulham,Brighton,near,8,0.95,0.024211,no_goal
+Fulham,Brentford,near,8,1.05,0.021905,no_goal
+Fulham,Tottenham,penalty,8,0.92,0.032609,no_goal
+Fulham,Crystal Palace,penalty,5,1.1,0.019091,no_goal
+Fulham,Wolves,penalty,4,1.02,0.017647,no_goal
+Fulham,Man City,penalty,2,0.7,0.017143,no_goal
+Fulham,Liverpool,short,3,0.78,0.003846,no_goal
+Fulham,Chelsea,near,5,0.85,0.016471,no_goal
+Fulham,Newcastle,near,5,0.82,0.017073,no_goal
+Fulham,Crystal Palace,penalty,9,1.1,0.03,no_goal
+Fulham,Man City,penalty,6,0.7,0.034286,no_goal
+Fulham,Brighton,short,4,0.95,0.006316,no_goal
+Fulham,Man City,far,4,0.7,0.021429,no_goal
+Fulham,Bournemouth,near,4,1.12,0.009821,no_goal
+Fulham,Brentford,near,6,1.05,0.01619,no_goal
+Fulham,Everton,short,4,1.08,0.005556,no_goal
+Fulham,Brentford,short,6,1.05,0.011429,no_goal
+Fulham,Tottenham,short,7,0.92,0.016304,no_goal
+Fulham,Liverpool,penalty,2,0.78,0.015385,no_goal
+Fulham,Arsenal,short,5,0.75,0.012,no_goal
+Fulham,Tottenham,short,6,0.92,0.013043,no_goal
+Fulham,Tottenham,near,6,0.92,0.018478,no_goal
+Fulham,Tottenham,penalty,6,0.92,0.026087,no_goal
+Fulham,Chelsea,near,5,0.85,0.016471,no_goal
+Fulham,Bournemouth,short,6,1.12,0.010714,no_goal
+Fulham,Arsenal,near,7,0.75,0.026667,no_goal
+Fulham,Crystal Palace,penalty,4,1.1,0.016364,no_goal
+Fulham,Arsenal,near,7,0.75,0.026667,no_goal
+Fulham,Crystal Palace,short,4,1.1,0.005455,no_goal
+Fulham,Bournemouth,short,7,1.12,0.013393,no_goal
+Fulham,Aston Villa,near,7,0.88,0.022727,no_goal
+Fulham,Brighton,near,4,0.95,0.011579,no_goal
+Fulham,Man City,short,7,0.7,0.021429,no_goal
+Aston Villa,Man City,far,5,0.7,0.025714,no_goal
+Aston Villa,Man City,penalty,6,0.7,0.034286,no_goal
+Aston Villa,Liverpool,far,6,0.78,0.026923,goal
+Aston Villa,Arsenal,short,6,0.75,0.016,no_goal
+Aston Villa,Bournemouth,far,6,1.12,0.01875,no_goal
+Aston Villa,Newcastle,far,7,0.82,0.029268,no_goal
+Aston Villa,Newcastle,far,6,0.82,0.02561,no_goal
+Aston Villa,Brentford,far,4,1.05,0.014286,no_goal
+Aston Villa,Everton,near,6,1.08,0.015741,no_goal
+Aston Villa,Newcastle,near,3,0.82,0.009756,no_goal
+Aston Villa,Newcastle,penalty,7,0.82,0.032927,no_goal
+Aston Villa,Crystal Palace,short,3,1.1,0.002727,no_goal
+Aston Villa,Tottenham,far,7,0.92,0.026087,no_goal
+Aston Villa,Bournemouth,near,6,1.12,0.015179,no_goal
+Aston Villa,Liverpool,penalty,5,0.78,0.026923,no_goal
+Aston Villa,Bournemouth,far,6,1.12,0.01875,no_goal
+Aston Villa,Bournemouth,penalty,7,1.12,0.024107,no_goal
+Aston Villa,Chelsea,far,7,0.85,0.028235,no_goal
+Aston Villa,Everton,far,4,1.08,0.013889,no_goal
+Aston Villa,Newcastle,near,6,0.82,0.020732,no_goal
+Aston Villa,Wolves,near,5,1.02,0.013725,no_goal
+Aston Villa,Man City,short,5,0.7,0.012857,no_goal
+Aston Villa,Newcastle,near,3,0.82,0.009756,no_goal
+Aston Villa,Crystal Palace,far,6,1.1,0.019091,no_goal
+Aston Villa,Brighton,penalty,3,0.95,0.015789,no_goal
+Aston Villa,Wolves,penalty,7,1.02,0.026471,no_goal
+Aston Villa,Crystal Palace,near,3,1.1,0.007273,no_goal
+Aston Villa,Brighton,short,6,0.95,0.012632,no_goal
+Aston Villa,Liverpool,far,2,0.78,0.011538,no_goal
+Aston Villa,Brentford,far,4,1.05,0.014286,no_goal
+Aston Villa,West Ham,far,3,0.95,0.012632,no_goal
+Aston Villa,Chelsea,far,6,0.85,0.024706,no_goal
+Aston Villa,Newcastle,far,5,0.82,0.021951,no_goal
+Aston Villa,Liverpool,near,5,0.78,0.017949,no_goal
+Aston Villa,Tottenham,penalty,6,0.92,0.026087,no_goal
+Aston Villa,Everton,short,4,1.08,0.005556,no_goal
+Aston Villa,Fulham,near,8,1.0,0.023,no_goal
+Aston Villa,Brentford,far,5,1.05,0.017143,no_goal
+Aston Villa,Bournemouth,near,4,1.12,0.009821,no_goal
+Aston Villa,Arsenal,far,5,0.75,0.024,no_goal

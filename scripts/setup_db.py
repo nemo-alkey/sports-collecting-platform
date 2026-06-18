@@ -96,7 +96,6 @@ def main() -> None:
             session.add(Bookmaker(
                 name="TAB NZ",
                 bookmaker_type="SQUARE",
-                rate_limit_rps=0.2,
             ))
             session.commit()
             print("  Seeded bookmaker: TAB NZ (SQUARE)")

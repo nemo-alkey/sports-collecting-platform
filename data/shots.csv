@@ -1,0 +1,401 @@
+shot_id,team,player,distance,angle,body_part,game_situation,is_goal
+shot_0001,Melbourne Storm,Papenhuyzen,54.2,23.5,hand,open_play,0
+shot_0002,Melbourne Storm,Meaney,31.5,8.2,hand,set_piece,1
+shot_0003,Sydney Roosters,Tupou,31.4,33.2,hand,kick_return,0
+shot_0004,Penrith Panthers,Tago,26.8,18.7,shoulder,open_play,0
+shot_0005,Melbourne Storm,Coates,64.8,41.9,head,counter_attack,0
+shot_0006,Cronulla Sharks,Kennedy,39.7,58.4,foot,kick_return,0
+shot_0007,Melbourne Storm,Papenhuyzen,47.6,53.6,shoulder,kick_return,0
+shot_0008,Cronulla Sharks,Mulitalo,33.4,58.8,hand,open_play,0
+shot_0009,Melbourne Storm,Meaney,45.6,37.8,hand,set_piece,0
+shot_0010,Sydney Roosters,Manu,64.3,53.8,hand,open_play,0
+shot_0011,South Sydney Rabbitohs,Mitchell,20.0,71.7,head,open_play,0
+shot_0012,Cronulla Sharks,Ramien,16.5,17.7,foot,set_piece,0
+shot_0013,Cronulla Sharks,Katoa,30.2,22.2,shoulder,set_piece,0
+shot_0014,Brisbane Broncos,Walsh,17.0,19.0,foot,set_piece,0
+shot_0015,North Queensland Cowboys,Feldt,22.0,38.9,shoulder,counter_attack,0
+shot_0016,South Sydney Rabbitohs,Johnston,14.7,32.5,hand,scrum,0
+shot_0017,South Sydney Rabbitohs,Wighton,56.0,36.3,hand,set_piece,0
+shot_0018,Sydney Roosters,Walker,28.7,19.1,shoulder,kick_return,0
+shot_0019,Parramatta Eels,Penisini,6.7,69.6,head,counter_attack,0
+shot_0020,Brisbane Broncos,Mam,68.5,72.4,hand,set_piece,0
+shot_0021,Penrith Panthers,Cleary,47.4,72.4,hand,set_piece,0
+shot_0022,Sydney Roosters,Tupou,55.4,47.4,foot,open_play,0
+shot_0023,Parramatta Eels,Penisini,71.5,33.4,hand,open_play,1
+shot_0024,Sydney Roosters,Tupou,20.4,12.6,foot,open_play,0
+shot_0025,Parramatta Eels,Gutherson,37.2,25.0,hand,set_piece,0
+shot_0026,North Queensland Cowboys,Dearden,58.2,56.4,hand,open_play,0
+shot_0027,Cronulla Sharks,Ramien,34.2,50.2,foot,scrum,0
+shot_0028,Cronulla Sharks,Mulitalo,59.8,15.7,hand,set_piece,0
+shot_0029,Penrith Panthers,To'o,34.0,62.9,hand,counter_attack,0
+shot_0030,Melbourne Storm,Papenhuyzen,46.9,38.2,hand,open_play,0
+shot_0031,Sydney Roosters,Walker,30.6,34.9,head,kick_return,0
+shot_0032,Brisbane Broncos,Cobbo,22.8,54.5,hand,set_piece,0
+shot_0033,North Queensland Cowboys,Dearden,18.9,22.1,hand,counter_attack,1
+shot_0034,Parramatta Eels,Gutherson,10.2,34.7,shoulder,set_piece,1
+shot_0035,Melbourne Storm,Munster,11.7,12.4,head,set_piece,0
+shot_0036,Sydney Roosters,Tupou,42.6,42.8,hand,set_piece,0
+shot_0037,South Sydney Rabbitohs,Walker,48.2,26.7,hand,open_play,0
+shot_0038,North Queensland Cowboys,Holmes,76.0,70.6,hand,set_piece,0
+shot_0039,Melbourne Storm,Papenhuyzen,38.7,36.2,hand,open_play,1
+shot_0040,Sydney Roosters,Manu,23.8,32.7,hand,open_play,0
+shot_0041,Brisbane Broncos,Arthars,24.6,45.6,shoulder,open_play,0
+shot_0042,Melbourne Storm,Meaney,17.2,25.2,hand,open_play,0
+shot_0043,South Sydney Rabbitohs,Wighton,35.6,66.5,head,open_play,0
+shot_0044,South Sydney Rabbitohs,Mitchell,3.4,53.4,foot,open_play,0
+shot_0045,Cronulla Sharks,Katoa,5.0,13.0,head,kick_return,0
+shot_0046,Parramatta Eels,Simonsson,39.7,32.2,hand,open_play,0
+shot_0047,Brisbane Broncos,Staggs,19.9,23.7,hand,counter_attack,0
+shot_0048,Cronulla Sharks,Katoa,54.9,69.2,hand,open_play,0
+shot_0049,Penrith Panthers,Tago,7.5,50.7,hand,kick_return,0
+shot_0050,Sydney Roosters,Manu,17.4,48.2,hand,open_play,0
+shot_0051,Sydney Roosters,Suaalii,27.3,57.6,head,open_play,0
+shot_0052,Cronulla Sharks,Mulitalo,23.5,12.5,foot,open_play,0
+shot_0053,Parramatta Eels,Gutherson,14.9,76.8,hand,scrum,0
+shot_0054,Melbourne Storm,Meaney,32.2,50.2,hand,set_piece,0
+shot_0055,Cronulla Sharks,Katoa,18.9,10.0,hand,set_piece,0
+shot_0056,Sydney Roosters,Manu,32.1,72.7,shoulder,set_piece,0
+shot_0057,Melbourne Storm,Coates,36.7,45.9,hand,counter_attack,0
+shot_0058,Sydney Roosters,Suaalii,47.8,29.7,foot,open_play,0
+shot_0059,Cronulla Sharks,Katoa,63.3,26.2,hand,counter_attack,0
+shot_0060,Parramatta Eels,Penisini,32.7,46.4,hand,counter_attack,0
+shot_0061,Penrith Panthers,Edwards,23.7,45.7,foot,open_play,0
+shot_0062,Sydney Roosters,Manu,20.7,21.2,hand,open_play,0
+shot_0063,Melbourne Storm,Warbrick,31.1,43.5,hand,counter_attack,0
+shot_0064,Sydney Roosters,Walker,47.2,3.5,foot,counter_attack,0
+shot_0065,Cronulla Sharks,Hynes,18.2,74.3,hand,open_play,0
+shot_0066,Melbourne Storm,Warbrick,16.0,34.0,hand,set_piece,0
+shot_0067,North Queensland Cowboys,Feldt,61.2,64.9,hand,kick_return,0
+shot_0068,Penrith Panthers,Tago,33.2,51.9,head,open_play,0
+shot_0069,North Queensland Cowboys,Dearden,23.3,13.2,hand,open_play,0
+shot_0070,Melbourne Storm,Munster,16.9,29.9,hand,open_play,0
+shot_0071,Parramatta Eels,Simonsson,34.2,11.8,head,open_play,0
+shot_0072,Brisbane Broncos,Arthars,29.1,3.6,hand,counter_attack,0
+shot_0073,Cronulla Sharks,Katoa,54.7,38.5,foot,open_play,0
+shot_0074,Cronulla Sharks,Ramien,8.0,27.7,foot,set_piece,1
+shot_0075,North Queensland Cowboys,Dearden,87.5,37.8,shoulder,set_piece,0
+shot_0076,Melbourne Storm,Warbrick,16.1,33.9,hand,open_play,0
+shot_0077,Parramatta Eels,Sivo,56.0,29.7,foot,counter_attack,0
+shot_0078,Melbourne Storm,Warbrick,6.7,38.1,shoulder,open_play,0
+shot_0079,Brisbane Broncos,Walsh,79.8,21.2,hand,open_play,0
+shot_0080,Melbourne Storm,Meaney,79.4,34.1,hand,open_play,0
+shot_0081,Melbourne Storm,Munster,83.1,15.6,hand,open_play,0
+shot_0082,Cronulla Sharks,Ramien,78.2,21.1,foot,counter_attack,0
+shot_0083,South Sydney Rabbitohs,Wighton,60.3,55.5,foot,open_play,0
+shot_0084,Parramatta Eels,Gutherson,36.7,27.9,head,counter_attack,0
+shot_0085,Parramatta Eels,Penisini,51.3,32.5,foot,scrum,0
+shot_0086,North Queensland Cowboys,Taulagi,32.3,50.3,hand,kick_return,0
+shot_0087,Melbourne Storm,Coates,69.0,23.4,hand,set_piece,0
+shot_0088,Brisbane Broncos,Cobbo,65.2,20.2,hand,counter_attack,0
+shot_0089,South Sydney Rabbitohs,Wighton,5.1,72.6,hand,counter_attack,0
+shot_0090,Sydney Roosters,Suaalii,46.4,35.4,foot,open_play,0
+shot_0091,Sydney Roosters,Manu,47.8,29.2,foot,open_play,0
+shot_0092,Parramatta Eels,Sivo,50.9,24.7,hand,open_play,0
+shot_0093,Melbourne Storm,Meaney,80.0,47.4,hand,counter_attack,0
+shot_0094,South Sydney Rabbitohs,Mitchell,63.1,25.8,hand,open_play,0
+shot_0095,Penrith Panthers,To'o,9.8,11.1,hand,kick_return,0
+shot_0096,North Queensland Cowboys,Drinkwater,67.9,40.1,hand,set_piece,0
+shot_0097,Brisbane Broncos,Staggs,78.1,34.7,head,set_piece,0
+shot_0098,Brisbane Broncos,Mam,16.8,39.4,hand,scrum,1
+shot_0099,Cronulla Sharks,Katoa,42.7,42.8,foot,open_play,0
+shot_0100,South Sydney Rabbitohs,Wighton,91.0,26.3,foot,set_piece,0
+shot_0101,Sydney Roosters,Walker,22.7,13.5,hand,set_piece,1
+shot_0102,Cronulla Sharks,Ramien,49.8,34.3,hand,open_play,0
+shot_0103,North Queensland Cowboys,Drinkwater,49.6,68.9,foot,set_piece,0
+shot_0104,Sydney Roosters,Suaalii,14.9,22.5,hand,open_play,1
+shot_0105,Brisbane Broncos,Mam,59.0,41.3,head,kick_return,0
+shot_0106,North Queensland Cowboys,Holmes,50.6,71.7,hand,set_piece,0
+shot_0107,Brisbane Broncos,Cobbo,53.6,41.9,hand,open_play,0
+shot_0108,Brisbane Broncos,Staggs,41.3,52.8,hand,set_piece,0
+shot_0109,South Sydney Rabbitohs,Walker,95.0,32.6,head,scrum,0
+shot_0110,Cronulla Sharks,Mulitalo,25.8,15.3,hand,set_piece,0
+shot_0111,Cronulla Sharks,Katoa,8.9,14.1,hand,open_play,0
+shot_0112,Brisbane Broncos,Arthars,33.9,11.0,hand,set_piece,0
+shot_0113,North Queensland Cowboys,Drinkwater,19.6,38.6,shoulder,set_piece,0
+shot_0114,Melbourne Storm,Papenhuyzen,85.2,42.2,hand,open_play,0
+shot_0115,Cronulla Sharks,Kennedy,20.7,59.5,hand,kick_return,0
+shot_0116,Penrith Panthers,Tago,76.6,25.6,foot,set_piece,0
+shot_0117,North Queensland Cowboys,Dearden,33.6,18.0,hand,set_piece,0
+shot_0118,Penrith Panthers,Edwards,23.3,55.0,hand,kick_return,0
+shot_0119,Brisbane Broncos,Staggs,52.8,59.2,foot,counter_attack,0
+shot_0120,North Queensland Cowboys,Feldt,35.3,27.5,foot,open_play,0
+shot_0121,Sydney Roosters,Walker,41.0,22.9,foot,open_play,0
+shot_0122,Cronulla Sharks,Ramien,90.3,55.2,foot,open_play,0
+shot_0123,Penrith Panthers,Turuva,83.2,27.5,hand,counter_attack,0
+shot_0124,North Queensland Cowboys,Drinkwater,52.5,31.2,foot,open_play,0
+shot_0125,South Sydney Rabbitohs,Johnston,44.7,30.6,hand,open_play,0
+shot_0126,Cronulla Sharks,Mulitalo,45.0,64.3,hand,set_piece,0
+shot_0127,Sydney Roosters,Manu,95.4,51.5,hand,open_play,0
+shot_0128,Melbourne Storm,Warbrick,17.7,26.0,hand,open_play,1
+shot_0129,Parramatta Eels,Sivo,32.0,23.4,hand,counter_attack,1
+shot_0130,Penrith Panthers,Edwards,43.7,29.9,foot,set_piece,0
+shot_0131,Sydney Roosters,Suaalii,45.8,33.8,foot,kick_return,0
+shot_0132,South Sydney Rabbitohs,Wighton,17.3,32.9,hand,set_piece,0
+shot_0133,Cronulla Sharks,Mulitalo,33.6,26.1,shoulder,kick_return,0
+shot_0134,Cronulla Sharks,Katoa,27.9,25.8,foot,open_play,0
+shot_0135,Cronulla Sharks,Mulitalo,4.7,61.9,foot,scrum,0
+shot_0136,North Queensland Cowboys,Holmes,57.3,22.8,head,open_play,0
+shot_0137,South Sydney Rabbitohs,Walker,45.1,66.2,foot,open_play,0
+shot_0138,Parramatta Eels,Brown,13.3,25.8,foot,open_play,1
+shot_0139,Parramatta Eels,Simonsson,36.4,24.8,hand,kick_return,0
+shot_0140,South Sydney Rabbitohs,Johnston,60.1,34.2,hand,counter_attack,0
+shot_0141,Cronulla Sharks,Katoa,28.2,55.0,hand,set_piece,0
+shot_0142,South Sydney Rabbitohs,Wighton,29.1,44.0,hand,counter_attack,0
+shot_0143,Parramatta Eels,Simonsson,20.5,11.9,head,kick_return,0
+shot_0144,Cronulla Sharks,Kennedy,16.3,72.3,hand,set_piece,1
+shot_0145,Penrith Panthers,Tago,33.4,46.1,foot,kick_return,0
+shot_0146,Penrith Panthers,Tago,47.1,58.8,foot,kick_return,0
+shot_0147,Parramatta Eels,Brown,32.8,73.0,head,open_play,0
+shot_0148,Parramatta Eels,Gutherson,30.1,20.7,hand,counter_attack,0
+shot_0149,Sydney Roosters,Tupou,84.7,10.7,hand,scrum,0
+shot_0150,Sydney Roosters,Tedesco,62.8,38.9,foot,counter_attack,0
+shot_0151,Penrith Panthers,Turuva,3.2,61.2,hand,open_play,0
+shot_0152,Penrith Panthers,Edwards,47.5,7.6,hand,counter_attack,0
+shot_0153,Parramatta Eels,Gutherson,18.1,10.9,foot,set_piece,0
+shot_0154,North Queensland Cowboys,Taulagi,57.5,36.6,hand,set_piece,0
+shot_0155,Brisbane Broncos,Arthars,24.7,44.3,hand,scrum,0
+shot_0156,Cronulla Sharks,Kennedy,35.7,67.0,hand,open_play,0
+shot_0157,Melbourne Storm,Munster,23.3,43.7,hand,open_play,0
+shot_0158,South Sydney Rabbitohs,Graham,36.6,32.3,foot,open_play,0
+shot_0159,Sydney Roosters,Suaalii,33.3,22.7,hand,set_piece,0
+shot_0160,Melbourne Storm,Coates,31.8,45.7,hand,open_play,0
+shot_0161,Melbourne Storm,Papenhuyzen,63.0,14.5,hand,counter_attack,0
+shot_0162,Brisbane Broncos,Arthars,81.2,39.4,foot,set_piece,0
+shot_0163,Cronulla Sharks,Kennedy,84.0,41.7,hand,set_piece,0
+shot_0164,North Queensland Cowboys,Dearden,64.8,28.3,foot,open_play,0
+shot_0165,Sydney Roosters,Suaalii,64.5,77.8,head,set_piece,0
+shot_0166,Brisbane Broncos,Arthars,76.0,58.4,hand,open_play,0
+shot_0167,South Sydney Rabbitohs,Johnston,27.4,20.2,hand,counter_attack,1
+shot_0168,Brisbane Broncos,Walsh,54.6,22.0,hand,open_play,0
+shot_0169,Parramatta Eels,Simonsson,42.7,63.9,hand,counter_attack,1
+shot_0170,Melbourne Storm,Coates,32.8,32.0,foot,set_piece,0
+shot_0171,Melbourne Storm,Coates,32.0,25.2,foot,set_piece,0
+shot_0172,Brisbane Broncos,Mam,29.9,41.6,hand,open_play,0
+shot_0173,Penrith Panthers,To'o,24.1,16.4,hand,set_piece,1
+shot_0174,Sydney Roosters,Tupou,40.1,45.9,hand,open_play,0
+shot_0175,Cronulla Sharks,Kennedy,33.8,13.2,hand,set_piece,0
+shot_0176,Cronulla Sharks,Mulitalo,14.9,6.9,hand,counter_attack,0
+shot_0177,Parramatta Eels,Gutherson,32.4,15.4,hand,set_piece,1
+shot_0178,South Sydney Rabbitohs,Johnston,20.5,54.1,hand,set_piece,0
+shot_0179,Sydney Roosters,Manu,27.4,74.4,foot,open_play,0
+shot_0180,South Sydney Rabbitohs,Walker,18.1,18.5,foot,open_play,0
+shot_0181,North Queensland Cowboys,Taulagi,55.4,52.5,hand,kick_return,0
+shot_0182,Parramatta Eels,Sivo,16.9,12.4,hand,open_play,0
+shot_0183,Brisbane Broncos,Staggs,36.8,26.5,hand,open_play,0
+shot_0184,Melbourne Storm,Papenhuyzen,44.1,36.3,hand,set_piece,0
+shot_0185,Brisbane Broncos,Cobbo,72.8,39.9,hand,set_piece,0
+shot_0186,Brisbane Broncos,Cobbo,14.2,65.7,hand,counter_attack,0
+shot_0187,Penrith Panthers,Edwards,21.9,32.6,hand,set_piece,1
+shot_0188,Parramatta Eels,Sivo,29.5,53.7,foot,open_play,0
+shot_0189,Parramatta Eels,Gutherson,26.2,39.1,hand,open_play,0
+shot_0190,Penrith Panthers,To'o,12.7,45.6,shoulder,open_play,0
+shot_0191,Cronulla Sharks,Hynes,42.7,71.0,hand,open_play,0
+shot_0192,Penrith Panthers,Turuva,13.5,46.1,hand,open_play,0
+shot_0193,Sydney Roosters,Manu,79.4,35.2,hand,open_play,0
+shot_0194,Melbourne Storm,Meaney,56.9,58.9,head,open_play,0
+shot_0195,Penrith Panthers,Turuva,28.9,19.1,head,counter_attack,0
+shot_0196,Penrith Panthers,Tago,9.6,29.0,foot,scrum,0
+shot_0197,North Queensland Cowboys,Dearden,38.5,26.4,head,set_piece,0
+shot_0198,Parramatta Eels,Simonsson,88.8,33.9,hand,open_play,0
+shot_0199,Penrith Panthers,Cleary,59.8,17.6,hand,set_piece,0
+shot_0200,Melbourne Storm,Meaney,65.2,25.3,foot,open_play,0
+shot_0201,Penrith Panthers,Tago,13.4,67.1,head,kick_return,0
+shot_0202,Cronulla Sharks,Kennedy,30.0,29.5,hand,open_play,0
+shot_0203,Parramatta Eels,Gutherson,63.9,44.7,foot,open_play,0
+shot_0204,North Queensland Cowboys,Dearden,55.8,34.3,foot,kick_return,1
+shot_0205,Sydney Roosters,Walker,39.5,50.1,hand,open_play,0
+shot_0206,South Sydney Rabbitohs,Mitchell,10.0,31.7,foot,set_piece,1
+shot_0207,North Queensland Cowboys,Feldt,38.6,43.6,foot,counter_attack,0
+shot_0208,Brisbane Broncos,Arthars,27.5,39.9,hand,counter_attack,0
+shot_0209,Parramatta Eels,Gutherson,80.6,38.4,foot,set_piece,0
+shot_0210,North Queensland Cowboys,Drinkwater,45.6,79.5,hand,open_play,0
+shot_0211,Parramatta Eels,Brown,53.4,43.4,foot,counter_attack,0
+shot_0212,Brisbane Broncos,Staggs,39.3,57.0,hand,counter_attack,0
+shot_0213,North Queensland Cowboys,Dearden,60.9,11.9,foot,set_piece,0
+shot_0214,Brisbane Broncos,Mam,69.6,26.7,hand,open_play,0
+shot_0215,North Queensland Cowboys,Holmes,8.9,44.6,hand,kick_return,1
+shot_0216,Parramatta Eels,Sivo,15.5,29.2,head,counter_attack,0
+shot_0217,Cronulla Sharks,Mulitalo,85.4,35.7,hand,kick_return,0
+shot_0218,Melbourne Storm,Warbrick,12.5,41.8,head,set_piece,0
+shot_0219,Melbourne Storm,Coates,47.5,26.3,foot,set_piece,0
+shot_0220,Parramatta Eels,Penisini,9.4,62.4,hand,scrum,0
+shot_0221,Brisbane Broncos,Walsh,48.3,31.1,hand,counter_attack,0
+shot_0222,Brisbane Broncos,Mam,64.9,46.6,hand,open_play,0
+shot_0223,Parramatta Eels,Sivo,29.2,39.7,foot,counter_attack,0
+shot_0224,Parramatta Eels,Penisini,56.1,40.1,hand,open_play,0
+shot_0225,Sydney Roosters,Tedesco,7.6,20.5,hand,kick_return,1
+shot_0226,South Sydney Rabbitohs,Graham,20.1,42.4,foot,scrum,0
+shot_0227,Penrith Panthers,Edwards,33.3,65.7,hand,open_play,0
+shot_0228,Parramatta Eels,Sivo,51.4,38.7,hand,open_play,0
+shot_0229,Penrith Panthers,To'o,36.9,16.5,hand,open_play,0
+shot_0230,Brisbane Broncos,Staggs,39.8,29.2,head,set_piece,0
+shot_0231,Melbourne Storm,Papenhuyzen,25.1,88.5,foot,set_piece,0
+shot_0232,Melbourne Storm,Munster,85.0,44.3,hand,counter_attack,0
+shot_0233,Penrith Panthers,Cleary,32.1,67.1,hand,open_play,0
+shot_0234,Penrith Panthers,Cleary,25.8,48.8,hand,kick_return,0
+shot_0235,Melbourne Storm,Coates,19.2,74.0,hand,set_piece,0
+shot_0236,Melbourne Storm,Meaney,46.0,41.1,foot,open_play,0
+shot_0237,Parramatta Eels,Simonsson,9.3,61.8,hand,kick_return,0
+shot_0238,South Sydney Rabbitohs,Walker,56.5,31.6,foot,set_piece,0
+shot_0239,South Sydney Rabbitohs,Johnston,35.2,56.2,foot,open_play,0
+shot_0240,Brisbane Broncos,Mam,32.6,35.1,hand,set_piece,0
+shot_0241,Parramatta Eels,Sivo,85.9,17.2,hand,set_piece,0
+shot_0242,North Queensland Cowboys,Drinkwater,22.9,23.6,hand,open_play,0
+shot_0243,Cronulla Sharks,Hynes,82.6,66.1,head,kick_return,0
+shot_0244,Sydney Roosters,Walker,36.2,36.7,hand,open_play,1
+shot_0245,Cronulla Sharks,Katoa,33.6,23.3,foot,open_play,0
+shot_0246,North Queensland Cowboys,Holmes,38.7,60.1,hand,kick_return,0
+shot_0247,Cronulla Sharks,Mulitalo,9.7,10.7,foot,open_play,0
+shot_0248,Cronulla Sharks,Katoa,33.2,38.7,head,set_piece,0
+shot_0249,Penrith Panthers,Edwards,29.9,55.4,hand,kick_return,0
+shot_0250,Sydney Roosters,Tupou,36.9,35.9,hand,open_play,0
+shot_0251,North Queensland Cowboys,Feldt,33.6,42.0,hand,open_play,0
+shot_0252,Penrith Panthers,Tago,91.3,50.9,hand,open_play,0
+shot_0253,North Queensland Cowboys,Feldt,24.6,57.2,hand,counter_attack,0
+shot_0254,South Sydney Rabbitohs,Mitchell,42.8,24.4,foot,scrum,0
+shot_0255,Sydney Roosters,Tedesco,41.9,19.6,foot,set_piece,0
+shot_0256,Penrith Panthers,Cleary,8.3,72.6,hand,open_play,0
+shot_0257,Penrith Panthers,Tago,49.9,31.3,foot,kick_return,0
+shot_0258,Brisbane Broncos,Mam,37.5,39.3,shoulder,set_piece,0
+shot_0259,Penrith Panthers,Tago,73.3,28.0,hand,counter_attack,0
+shot_0260,South Sydney Rabbitohs,Wighton,35.3,74.2,hand,open_play,0
+shot_0261,South Sydney Rabbitohs,Johnston,51.1,47.4,hand,set_piece,0
+shot_0262,South Sydney Rabbitohs,Johnston,15.3,46.5,hand,scrum,0
+shot_0263,Penrith Panthers,To'o,9.4,73.8,hand,kick_return,0
+shot_0264,North Queensland Cowboys,Dearden,19.5,38.0,shoulder,counter_attack,0
+shot_0265,Sydney Roosters,Walker,10.2,66.4,hand,open_play,1
+shot_0266,Parramatta Eels,Penisini,14.0,53.4,hand,set_piece,0
+shot_0267,Cronulla Sharks,Ramien,34.9,21.2,shoulder,open_play,0
+shot_0268,Melbourne Storm,Meaney,21.1,50.9,head,open_play,0
+shot_0269,Cronulla Sharks,Hynes,76.8,9.0,head,counter_attack,0
+shot_0270,South Sydney Rabbitohs,Mitchell,4.9,39.7,hand,scrum,0
+shot_0271,North Queensland Cowboys,Dearden,65.2,34.2,hand,open_play,0
+shot_0272,North Queensland Cowboys,Holmes,52.2,5.6,hand,open_play,0
+shot_0273,Sydney Roosters,Walker,43.8,44.0,hand,set_piece,0
+shot_0274,Cronulla Sharks,Kennedy,18.6,17.8,hand,open_play,0
+shot_0275,Sydney Roosters,Suaalii,55.3,73.6,hand,counter_attack,1
+shot_0276,Parramatta Eels,Brown,11.2,16.3,hand,set_piece,0
+shot_0277,South Sydney Rabbitohs,Mitchell,45.8,71.4,hand,open_play,0
+shot_0278,North Queensland Cowboys,Dearden,33.5,81.9,hand,counter_attack,0
+shot_0279,Sydney Roosters,Walker,49.1,41.4,foot,set_piece,0
+shot_0280,Parramatta Eels,Gutherson,74.1,15.9,head,kick_return,0
+shot_0281,Penrith Panthers,Cleary,26.1,37.0,hand,open_play,0
+shot_0282,Melbourne Storm,Meaney,32.9,11.2,hand,set_piece,0
+shot_0283,North Queensland Cowboys,Holmes,52.6,30.6,head,counter_attack,0
+shot_0284,Brisbane Broncos,Cobbo,27.1,12.0,shoulder,kick_return,1
+shot_0285,North Queensland Cowboys,Drinkwater,23.9,20.1,hand,set_piece,0
+shot_0286,Cronulla Sharks,Mulitalo,92.4,29.9,head,kick_return,0
+shot_0287,Penrith Panthers,To'o,15.1,83.5,hand,open_play,0
+shot_0288,Brisbane Broncos,Walsh,86.8,34.0,foot,set_piece,0
+shot_0289,Sydney Roosters,Walker,33.8,18.7,hand,kick_return,0
+shot_0290,Brisbane Broncos,Cobbo,44.1,70.7,head,open_play,0
+shot_0291,Brisbane Broncos,Cobbo,42.9,48.3,hand,counter_attack,0
+shot_0292,Sydney Roosters,Tupou,20.3,61.8,hand,set_piece,0
+shot_0293,Parramatta Eels,Simonsson,42.9,46.2,hand,open_play,0
+shot_0294,Sydney Roosters,Suaalii,24.6,11.7,shoulder,kick_return,0
+shot_0295,Cronulla Sharks,Katoa,36.0,77.3,shoulder,counter_attack,0
+shot_0296,Parramatta Eels,Penisini,30.7,26.0,hand,set_piece,0
+shot_0297,Sydney Roosters,Manu,66.0,18.0,hand,open_play,0
+shot_0298,Cronulla Sharks,Katoa,38.2,30.2,hand,open_play,1
+shot_0299,North Queensland Cowboys,Holmes,13.5,49.9,hand,open_play,0
+shot_0300,Brisbane Broncos,Walsh,18.8,52.7,foot,set_piece,0
+shot_0301,Parramatta Eels,Sivo,81.3,5.9,shoulder,scrum,0
+shot_0302,North Queensland Cowboys,Dearden,50.3,48.4,hand,open_play,0
+shot_0303,South Sydney Rabbitohs,Graham,34.2,44.7,hand,open_play,0
+shot_0304,North Queensland Cowboys,Drinkwater,60.0,49.7,foot,open_play,0
+shot_0305,Parramatta Eels,Penisini,9.8,61.8,foot,open_play,0
+shot_0306,Cronulla Sharks,Mulitalo,17.0,27.4,hand,counter_attack,0
+shot_0307,Parramatta Eels,Sivo,56.2,35.3,foot,counter_attack,0
+shot_0308,Parramatta Eels,Brown,16.3,38.5,hand,kick_return,0
+shot_0309,Brisbane Broncos,Arthars,8.5,60.1,shoulder,counter_attack,0
+shot_0310,Cronulla Sharks,Hynes,64.2,22.8,foot,open_play,0
+shot_0311,Parramatta Eels,Gutherson,44.3,45.8,foot,set_piece,0
+shot_0312,Brisbane Broncos,Arthars,39.7,5.2,hand,open_play,0
+shot_0313,Brisbane Broncos,Arthars,61.1,46.3,head,kick_return,0
+shot_0314,Melbourne Storm,Meaney,16.8,20.8,hand,counter_attack,1
+shot_0315,Cronulla Sharks,Kennedy,28.7,31.1,foot,scrum,0
+shot_0316,Melbourne Storm,Papenhuyzen,13.5,29.7,foot,open_play,1
+shot_0317,Penrith Panthers,Edwards,36.3,32.5,foot,set_piece,0
+shot_0318,Melbourne Storm,Meaney,74.4,22.7,shoulder,counter_attack,0
+shot_0319,South Sydney Rabbitohs,Mitchell,75.2,47.0,hand,set_piece,0
+shot_0320,Penrith Panthers,To'o,6.1,21.6,hand,counter_attack,0
+shot_0321,Melbourne Storm,Coates,17.5,23.3,head,open_play,0
+shot_0322,Parramatta Eels,Penisini,55.5,17.7,shoulder,counter_attack,0
+shot_0323,Parramatta Eels,Gutherson,13.8,22.9,hand,set_piece,0
+shot_0324,Cronulla Sharks,Mulitalo,8.1,24.8,shoulder,set_piece,0
+shot_0325,Cronulla Sharks,Ramien,18.7,40.8,hand,counter_attack,0
+shot_0326,Sydney Roosters,Tedesco,12.8,18.6,foot,set_piece,0
+shot_0327,Parramatta Eels,Sivo,14.4,3.4,hand,open_play,1
+shot_0328,Penrith Panthers,Edwards,18.8,33.2,foot,set_piece,1
+shot_0329,Parramatta Eels,Simonsson,13.5,41.5,hand,open_play,0
+shot_0330,Cronulla Sharks,Kennedy,52.7,39.2,shoulder,open_play,0
+shot_0331,Cronulla Sharks,Hynes,16.3,26.1,hand,open_play,0
+shot_0332,Cronulla Sharks,Mulitalo,35.3,13.2,hand,open_play,0
+shot_0333,Sydney Roosters,Suaalii,14.4,26.2,shoulder,open_play,0
+shot_0334,Parramatta Eels,Penisini,26.5,57.1,head,scrum,0
+shot_0335,Parramatta Eels,Simonsson,79.3,21.3,hand,scrum,0
+shot_0336,South Sydney Rabbitohs,Graham,83.8,54.3,hand,open_play,0
+shot_0337,Parramatta Eels,Gutherson,76.5,21.2,shoulder,open_play,0
+shot_0338,Brisbane Broncos,Cobbo,78.5,21.7,foot,counter_attack,0
+shot_0339,Cronulla Sharks,Ramien,16.3,26.1,hand,open_play,0
+shot_0340,Cronulla Sharks,Kennedy,33.1,41.5,foot,set_piece,0
+shot_0341,Cronulla Sharks,Katoa,8.9,76.4,foot,counter_attack,0
+shot_0342,Melbourne Storm,Papenhuyzen,56.7,45.2,hand,set_piece,0
+shot_0343,Cronulla Sharks,Mulitalo,83.3,32.3,hand,open_play,0
+shot_0344,Sydney Roosters,Suaalii,28.7,34.0,foot,counter_attack,0
+shot_0345,Brisbane Broncos,Cobbo,14.3,31.5,shoulder,open_play,0
+shot_0346,Penrith Panthers,To'o,25.3,33.6,hand,set_piece,0
+shot_0347,North Queensland Cowboys,Taulagi,25.6,26.0,head,open_play,0
+shot_0348,Melbourne Storm,Munster,76.1,51.0,hand,set_piece,0
+shot_0349,Cronulla Sharks,Ramien,21.0,31.0,hand,set_piece,0
+shot_0350,Brisbane Broncos,Arthars,69.2,33.3,hand,open_play,0
+shot_0351,South Sydney Rabbitohs,Mitchell,41.4,55.8,hand,open_play,0
+shot_0352,Melbourne Storm,Coates,48.3,35.4,shoulder,open_play,0
+shot_0353,Cronulla Sharks,Katoa,14.9,28.4,hand,open_play,0
+shot_0354,South Sydney Rabbitohs,Wighton,42.3,46.2,hand,open_play,0
+shot_0355,Parramatta Eels,Brown,37.0,31.7,hand,open_play,0
+shot_0356,Penrith Panthers,Turuva,17.8,25.5,hand,counter_attack,0
+shot_0357,Parramatta Eels,Gutherson,35.3,21.0,hand,set_piece,0
+shot_0358,Cronulla Sharks,Ramien,31.1,59.4,hand,open_play,1
+shot_0359,Sydney Roosters,Manu,8.4,22.5,hand,counter_attack,0
+shot_0360,North Queensland Cowboys,Feldt,37.0,40.0,hand,set_piece,0
+shot_0361,Brisbane Broncos,Cobbo,39.3,82.3,hand,counter_attack,0
+shot_0362,South Sydney Rabbitohs,Mitchell,33.2,28.3,head,set_piece,0
+shot_0363,Sydney Roosters,Walker,60.8,40.9,hand,counter_attack,0
+shot_0364,Penrith Panthers,Turuva,16.3,21.6,hand,open_play,0
+shot_0365,South Sydney Rabbitohs,Wighton,38.8,27.1,foot,open_play,0
+shot_0366,Melbourne Storm,Munster,82.6,54.6,shoulder,scrum,0
+shot_0367,Penrith Panthers,Cleary,22.0,48.9,head,counter_attack,0
+shot_0368,North Queensland Cowboys,Dearden,41.4,24.6,hand,set_piece,0
+shot_0369,Melbourne Storm,Warbrick,37.3,25.0,shoulder,open_play,0
+shot_0370,Parramatta Eels,Simonsson,3.0,53.7,foot,counter_attack,0
+shot_0371,Parramatta Eels,Gutherson,59.3,30.6,shoulder,counter_attack,0
+shot_0372,Parramatta Eels,Sivo,26.7,40.3,foot,set_piece,0
+shot_0373,Brisbane Broncos,Walsh,13.9,54.4,hand,open_play,0
+shot_0374,North Queensland Cowboys,Taulagi,2.1,74.3,hand,counter_attack,1
+shot_0375,South Sydney Rabbitohs,Walker,68.1,63.1,hand,open_play,0
+shot_0376,Penrith Panthers,Edwards,30.0,26.3,foot,open_play,0
+shot_0377,Melbourne Storm,Papenhuyzen,20.1,13.2,foot,set_piece,0
+shot_0378,Brisbane Broncos,Staggs,61.5,81.7,hand,open_play,0
+shot_0379,Cronulla Sharks,Kennedy,53.2,15.2,hand,kick_return,0
+shot_0380,Penrith Panthers,Cleary,11.7,39.5,foot,open_play,0
+shot_0381,Sydney Roosters,Walker,74.5,42.6,hand,open_play,0
+shot_0382,Penrith Panthers,Edwards,42.3,30.0,shoulder,open_play,0
+shot_0383,South Sydney Rabbitohs,Mitchell,21.9,41.7,foot,open_play,0
+shot_0384,Brisbane Broncos,Staggs,19.7,42.0,hand,open_play,0
+shot_0385,Sydney Roosters,Suaalii,29.4,23.3,foot,open_play,0
+shot_0386,Brisbane Broncos,Staggs,76.8,17.2,head,set_piece,0
+shot_0387,Penrith Panthers,Tago,80.8,53.3,hand,open_play,0
+shot_0388,Brisbane Broncos,Walsh,79.6,30.7,hand,counter_attack,0
+shot_0389,Cronulla Sharks,Ramien,12.8,37.9,foot,open_play,0
+shot_0390,Sydney Roosters,Walker,38.7,30.3,foot,counter_attack,0
+shot_0391,Melbourne Storm,Coates,50.5,50.3,head,open_play,0
+shot_0392,Cronulla Sharks,Kennedy,33.4,42.2,hand,counter_attack,0
+shot_0393,Melbourne Storm,Papenhuyzen,51.3,48.2,hand,scrum,0
+shot_0394,South Sydney Rabbitohs,Walker,28.6,51.7,head,counter_attack,0
+shot_0395,Brisbane Broncos,Staggs,60.4,24.7,hand,counter_attack,0
+shot_0396,Melbourne Storm,Warbrick,33.5,28.8,hand,set_piece,0
+shot_0397,South Sydney Rabbitohs,Mitchell,70.7,46.3,hand,counter_attack,1
+shot_0398,Brisbane Broncos,Mam,9.8,29.0,shoulder,open_play,0
+shot_0399,Brisbane Broncos,Arthars,60.0,49.1,foot,open_play,0
+shot_0400,Parramatta Eels,Sivo,62.4,39.9,hand,counter_attack,0

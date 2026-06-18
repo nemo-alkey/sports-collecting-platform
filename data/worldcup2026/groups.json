@@ -1,0 +1,242 @@
+[
+  {
+    "group_id": "GROUP_A",
+    "team": "Italy",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_A",
+    "team": "Honduras",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_A",
+    "team": "Ecuador",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_B",
+    "team": "El Salvador",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_B",
+    "team": "Jamaica",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_B",
+    "team": "Egypt",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_C",
+    "team": "Cameroon",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_C",
+    "team": "Switzerland",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_C",
+    "team": "Paraguay",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_D",
+    "team": "Iran",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_D",
+    "team": "Uruguay",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_D",
+    "team": "Tunisia",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_E",
+    "team": "Canada",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_E",
+    "team": "Poland",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_E",
+    "team": "Ghana",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_F",
+    "team": "Mexico",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_F",
+    "team": "Peru",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_F",
+    "team": "Ivory Coast",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_G",
+    "team": "Morocco",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_G",
+    "team": "Qatar",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_G",
+    "team": "Senegal",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_H",
+    "team": "Sweden",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_H",
+    "team": "Iraq",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_H",
+    "team": "Brazil",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_I",
+    "team": "Spain",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_I",
+    "team": "Panama",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_I",
+    "team": "England",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_J",
+    "team": "Serbia",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_J",
+    "team": "Japan",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_J",
+    "team": "Ukraine",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_K",
+    "team": "United Arab Emirates",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_K",
+    "team": "Chile",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_K",
+    "team": "South Korea",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_L",
+    "team": "United States",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_L",
+    "team": "Algeria",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_L",
+    "team": "Colombia",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_M",
+    "team": "New Zealand",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_M",
+    "team": "Croatia",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_M",
+    "team": "Portugal",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_N",
+    "team": "Argentina",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_N",
+    "team": "Germany",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_N",
+    "team": "Belgium",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_O",
+    "team": "Netherlands",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_O",
+    "team": "Nigeria",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_O",
+    "team": "Australia",
+    "group_rank": 3
+  },
+  {
+    "group_id": "GROUP_P",
+    "team": "Denmark",
+    "group_rank": 1
+  },
+  {
+    "group_id": "GROUP_P",
+    "team": "Austria",
+    "group_rank": 2
+  },
+  {
+    "group_id": "GROUP_P",
+    "team": "France",
+    "group_rank": 3
+  }
+]

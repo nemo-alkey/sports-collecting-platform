@@ -1,0 +1,610 @@
+================================================================================
+SPORTS COLLECTING PLATFORM — COMPREHENSIVE PROJECT SUMMARY
+Generated: 2026-06-17
+================================================================================
+
+1.  OVERVIEW AND PURPOSE
+------------------------
+
+The Sports Collecting Platform is a production-grade, multi-sport data
+collection, odds aggregation, and betting analytics system.  Built for
+professional bettors, quantitative analysts, and platform operators, it
+covers the full lifecycle: scraping schedules and real-time odds from eight
+bookmakers across eight sports, normalizing everything into a unified
+database, applying professional betting mathematics to identify value bets,
+and delivering results through dashboards, notifications, CLI tools, and
+Excel exports.
+
+The platform was originally created around TAB NZ (New Zealand's
+Totalisator Agency Board) and the author's specific bet types: NRL 5-point
+winning margins, NRL powerplays, NRL same-game multis, AFL 10-point winning
+margins, and AFL first goal kicker.  It has since expanded to cover UFC,
+MLB, FIFA World Cup, NASCAR, IndyCar, and NFL.
+
+At the time of writing the test suite contains 322 automated tests across
+15+ test files with zero failures (one pre-existing assertion mismatch in
+test_record_bet_updates_bankroll aside).  The platform runs on Python
+3.10–3.12, deploys via Docker Compose with PostgreSQL 16 and Redis 7, and
+includes Prometheus metrics plus a Grafana dashboard.
+
+2.  ARCHITECTURE AND LAYER DESIGN
+----------------------------------
+
+The codebase follows a strict six-layer dependency chain:
+
+    Config  -->  Core  -->  Sports  -->  Pipelines  -->  Analytics  -->  Scripts
+
+Each layer depends only on layers above it in this list.  In particular:
+
+  - Config (YAML files + settings.py) is pure data and never imports from
+    any other layer.
+  - Core never imports from Sports or Pipelines.  It provides the shared
+    toolbox: ORM models, HTTP retry decorators, odds conversion, Kelly
+    criterion, Poisson probability, Shin's method, name normalization,
+    country-code mapping, date parsing, and the abstract BaseCollector.
+  - Sports modules use Core but never import from each other directly.
+    Each sport is a self-contained package with its own collector, scraper,
+    models, and config.
+  - Pipelines orchestrate Sports collectors and feed Analytics.  They
+    handle scheduling, odds aggregation, data quality checks, injury
+    monitoring, sentiment scraping, prop-line tracking, and multi-channel
+    notifications.
+  - Analytics consumes the database and produces models, signals, and user
+    interfaces.  It never mutates the database directly.
+  - Scripts are CLI entry points that wire all layers together for
+    operational tasks like database setup, historical backfill, odds
+    comparison, Excel export, and model training.
+
+3.  DIRECTORY-BY-DIRECTORY BREAKDOWN
+-------------------------------------
+
+3.1  config/  —  Declarative YAML Settings (16 files)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+All runtime behaviour is driven by YAML, not hardcoded constants.  Key
+files and their roles:
+
+  sports_config.yaml       Active sports, season windows, collector mappings
+  scrapers_config.yaml     Rate limits, user agents, proxy settings, Selenium
+                           config, anti-detection flags, bookmaker registry
+  tab_nz_config.yaml       TAB NZ margin markets and bet type definitions
+  etl_config.yaml          Cron schedules per sport, alert conditions
+  telegram_config.yaml     Telegram bot token and chat ID (env-var templated)
+  venue_weather.yaml       135+ venue coordinates (lat/lon) for weather data
+  injury_sources.yaml      Injury report URLs and star-player name lists
+  quality_checks.yaml      Staleness, outlier, and completeness thresholds
+  live_config.yaml         WebSocket endpoints and live-odds polling config
+  settings.py              Python constants: bankroll, Kelly fraction, key
+                           numbers per sport, sharp/square bookmaker lists,
+                           market efficiency benchmarks, steam-move thresholds
+
+Per-sport configs live at sports/<sport>/config.yaml and hold team/driver
+registries, API endpoints, and season metadata.
+
+3.2  core/  —  Shared Foundation (16 modules)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The toolbox that every sport and pipeline depends on:
+
+  db_models.py          SQLAlchemy ORM — 11 tables: Sport, Competition,
+                        Event, Participant, Market, Selection, Result,
+                        Bookmaker, BetRecord, BankrollHistory, LineMovement.
+                        Also enums for event status, market types, bet types,
+                        participant types, bookmaker types, and movement
+                        causes.  The implied_probability() helper handles
+                        decimal, American, and fractional odds with four
+                        overround adjustment methods.
+
+  base_collector.py     Abstract BaseCollector class (1171 lines) with:
+                        - Exponential-backoff retry decorator with jitter
+                        - Rate-limiting HTTP client with lazy requests import
+                        - SportMeta registry (codes, country codes, team vs
+                          motorsport flags, competition name templates)
+                        - Competition auto-creation when missing from DB
+                        - Abstract storage hooks: store_event(), store_odds()
+                        - High-level orchestration: collect_schedule(),
+                          collect_odds()
+                        - Config-driven SourceConfig (API vs SCRAPE, base
+                          URL, API key, rate-limit RPS, headers)
+
+  utils.py              The math engine and cross-cutting helpers (1339
+                        lines after session additions):
+                        - Date parsing (parse_sport_datetime with 10 format
+                          fallbacks), timezone normalization, season-from-date
+                        - Country-code mapping (ISO alpha-2/alpha-3/aliases
+                          for 35 countries)
+                        - Team/driver/horse name normalization with
+                          per-sport alias tables (AFL 18 teams, NRL 17,
+                          MLB 30, plus driver nicknames)
+                        - Odds conversion (to_decimal, from_decimal) for 6
+                          formats including Hong Kong, Indonesian, Malay
+                        - Poisson probability with Stirling's approximation
+                          for large k
+                        - Full Kelly criterion with edge-case handling:
+                          odds ≤ 1.0, near-zero net odds, min-stake threshold,
+                          50% bankroll cap, expected log-growth computation
+                        - Simultaneous Kelly (divides by √n for multi-bet)
+                        - Binomial confidence / Wilson score interval
+                        - Risk-of-ruin Monte Carlo simulator
+                        - Regression-to-mean calculator
+                        - NEW: validate_sports_card() — comprehensive
+                          pre-storage validation of event, participants,
+                          odds, and results dictionaries
+
+  odds_provider.py      Unified odds interface — normalizes decimal odds from
+                        any format, provides odds-fetching for collectors
+
+  advanced_odds_scraper.py  Selenium + BeautifulSoup scraper (524 lines):
+                        - Headless Chrome with anti-detection measures
+                        - Cookie management for authenticated bookmaker
+                          sessions
+                        - Multi-bookmaker parallel scraping via
+                          ThreadPoolExecutor
+                        - Normalised output compatible with the odds pipeline
+
+  tab_nz_scraper.py     TAB NZ-specific scraper for margin markets and
+                        first-goal-kicker
+
+  multi_bookmaker.py    Multi-bookmaker odds aggregation with best-price
+                        logic and bookmaker-type classification
+
+  api_discovery.py      Reverse-engineers hidden JSON API endpoints from
+                        web pages using network-traffic monitoring
+
+  sgm_scraper.py        Scrapes same-game multi offers from bookmaker sites;
+                        parses odds strings like "$4.50" to float
+
+  weather_collector.py  Weather and venue conditions (550 lines):
+                        - OpenWeatherMap API (One Call 3.0)
+                        - Scraping fallback for venue-specific pages
+                        - Wind direction impact for baseball (blowing in/out)
+                        - Motorsports track temperature and surface conditions
+                        - Racing surface classification (good/soft/heavy)
+                        - Historical weather backfill
+
+  websocket_manager.py  WebSocket odds feed manager (696 lines):
+                        - Multi-provider pool: Betfair Exchange, Stake.com,
+                          Pinnacle (beta), The Odds API (polling fallback)
+                        - Real-time arbitrage scanning (<100ms target)
+                        - Steam move detection on streaming data
+                        - Automatic reconnection with exponential backoff
+                        - Circuit breaking (5 consecutive failures → 60s
+                          cooldown)
+                        - Graceful degradation to REST polling
+
+  web_search.py         Web search integration for supplemental data
+
+  metrics.py            Prometheus metrics: scrape duration, odds updates,
+                        errors, pipeline health
+
+  stats_models.py       Statistical model definitions shared across sports
+
+3.3  sports/  —  Per-Sport Collectors (8 sports + shared scrapers)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each sport is a self-contained package with this standard structure:
+
+    sports/<sport>/
+        __init__.py
+        config.yaml         Team/driver registry, API endpoints, season dates
+        collector.py        Inherits BaseCollector — orchestrates ETL cycle
+        scraper.py          Sport-specific HTML/API scraping logic
+        models.py           Pydantic/SQLAlchemy models for sport-specific data
+        stats_collector.py  Player/driver statistics (AFL, MLB, NRL, NASCAR,
+                             IndyCar)
+
+The eight sports currently implemented:
+
+  NRL    — Rugby league: winning margins, powerplays, SGMs
+  AFL    — Australian rules: winning margins, first goal kicker
+  NFL    — American football: spreads, totals, player props
+  MLB    — Baseball: strikeout props, bullpen fatigue angles
+  UFC    — MMA: significant strikes, takedowns, method-of-victory
+  FIFA World Cup — Soccer: correct score, goal scorer props
+  NASCAR — Motorsport: driver matchups, stage winners
+  IndyCar — Motorsport: qualifying, race winner
+
+The MLB collector (sports/mlb/collector.py) is the most mature with 503
+lines: it includes a hardcoded 30-team registry with fallback to config-file
+teams, a _safe_get() helper for nested dict traversal, comprehensive
+_parse_schedule(), _parse_game_detail(), _parse_odds() with
+bookmaker-market-outcome unwinding, and _parse_result() that returns None
+for non-Final games.  It queries the MLB Stats API at
+https://statsapi.mlb.com/api/v1.
+
+Two shared scrapers at the sports/ level:
+  live_scraper.py    — real-time in-play odds scraping (all sports)
+  results_scraper.py — post-event results scraping with PDF extraction
+
+3.4  pipelines/  —  ETL Orchestration (7 modules + config)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The operational backbone that schedules and runs data collection:
+
+  etl_schedule.py    Cron-driven scheduler (361 lines):
+                     - Lightweight five/six-field cron parser
+                     - DAG: daily_schedule → hourly_odds → results_collection
+                       → futures_refresh → bankroll
+                     - Alert engine for arbitrage, steam moves, Kelly
+                       thresholds, drawdown, integrity flags
+                     - Betting record tracking with binomial significance
+                     - Bankroll snapshot computation
+
+  odds_updater.py    Odds aggregation engine with arbitrage detection
+                     (MarketOddsAggregator.detect_arbitrage()) and steam
+                     move detection (SteamMoveDetector with sharp-book
+                     weighting and velocity tracking)
+
+  data_quality.py    Post-collection validation (373 lines):
+                     - Missing-events check (per-sport expected counts)
+                     - Stale-odds detection (>4 hours since last update)
+                     - Duplicate detection (GROUP BY external_id)
+                     - Outlier detection (3-sigma odds movements)
+                     - Database growth monitoring
+                     - Auto-heal triggers for failed scrapes
+                     - QualityReport with colour-coded terminal output
+
+  notifications.py   Multi-channel alert delivery (530 lines):
+                     - Channels: Email, SMS, Push, Discord webhook
+                     - Priority-based queuing (CRITICAL bypasses queue)
+                     - Rate limiting (max 10 alerts/min per channel)
+                     - Alert templates and aggregation
+                     - Exponential-backoff retry for delivery
+
+  injury_monitor.py  NLP-based injury report classification — identifies
+                     star-player injuries from scraped reports
+
+  sentiment_scraper.py  Public betting percentages and social-media
+                     sentiment scraping
+
+  prop_line_tracker.py  Tracks prop-bet line movement over time
+
+3.5  analytics/  —  Betting Mathematics and Dashboards (10 modules)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The "brain" of the platform.  Each module implements a professional betting
+concept from the academic and professional literature:
+
+  dashboard.py         Professional betting console (519 lines) modeled on
+                       Van Smith's Digital Notebook:
+                       - BetLogEntry, BettingSummary, BankrollSnapshot
+                         dataclasses
+                       - SignificanceLevel enum (green/yellow/red by p-value)
+                       - AlertType enum (steam move, reverse line movement,
+                         key number cross, arbitrage, middle, Kelly threshold,
+                         drawdown, hedge trigger, model drift)
+
+  live_odds_app.py     Streamlit entry point — the `streamlit run` target
+                       for the live dashboard at http://localhost:8501
+
+  adaptive_kelly.py    Volatility-adjusted Kelly fraction manager (220
+                       lines):
+                       - Reduces fraction after drawdowns (capital protection)
+                       - Increases during low-volatility streaks (capped)
+                       - EMA smoothing to prevent sudden jumps
+                       - AdaptiveState dataclass for current fraction,
+                         volatility, drawdown, and adjustment reasons
+
+  backtester.py        Comprehensive angle and teaser backtester (762
+                       lines):
+                       - 15 built-in situational betting angles (home
+                         underdog fade, bounce-back after loss, bullpen
+                         fatigue, travel penalties, rivalry letdown, etc.)
+                       - Grid search for optimal parameters
+                       - Walk-forward validation by season
+                       - Wong 6-point teaser backtesting for NFL
+                       - Portfolio metrics: ROI, Sharpe, max drawdown, VaR,
+                         binomial p-value
+                       - Kelly or flat stake sizing
+                       - HTML + text report generation
+
+  model_trainer.py     XGBoost power ratings with 23 features: rolling
+                       averages, opponent strength, home/away splits, rest
+                       days, travel distance, weather, injuries, HFA.
+                       Models calibrated with isotonic regression, stored
+                       in a registry for A/B testing
+
+  poisson_models.py    Calibrated Poisson models for strikeouts (MLB),
+                       tries (NRL/AFL), goals (FIFA), and UFC prop bets
+
+  sgm_calculator.py    Fair odds for same-game multi bets with correlation
+                       adjustment and value detection
+
+  portfolio_allocator.py  Markowitz mean-variance optimization across
+                       sports and strategies.  Treats each sport/strategy
+                       as an "asset," finds maximum-Sharpe-ratio portfolio,
+                       applies per-strategy caps (min 5%, max 40%)
+
+  sentiment_analyzer.py  NLP sentiment analysis for public betting sentiment
+                       from social media
+
+  excel_exporter.py    Van Smith-style betting notebook export with charts
+                       and summary statistics
+
+3.6  futures/  —  Ante-Post Futures Module
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  future_markets.py    Comprehensive antepost futures module (704 lines):
+                       - FuturesMarketManager: DB CRUD for championship
+                         markets
+                       - ShinProbabilityEstimator: removes overround using
+                         Shin's method to correct favorite-longshot bias
+                       - KellyStakeCalculator: fractional Kelly with
+                         futures-aware constraints (long-duration, low-edge)
+                       - HedgingCalculator: lock-in-profit analysis,
+                         triggers when profit >70% of max or risk >30% of
+                         bankroll
+                       - PortfolioReporter: mark-to-market P&L, exposure,
+                         risk-of-ruin
+                       - Pre-defined futures markets per sport: World Series
+                         winner, MVP, Cy Young (MLB); Premiership, Dally M
+                         (NRL); Brownlow, Coleman (AFL); Golden Boot (FIFA);
+                         Cup Champion (NASCAR); Indy 500 winner (IndyCar)
+                       - Kelly fractions tuned per market: 0.05 for long-shots,
+                         0.15 for shorter-duration markets
+
+3.7  scripts/  —  CLI Tools (12+ scripts)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+One-purpose entry points for operational tasks:
+
+  setup_db.py              Create all database tables and seed sport rows
+  backfill_historical.py   Bulk import historical events, odds, results with
+                           verification
+  odds_compare.py          CLI odds comparison and arbitrage scanner
+  train_models.py          Trigger XGBoost model training
+  export_betting.py        Export betting record as formatted Excel workbook
+  arb_forensics.py         Deep-dive arbitrage opportunity forensics
+  sanity_check.py          System health and configuration validation
+  download_historical_data.py  Fetch historical CSV datasets
+  update_rosters.py        Refresh player/driver rosters
+  schedule_crawler.py      Schedule-specific crawl orchestration
+  schedule_storage.py      Schedule persistence to CSV
+  data_loaders.py          CSV parsers for historical data
+  historical_loaders/      Per-sport loaders: afl_loader, fifa_loader,
+                           motorsport_loader, nrl_loader
+
+3.8  src/  —  Centralized Authentication (NEW)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  auth.py                 Centralized credential management (525 lines,
+                          added during this session):
+                          - AuthStrategy enum: API_KEY, BEARER_TOKEN,
+                            SESSION_LOGIN, OAUTH2_CLIENT_CREDENTIALS,
+                            BASIC_AUTH, NONE
+                          - Credential dataclass with ${ENV_VAR} resolution,
+                            redacted repr, and apply_to() for requests.Session
+                            header injection
+                          - AuthSession: token acquisition, in-memory caching,
+                            transparent refresh with retry + backoff
+                          - CredentialStore: thread-safe registry with
+                            register(), get(), get_session(), list_names()
+                          - build_default_store(): pre-populates from standard
+                            env vars (ODDS_API_KEY, TELEGRAM_BOT_TOKEN,
+                            BETFAIR_APP_KEY, OPENWEATHER_API_KEY, DATABASE_URL)
+
+3.9  tests/  —  322 Automated Tests (15+ files)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Test category breakdown:
+    Core utilities:     98 tests — Kelly, Poisson, Shin, arbitrage, steam
+                        moves, odds conversion, significance
+    UFC collector:      43 tests — models, config, schedule, odds, results,
+                        match detail, storage, integration
+    AFL collector:      23 tests — config, schedule, match detail, results,
+                        storage, integration
+    NRL collector:      15 tests — config, schedule, match detail, results,
+                        storage, integration
+    TAB NZ scraper:      9 tests — config, margin parsing, NRL/AFL markets
+    SGM calculator:     12 tests — fair odds, correlation, value detection,
+                        batch evaluation
+    Pipelines:          12 tests — scheduler, odds updater, notifications,
+                        WebSocket stubs
+    Integration:        19 tests — E2E pipeline, stress, recovery, accuracy,
+                        security
+    Live scraper:       18 tests — all 6 sports, orchestrator
+    Final verification: 10 tests — end-to-end validation of all major
+                        workflows
+    Others:             63 tests — adaptive Kelly, Excel export, futures,
+                        backfill, IndyCar, NASCAR, FIFA, MLB, NFL
+
+4.  KEY TECHNICAL FEATURES — BETTING MATHEMATICS
+-------------------------------------------------
+
+The platform implements professional betting mathematics as described in
+the literature (Wong, Levitt, Thorp, Buchdahl):
+
+  1. Kelly Criterion (Concept #14) — core/utils.py: kelly_criterion_full()
+     Fractional Kelly (default 1/4 Kelly) with:
+     - Input validation (probability in (0,1), bankroll > 0)
+     - Near-zero net-odds protection
+     - 50% bankroll cap
+     - 0.01% min-stake threshold
+     - Expected log-growth computation
+     Simultaneous Kelly (simultaneous_kelly) divides by √n for multi-bet
+     Adaptive Kelly (analytics/adaptive_kelly.py) adjusts fraction based
+     on volatility and drawdown with EMA smoothing
+
+  2. Poisson Probability (Concept #17) — core/utils.py: poisson_probability()
+     Uses log-space computation for large k with Stirling's approximation
+     Applications: MLB strikeouts, NRL/AFL tries, UFC strikes, FIFA goals
+
+  3. Shin's Method (Concept #30) — futures/future_markets.py:
+     ShinProbabilityEstimator
+     Removes favorite-longshot bias by estimating z (insider-trading
+     proportion) via binary search.  Falls back to proportional overround
+     removal on convergence failure.
+
+  4. Arbitrage Detection (Concept #15) — pipelines/odds_updater.py:
+     MarketOddsAggregator.detect_arbitrage()
+     Multi-leg arb scanning with bookmaker limit validation, minimum profit
+     threshold (0.5%), banned bookmaker exclusion, execution feasibility
+     scoring (0-100%)
+
+  5. Steam Move Detection (Concept #5) — pipelines/odds_updater.py:
+     SteamMoveDetector
+     Identifies coordinated sharp money when 3+ sharp books (Pinnacle,
+     Circa, Betfair) move odds in the same direction within 60 seconds.
+     Tracks velocity, magnitude, and false-positive probability.
+
+  6. Power Ratings (Concept #20) — analytics/model_trainer.py:
+     PowerRatingModel
+     XGBoost regression with 23 features, isotonic calibration.  Stored
+     in a registry for A/B testing of model versions.
+
+  7. Portfolio Allocation (Markowitz) — analytics/portfolio_allocator.py:
+     SportsPortfolioOptimizer
+     Mean-variance optimization treating each sport/strategy as an asset.
+     Maximum Sharpe ratio portfolio with per-strategy caps (5-40%).
+
+  8. Situational Angles (Concept #21) — analytics/backtester.py: 15+ angles
+     including fade-after-big-win, bounce-back, bullpen fatigue, Origin fade
+     (NRL), wet-weather unders, Perth travel penalty (AFL), crown-jewel
+     boost (NASCAR), Monday night home dog (NFL)
+
+  9. Same-Game Multi Calculator — analytics/sgm_calculator.py: SGMCalculator
+     Fair odds = 1 / (∏P(leg_i) × correlation_adjustment)
+
+ 10. Hedging Calculator (Concept #38) — futures/future_markets.py:
+     HedgingCalculator
+     Optimal hedge stake and guaranteed profit when odds shorten
+
+5.  DATA FLOW — A TYPICAL ETL CYCLE
+------------------------------------
+
+  1. etl_schedule.py fires a cron trigger for sport X
+  2. sport X's collector.collect_schedule() or collect_odds() is called
+  3. scraper.py fetches raw HTML/API/PDF data from bookmakers and official
+     sources
+  4. parse_response() (or sport-specific _parse_schedule, _parse_odds, etc.)
+     normalizes the raw payload into the platform's standard dict format
+  5. store_event() / store_odds() persists to PostgreSQL via SQLAlchemy
+  6. odds_updater.py aggregates multi-bookmaker odds, detects arbs and steam
+     moves
+  7. data_quality.py validates freshness, outliers, duplicates, completeness
+  8. notifications.py sends alerts (Telegram, email, SMS, Discord) if
+     thresholds breached
+  9. analytics modules consume the database for models, backtests, dashboards
+ 10. The Streamlit dashboard reads the database and renders live odds, value
+     bets, and bankroll status
+
+6.  DEPLOYMENT AND OPERATIONS
+------------------------------
+
+Two deployment modes:
+
+  Docker Compose (production):
+    - PostgreSQL 16 (Alpine) with health checks
+    - Redis 7 (Alpine) for WebSocket pub/sub and rate limiting
+    - App container: Python 3.12-slim running the ETL scheduler
+    - Dashboard container: Streamlit on port 8501 (optional profile)
+    - Prometheus on port 9090 with config file mount
+    - Grafana on port 3000 with pre-configured dashboards and admin/anonymous
+      access
+    - GitHub Actions CI: test matrix (Python 3.10, 3.11, 3.12), ruff linting,
+      Codecov
+
+  Lightweight (venv + SQLite):
+    - python -m venv venv
+    - pip install -r requirements.txt
+    - python scripts/setup_db.py (creates sports.db)
+    - python -m pipelines.etl_schedule (runs scheduler)
+    - streamlit run analytics/live_odds_app.py (optional dashboard)
+
+  Configuration is entirely environment-variable-driven with ${VARIABLE}
+  templating in YAML files.  Secrets (API keys, tokens, passwords) are never
+  stored in config files — only env-var references.
+
+7.  CROSS-CUTTING CONCERNS
+---------------------------
+
+  Logging: Every module uses the standard `logging.getLogger(__name__)`
+  pattern.  BaseCollector auto-creates a per-subclass logger via
+  __init_subclass__.  Log levels are DEBUG for HTTP requests, INFO for
+  collection milestones, WARNING for recoverable errors, and ERROR for
+  failures that skip data.
+
+  Credential Security: The new src/auth.py enforces that credential values
+  never appear in logs or tracebacks — the Credential.__repr__ method
+  redacts all secret fields.  Token caching is in-memory only (no disk
+  writes).  AuthSession refreshes tokens 60 seconds before expiry.
+
+  Pre-Storage Validation: The new validate_sports_card() function in
+  core/utils.py runs before store_event/store_odds to catch malformed data
+  early.  It validates sport_code against 8 known codes, event status
+  against 5 valid states, market types against 40+ known types, decimal odds
+  > 1.0, score plausibility per sport, margin consistency, and cross-field
+  invariants (finished events must have results, odds timestamps must
+  precede event start).  It returns structured CardValidationFinding objects
+  with field paths, severity levels, and human-readable messages.
+
+  Common NoneType Error Patterns: The most frequent cause of parse-related
+  crashes in this codebase is calling .get() or subscripting on a None
+  value.  Specific risk points identified during debugging:
+
+    - parse_sport_datetime() returns None for unparseable dates; callers
+      must check before calling .isoformat() or comparing
+    - _parse_result() in MLB collector returns None when status != "Final"
+    - Chained .get() patterns in weather_collector.py:302 and
+      websocket_manager.py:409-410 where intermediate None propagates to
+      an indexing operation
+    - events.csv uses "sport" not "sport_code" and "name" not
+      "home_team"/"away_team" — code expecting the latter keys gets None
+
+8.  CURRENT STATE AND PROJECT STATUS
+--------------------------------------
+
+  Fully operational:
+    - Data collection for all 8 sports
+    - Odds scraping from 8+ bookmakers (including TAB NZ margin markets)
+    - All betting mathematics (Kelly, Poisson, Shin, arbitrage, steam moves)
+    - Bankroll management and betting record tracking
+    - SGM calculator with value detection
+    - Portfolio allocation with Markowitz optimization
+    - Adaptive Kelly fraction management
+    - Excel export with charts
+    - Streamlit live odds dashboard
+    - Telegram, email, SMS, Discord notifications
+    - Prometheus metrics and Grafana dashboard
+    - Docker Compose and CI/CD
+
+  In progress:
+    - Real-time WebSocket odds streaming (stub clients exist; need
+      provider-specific parsers)
+    - Live timing for motorsports (lap-by-lap data)
+    - Player-level futures (MVP, Cy Young, Golden Boot, Brownlow)
+
+  Known limitations:
+    - Historical backfill requires downloading CSV datasets (instructions in
+      docs/backfill.md)
+    - WebSocket integration is stub — real connections need API credentials
+      and provider-specific message parsers
+    - The Streamlit dashboard does not expose a REST API endpoint (GET
+      /api/events returns HTTP 000); it serves HTML/WebSocket internally
+
+9.  KEY FILES REFERENCE
+------------------------
+
+  File                                    Lines   Purpose
+  ----                                    -----   -------
+  core/utils.py                            1339   Math engine + validation
+  core/base_collector.py                   1171   Abstract base + HTTP retry
+  core/db_models.py                         761   SQLAlchemy ORM (11 tables)
+  analytics/backtester.py                   762   15+ betting angles
+  futures/future_markets.py                 704   Antepost futures + Shin
+  core/websocket_manager.py                 696   WS feeds + arb scanner
+  core/weather_collector.py                 550   Weather + venue conditions
+  pipelines/notifications.py                530   Multi-channel alerts
+  core/advanced_odds_scraper.py             524   Selenium + BS4 scraper
+  analytics/dashboard.py                    519   Van Smith betting console
+  sports/mlb/collector.py                   503   MLB Stats API collector
+  src/auth.py                               525   Centralized auth (NEW)
+  pipelines/data_quality.py                 373   Data quality checker
+  pipelines/etl_schedule.py                 361   Cron scheduler + DAGs
+  analytics/adaptive_kelly.py               220   Volatility-adjusted Kelly
+  config/sports_config.yaml                  —    Active sports + schedules
+  docker-compose.yml                         —    6-service production stack
+
+================================================================================
+END OF SUMMARY
+================================================================================

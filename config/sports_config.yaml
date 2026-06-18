@@ -86,7 +86,7 @@ sports:
     season_start: "2026-09-04"
     season_end: "2027-01-10"
     collector_module: "sports.nfl.collector"
-    collector_class: "NFLCollector"
+    collector_class: "NRLCollector"
     schedule:
       daily_fetch_hour: 8              # Thursday schedule release
       odds_interval_minutes: 60

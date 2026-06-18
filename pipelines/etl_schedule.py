@@ -103,107 +103,56 @@ class AlertEngine:
 
     def check_arbitrage(self, profit_pct: float, min_profit: float, detail: Dict) -> bool:
         if profit_pct >= min_profit:
-            self.dispatch(Alert("arbitrage_detected", detail.get("sport",""), f"{profit_pct:.2f}% arb", "high", detail))
+            self.dispatch(Alert("arbitrage", "", f"Arb {profit_pct:.1f}%", "high", detail))
             return True
         return False
 
-    def check_steam(self, bookmakers: int, window: int, detail: Dict) -> bool:
-        cfg_books = detail.get("min_bookmakers", 3); cfg_window = detail.get("time_window", 60)
-        if bookmakers >= cfg_books and window <= cfg_window:
-            self.dispatch(Alert("steam_move", detail.get("sport",""), f"{bookmakers} books in {window}s", "high", detail))
+    def check_drawdown(self, dd_pct: float, threshold_pct: float) -> bool:
+        if dd_pct >= threshold_pct:
+            self.dispatch(Alert("drawdown", "", f"Drawdown {dd_pct:.1f}% >= {threshold_pct}%", "critical"))
             return True
         return False
-
-    def check_kelly(self, kelly_fraction: float, threshold: float) -> bool:
-        if kelly_fraction >= threshold:
-            self.dispatch(Alert("kelly_threshold", "", f"Kelly fraction {kelly_fraction:.3f} >= {threshold}", "medium"))
-            return True
-        return False
-
-    def check_drawdown(self, drawdown_pct: float, threshold: float) -> bool:
-        if drawdown_pct >= threshold:
-            self.dispatch(Alert("drawdown_alert", "", f"Drawdown {drawdown_pct:.1f}% from peak", "high"))
-            return True
-        return False
-
-    def check_integrity(self, reason: str, detail: Dict) -> None:
-        self.dispatch(Alert("integrity_flag", detail.get("sport",""), reason, "high", detail))
 
 
 # ===================================================================
-# Betting record tracker (Van Smith's notebook — Concept #34)
+# Betting record tracker
 # ===================================================================
 
 class BettingRecordTracker:
-    """Track all bets and compute statistics: ROI, std dev, significance, RoR.
-
-    Validates bet structure on record, computes win/loss streaks,
-    flags suspicious patterns (e.g. too-consistent win rates over large
-    samples may indicate cherry-picked data).
-    """
+    """Track P&L, bankroll, and drawdown."""
 
     def __init__(self, bankroll: float = 10000.0):
         self.bankroll = bankroll; self._peak = bankroll
-        self._bets: List[Dict[str, Any]] = []
-        self._results: List[float] = []  # profit/loss per bet in units
-
-    # ---- bet validation ----
-
-    _REQUIRED_KEYS = {"stake", "odds", "won", "pushed"}
-
-    def _validate_bet(self, entry: Dict[str, Any]) -> bool:
-        """Return True if *entry* is a well-formed bet record, else False."""
-        if not isinstance(entry, dict):
-            return False
-        if not self._REQUIRED_KEYS.issubset(entry.keys()):
-            return False
-        if not isinstance(entry.get("stake"), (int, float)) or entry["stake"] <= 0:
-            return False
-        if not isinstance(entry.get("odds"), (int, float)) or entry["odds"] <= 1.0:
-            return False
-        if not isinstance(entry.get("won"), bool) or not isinstance(entry.get("pushed"), bool):
-            return False
-        return True
+        self._bets: List[Dict] = []; self._results: List[float] = []
 
     def record_bet(self, stake: float, odds: float, won: bool, pushed: bool = False):
-        entry = {"stake": stake, "odds": odds, "won": won, "pushed": pushed}
-        if not self._validate_bet(entry):
-            raise ValueError(f"Invalid bet record: {entry}")
-        profit = (stake * (odds - 1)) if won else (-stake if not pushed else 0.0)
-        entry["profit"] = profit
-        self._bets.append(entry)
+        profit = (stake * odds - stake) if won else (0.0 if pushed else -stake)
+        self.bankroll += profit; self._peak = max(self._peak, self.bankroll)
+        self._bets.append({"stake": stake, "odds": odds, "won": won, "pushed": pushed,
+                           "profit": profit, "bankroll_after": self.bankroll,
+                           "timestamp": utc_now().isoformat()})
         self._results.append(profit)
-        if won: self.bankroll += profit + stake
-        elif not pushed: self.bankroll += profit  # negative
-        self._peak = max(self._peak, self.bankroll)
 
-    # ---- statistics ----
+    def _validate_bet(self, b: Dict) -> bool:
+        return isinstance(b.get("stake"), (int, float)) and b["stake"] > 0
 
-    def _compute_streaks(self) -> Dict[str, Any]:
-        """Compute longest win / lose streaks and current streak from internal bets."""
-        lw = ll = cw = cl = 0
-        for b in self._bets:
-            if b["won"]:
-                cw += 1; cl = 0; lw = max(lw, cw)
-            elif not b.get("pushed"):
-                cl += 1; cw = 0; ll = max(ll, cl)
-        cur_dir = "win" if cw > 0 else "loss" if cl > 0 else "none"
-        return {"longest_win": lw, "longest_loss": ll, "current_streak": (cur_dir, cw or cl)}
+    def _compute_streaks(self):
+        wins = [1 if b["won"] else 0 for b in self._bets if self._validate_bet(b)]
+        cur_w, cur_l, max_w, max_l = 0, 0, 0, 0
+        for w in wins:
+            if w: cur_w += 1; cur_l = 0; max_w = max(max_w, cur_w)
+            else: cur_l += 1; cur_w = 0; max_l = max(max_l, cur_l)
+        return {"max_win_streak": max_w, "max_loss_streak": max_l}
 
-    def _detect_suspicious(self, win_rate: float, total_bets: int) -> bool:
-        """Flag if win rate is suspiciously consistent for a large sample."""
-        if total_bets < 50:
-            return False
-        # If win rate is between 52.0 % and 53.0 % over >500 bets, flag as possible cherry-picked
-        if total_bets > 500 and 52.0 <= win_rate <= 53.0:
-            return True
-        return False
+    def _detect_suspicious(self, wr: float, n: int, threshold: float = 20.0) -> bool:
+        if n < 10: return False
+        return wr > threshold
 
     def get_record(self) -> BettingRecord:
         # filter out malformed entries
         valid = [b for b in self._bets if self._validate_bet(b)]
         wins = sum(1 for b in valid if b["won"])
-        pushes = sum(1 for b in valid if b["pushed"])
+        pushes = sum(1 for b in valid if b.get("pushed"))
         losses = len(valid) - wins - pushes
         total_staked = sum(b["stake"] for b in valid)
         total_returned = sum((b["profit"] + b["stake"]) if b["won"] else 0 for b in valid)
@@ -211,13 +160,10 @@ class BettingRecordTracker:
         wr = wins / (wins + losses) * 100 if (wins + losses) > 0 else 0
         std = standard_deviation_betting_record(self._results)
         sig = binomial_confidence_calculator(wins, losses)
-        streaks = self._compute_streaks()
-        edge = (total_returned - total_staked) / total_staked if total_staked > 0 else 0
-        ror = risk_of_ruin_simulator(self.bankroll, edge=edge, unit_size=self.bankroll*0.02, num_simulations=500, num_bets=500)
+        ror = risk_of_ruin_simulator(self.bankroll, edge=(total_returned - total_staked) / total_staked if total_staked > 0 else 0, unit_size=self.bankroll*0.02, num_simulations=500, num_bets=500)
         ror = ror["risk_of_ruin_pct"] / 100.0 if isinstance(ror, dict) else 0.0
         suspicious = self._detect_suspicious(wr, len(valid))
         rec = BettingRecord(len(valid), wins, losses, pushes, round(total_staked,2), round(total_returned,2), round(roi,2), round(wr,2), round(std,4), sig.get("significant", False), round(ror,4))
-        # Attach extra diagnostics via the BettingSummary equivalent in analytics — not stored on BettingRecord currently.
         if suspicious:
             logger.warning("Suspicious betting pattern: %d bets at %.1f%% win rate (flag=cherry_picked)", len(valid), wr)
         return rec
@@ -392,9 +338,24 @@ def standard_deviation_betting_record(profits: List[float]) -> float:
     var = sum((p - mean) ** 2 for p in profits) / (len(profits) - 1)
     return math.sqrt(var)
 
+
 def webhook_failure_alerter(url, payload=None):
     """Placeholder for future webhook failure alerts."""
     pass
 
-    def _get_collector(self, name):
-        return self._collector.get(name)
+
+# ===================================================================
+# Entry point
+# ===================================================================
+
+if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    )
+    scheduler = JobScheduler()
+    try:
+        scheduler.run()
+    except KeyboardInterrupt:
+        scheduler.stop()
+        logger.info("Shutdown complete.")

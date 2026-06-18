@@ -369,3 +369,75 @@ def fetch_tab_nz_markets(
         scraper.close()
 
     return result
+
+def fetch_last_n_results(self, sport_code, url, n=10):
+    """Scrape the last N completed results for a sport from a given URL."""
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
+    import re, time
+
+    self.start_browser()
+    self.driver.get(url)
+    time.sleep(2)
+
+    results = []
+    rows = self.driver.find_elements(By.CSS_SELECTOR, '[data-testid="match-row"], .event-row, .match-row')
+    for row in rows[:n]:
+        try:
+            name = row.find_element(By.CSS_SELECTOR, '.event-name, .match-name').text
+            date_str = row.find_element(By.CSS_SELECTOR, '.event-date, .match-date').get_attribute('data-date') or ''
+            score_home = row.find_element(By.CSS_SELECTOR, '.score-home').text.strip()
+            score_away = row.find_element(By.CSS_SELECTOR, '.score-away').text.strip()
+            eid = re.sub(r'[^a-zA-Z0-9_-]', '_', name).lower()[:50]
+            start = datetime.fromisoformat(date_str) if date_str else datetime.now(timezone.utc)
+            results.append({
+                'event_id': eid,
+                'name': name,
+                'start_time': start,
+                'score_home': int(score_home) if score_home.isdigit() else 0,
+                'score_away': int(score_away) if score_away.isdigit() else 0,
+                'winner_id': None,  # can be derived if needed
+                'venue': ''
+            })
+        except Exception as e:
+            print(f'Error parsing row: {e}')
+            continue
+    self.close()
+    return results
+
+def fetch_last_n_results(self, sport_code, url, n=10):
+    """Scrape the last N completed results for a sport from a given URL."""
+    from selenium.webdriver.common.by import By
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
+    import re, time
+
+    self.start_browser()
+    self.driver.get(url)
+    time.sleep(2)
+
+    results = []
+    rows = self.driver.find_elements(By.CSS_SELECTOR, '[data-testid="match-row"], .event-row, .match-row')
+    for row in rows[:n]:
+        try:
+            name = row.find_element(By.CSS_SELECTOR, '.event-name, .match-name').text
+            date_str = row.find_element(By.CSS_SELECTOR, '.event-date, .match-date').get_attribute('data-date') or ''
+            score_home = row.find_element(By.CSS_SELECTOR, '.score-home').text.strip()
+            score_away = row.find_element(By.CSS_SELECTOR, '.score-away').text.strip()
+            eid = re.sub(r'[^a-zA-Z0-9_-]', '_', name).lower()[:50]
+            start = datetime.fromisoformat(date_str) if date_str else datetime.now(timezone.utc)
+            results.append({
+                'event_id': eid,
+                'name': name,
+                'start_time': start,
+                'score_home': int(score_home) if score_home.isdigit() else 0,
+                'score_away': int(score_away) if score_away.isdigit() else 0,
+                'winner_id': None,  # can be derived if needed
+                'venue': ''
+            })
+        except Exception as e:
+            print(f'Error parsing row: {e}')
+            continue
+    self.close()
+    return results

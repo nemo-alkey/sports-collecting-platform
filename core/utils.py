@@ -1,14 +1,16 @@
 """
 core/utils.py — Shared utilities for the sports data collection platform.
 
-Covers date/time handling, country-code mapping, and cross-sport name
-normalisation (teams, drivers, horses).
+Covers date/time handling, country-code mapping, cross-sport name
+normalisation (teams, drivers, horses), betting mathematics (Kelly,
+Poisson, Shin), and pre-storage sports-card validation.
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple, Union
 
@@ -936,4 +938,403 @@ def regression_to_mean_calculator(
     return {
         "adjusted_performance": round(adjusted, 4),
         "shrinkage_factor": round(shrinkage, 4),
+    }
+
+
+# ===================================================================
+# Sports-card validation
+# ===================================================================
+#
+# Validates a complete sports-event record ("card") before it enters
+# the database.  Used by collectors, ETL pipelines, and API ingestion
+# to catch malformed data early.
+#
+# A sports card is a dictionary with these top-level sections:
+#
+#     {
+#         "sport_code": "nrl",
+#         "external_id": "nrl_2026_r12_001",
+#         "start_time": "2026-06-17T19:30:00+10:00",
+#         "status": "scheduled",          # scheduled | live | finished | postponed | cancelled
+#         "venue_name": "Suncorp Stadium",
+#         "participants": [
+#             {"name": "Brisbane Broncos", "home": True,  "external_id": "nrl_bri"},
+#             {"name": "Melbourne Storm",  "home": False, "external_id": "nrl_mel"},
+#         ],
+#         "odds": [
+#             {
+#                 "market_type": "HEAD_TO_HEAD",
+#                 "bookmaker":   "TAB NZ",
+#                 "team_name":   "Brisbane Broncos",
+#                 "odds":        1.85,
+#                 "line":        None,           # required for SPREAD / TOTAL
+#                 "timestamp":   "2026-06-17T08:00:00Z",
+#             },
+#         ],
+#         "result": {                         # None when status is "scheduled"
+#             "home_score":    26,
+#             "away_score":    18,
+#             "winner_team_id": 1,
+#             "margin":         8,
+#         },
+#     }
+
+
+# ---------------------------------------------------------------------------
+# Known-good value sets (kept in sync with db_models.py and sports_config.yaml)
+# ---------------------------------------------------------------------------
+
+_VALID_SPORT_CODES: set = {
+    "afl", "nrl", "mlb", "nfl", "ufc",
+    "nascar", "indycar", "fifa_worldcup",
+}
+
+_VALID_STATUSES: set = {
+    "scheduled", "live", "finished", "postponed", "cancelled",
+}
+
+_VALID_MARKET_TYPES: set = {
+    "WIN", "PLACE", "EXACTA", "TRIFECTA", "QUINELLA", "FIRST4",
+    "EACH_WAY", "HEAD_TO_HEAD", "LINE", "OVER_UNDER",
+    "TOP_GOALSCORER", "FIRST_GOALSCORER", "CORRECT_SCORE",
+    "HALF_TIME_FULL_TIME", "POLE_POSITION", "PODIUM_FINISH",
+    "FASTEST_LAP", "CHAMPIONSHIP_WINNER", "SEASON_WINNER",
+    "RELEGATION", "TOP_FINISH", "SPREAD", "TOTAL", "PROP", "FUTURES",
+    "margin", "powerplay",             # TAB NZ specific
+    "first_goal_kicker",
+}
+
+_KNOWN_BOOKMAKERS: set = {
+    "TAB NZ", "Betfair", "Pinnacle", "Bet365", "William Hill",
+    "DraftKings", "FanDuel", "BetMGM", "Circa", "Matchbook",
+    "Bookmaker.eu", "PointsBet", "Unibet", "Ladbrokes",
+}
+
+# Market types that require a non-None `line` field.
+_LINE_MARKETS: set = {"SPREAD", "LINE", "TOTAL", "OVER_UNDER", "margin"}
+
+# Sports where venue_name is effectively required.
+_VENUE_SPORTS: set = {"afl", "nrl", "mlb", "nfl", "fifa_worldcup"}
+
+# Motorsports typically have one participant but still need at least one.
+_MOTORSPORTS: set = {"nascar", "indycar"}
+
+# Maximum plausible scores per sport (to catch data-entry errors).
+_MAX_SCORES: dict = {
+    "afl": 250, "nrl": 120, "mlb": 40, "nfl": 90,
+    "ufc": 0, "nascar": 0, "indycar": 0, "fifa_worldcup": 15,
+}
+
+
+# ---------------------------------------------------------------------------
+# Finding dataclass
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class CardValidationFinding:
+    """One issue detected during sports-card validation.
+
+    Attributes
+    ----------
+    field:
+        Dotted path to the offending field (e.g. ``"odds[2].odds"``).
+    severity:
+        ``"error"`` (card must be rejected) or ``"warning"`` (likely wrong
+        but not fatal).
+    message:
+        Human-readable description of the problem.
+    """
+    field: str
+    severity: str          # "error" | "warning"
+    message: str
+
+
+# ---------------------------------------------------------------------------
+# Main entry point
+# ---------------------------------------------------------------------------
+
+
+def validate_sports_card(
+    data: Dict[str, Any],
+    *,
+    sport_code: Optional[str] = None,
+    strict: bool = False,
+) -> Dict[str, Any]:
+    """Validate a sports-event data dictionary ("card") before storage.
+
+    Checks structural integrity, type correctness, and business-logic
+    consistency.  Designed to run before ``store_event`` / ``store_odds``
+    so that malformed data never reaches the database.
+
+    Parameters
+    ----------
+    data:
+        The sports-card dictionary (see module docstring for schema).
+    sport_code:
+        Override sport code.  When supplied, it is used instead of
+        ``data["sport_code"]`` — useful when the caller already knows
+        the sport context.
+    strict:
+        When ``True``, warnings are promoted to errors and unknown
+        bookmakers / market types are rejected.  Default ``False`` is
+        permissive for real-world scraping noise.
+
+    Returns
+    -------
+    dict with keys:
+        ``"valid"`` — bool, ``True`` when zero errors.
+        ``"findings"`` — ``List[CardValidationFinding]``, all issues found.
+        ``"error_count"`` — int, number of error-severity findings.
+        ``"warning_count"`` — int, number of warning-severity findings.
+        ``"sport_code"`` — str, the resolved sport code used for validation.
+    """
+    findings: List[CardValidationFinding] = []
+
+    def _add(field: str, severity: str, message: str) -> None:
+        findings.append(CardValidationFinding(field=field, severity=severity, message=message))
+
+    # ---- resolve sport_code ----
+    sc = sport_code or data.get("sport_code", "")
+    if not sc:
+        _add("sport_code", "error", "Missing sport_code — cannot validate sport-specific rules.")
+    elif sc not in _VALID_SPORT_CODES:
+        _add("sport_code", "error",
+             f"Unknown sport_code {sc!r}.  Known: {sorted(_VALID_SPORT_CODES)}")
+
+    is_motorsport = sc in _MOTORSPORTS
+    is_team_sport = sc not in _MOTORSPORTS and sc != "ufc"
+    max_score = _MAX_SCORES.get(sc, 200)
+
+    # ==================================================================
+    # 1.  Event envelope
+    # ==================================================================
+
+    # -- external_id --
+    eid = data.get("external_id")
+    if not eid or not isinstance(eid, str) or not eid.strip():
+        _add("external_id", "error", "Missing or empty external_id.")
+
+    # -- start_time --
+    st = data.get("start_time")
+    if st is None:
+        _add("start_time", "warning", "Missing start_time.")
+    elif isinstance(st, str):
+        parsed = parse_sport_datetime(st)
+        if parsed is None:
+            _add("start_time", "warning",
+                 f"start_time {st!r} could not be parsed with any known format.")
+    elif not isinstance(st, datetime):
+        _add("start_time", "error",
+             f"start_time must be str or datetime, got {type(st).__name__}.")
+
+    # -- status --
+    status = data.get("status", "")
+    if not status:
+        _add("status", "warning", "Missing status — defaulting to 'scheduled'.")
+    elif status not in _VALID_STATUSES:
+        _add("status", "error",
+             f"Unknown status {status!r}.  Valid: {sorted(_VALID_STATUSES)}")
+
+    # -- venue_name --
+    venue = data.get("venue_name")
+    if is_team_sport and (not venue or not isinstance(venue, str) or not venue.strip()):
+        _add("venue_name", "warning", "Missing venue_name for a team sport.")
+
+    # ==================================================================
+    # 2.  Participants
+    # ==================================================================
+    participants: List[Dict[str, Any]] = data.get("participants", []) or []
+    if not isinstance(participants, list):
+        _add("participants", "error",
+             f"participants must be a list, got {type(participants).__name__}.")
+        participants = []
+
+    if len(participants) == 0:
+        _add("participants", "error", "At least one participant is required.")
+    elif is_team_sport and len(participants) < 2:
+        _add("participants", "error",
+             f"Team sports require at least 2 participants; got {len(participants)}.")
+    elif is_motorsport and len(participants) < 1:
+        _add("participants", "error", "Motorsport requires at least 1 participant (driver).")
+
+    home_count = 0
+    for i, p in enumerate(participants):
+        prefix = f"participants[{i}]"
+        if not isinstance(p, dict):
+            _add(prefix, "error", f"Expected dict, got {type(p).__name__}.")
+            continue
+        name = p.get("name", "")
+        if not name or not isinstance(name, str) or not name.strip():
+            _add(f"{prefix}.name", "error", "Participant name is required.")
+        if p.get("home") is True:
+            home_count += 1
+    if is_team_sport and home_count != 1:
+        _add("participants", "warning",
+             f"Expected exactly 1 home participant; found {home_count}.")
+
+    # ==================================================================
+    # 3.  Odds
+    # ==================================================================
+    odds_list: List[Dict[str, Any]] = data.get("odds", []) or []
+    if not isinstance(odds_list, list):
+        _add("odds", "error", f"odds must be a list, got {type(odds_list).__name__}.")
+        odds_list = []
+
+    for i, o in enumerate(odds_list):
+        prefix = f"odds[{i}]"
+        if not isinstance(o, dict):
+            _add(prefix, "error", f"Expected dict, got {type(o).__name__}.")
+            continue
+
+        # market_type
+        mt = o.get("market_type", "")
+        if not mt:
+            _add(f"{prefix}.market_type", "error", "market_type is required.")
+        elif mt not in _VALID_MARKET_TYPES:
+            sev = "error" if strict else "warning"
+            _add(f"{prefix}.market_type", sev,
+                 f"Unknown market_type {mt!r}.")
+
+        # bookmaker
+        bm = o.get("bookmaker", "")
+        if not bm:
+            _add(f"{prefix}.bookmaker", "warning", "Missing bookmaker name.")
+        elif bm not in _KNOWN_BOOKMAKERS:
+            sev = "error" if strict else "warning"
+            _add(f"{prefix}.bookmaker", sev,
+                 f"Unknown bookmaker {bm!r}.")
+
+        # odds value
+        odds_val = o.get("odds")
+        if odds_val is None:
+            _add(f"{prefix}.odds", "error", "odds value is required.")
+        elif not isinstance(odds_val, (int, float)):
+            _add(f"{prefix}.odds", "error",
+                 f"odds must be numeric, got {type(odds_val).__name__}.")
+        elif odds_val <= 1.0:
+            _add(f"{prefix}.odds", "error",
+                 f"Decimal odds must be > 1.0; got {odds_val}.  "
+                 "Odds ≤ 1.0 imply risk-free profit or impossible event.")
+
+        # line — required only for spread / total / margin markets
+        line_val = o.get("line")
+        if mt in _LINE_MARKETS:
+            if line_val is None:
+                _add(f"{prefix}.line", "error",
+                     f"line is required for market_type {mt!r}.")
+            elif not isinstance(line_val, (int, float)):
+                _add(f"{prefix}.line", "error",
+                     f"line must be numeric, got {type(line_val).__name__}.")
+
+        # team_name
+        tn = o.get("team_name", "")
+        if not tn or not isinstance(tn, str) or not tn.strip():
+            _add(f"{prefix}.team_name", "warning", "Missing team_name for odds entry.")
+
+        # timestamp
+        ts = o.get("timestamp")
+        if ts is not None and isinstance(ts, str):
+            if parse_sport_datetime(ts) is None:
+                _add(f"{prefix}.timestamp", "warning",
+                     f"Could not parse odds timestamp {ts!r}.")
+
+    # ==================================================================
+    # 4.  Result
+    # ==================================================================
+    result = data.get("result")
+    if result is None and status in ("finished",):
+        _add("result", "error",
+             f"status is 'finished' but result is missing.")
+    elif result is not None and status in ("scheduled",):
+        _add("result", "warning",
+             f"status is 'scheduled' but result data is present — "
+             "result should be None until the event completes.")
+    elif result is not None:
+        if not isinstance(result, dict):
+            _add("result", "error", f"result must be a dict or None, got {type(result).__name__}.")
+        else:
+            hs = result.get("home_score")
+            aws = result.get("away_score")
+            margin = result.get("margin")
+            winner = result.get("winner_team_id")
+
+            # home_score
+            if hs is None:
+                _add("result.home_score", "warning", "Missing home_score.")
+            elif not isinstance(hs, int) or hs < 0:
+                _add("result.home_score", "error",
+                     f"home_score must be a non-negative integer; got {hs!r}.")
+            elif hs > max_score and max_score > 0:
+                _add("result.home_score", "warning",
+                     f"home_score {hs} exceeds plausible max {max_score} for {sc}.")
+
+            # away_score
+            if aws is None:
+                _add("result.away_score", "warning", "Missing away_score.")
+            elif not isinstance(aws, int) or aws < 0:
+                _add("result.away_score", "error",
+                     f"away_score must be a non-negative integer; got {aws!r}.")
+            elif aws > max_score and max_score > 0:
+                _add("result.away_score", "warning",
+                     f"away_score {aws} exceeds plausible max {max_score} for {sc}.")
+
+            # margin consistency
+            if isinstance(hs, int) and isinstance(aws, int) and hs >= 0 and aws >= 0:
+                expected_margin = abs(hs - aws)
+                if margin is not None and margin != expected_margin:
+                    _add("result.margin", "warning",
+                         f"margin {margin} does not match score difference "
+                         f"{expected_margin} ({hs}-{aws}).")
+                if hs == aws and winner:
+                    _add("result.winner_team_id", "warning",
+                         "Scores are tied but winner_team_id is set.")
+
+            # winner_team_id should be present for finished events
+            if winner is None and status == "finished":
+                _add("result.winner_team_id", "warning",
+                     "winner_team_id is missing for a finished event.")
+
+    # ==================================================================
+    # 5.  Cross-field consistency
+    # ==================================================================
+
+    # Finished events should have a completed_at timestamp.
+    if status == "finished" and not data.get("completed_at"):
+        _add("completed_at", "warning",
+             "status is 'finished' but completed_at is missing.")
+
+    # Odds should not be timestamped after the event started.
+    if st is not None and isinstance(st, str):
+        event_dt = parse_sport_datetime(st)
+        if event_dt is not None:
+            for i, o in enumerate(odds_list):
+                ots = o.get("timestamp")
+                if ots and isinstance(ots, str):
+                    odd_dt = parse_sport_datetime(ots)
+                    if odd_dt is not None and odd_dt > event_dt:
+                        _add(f"odds[{i}].timestamp", "warning",
+                             f"Odds timestamp {ots} is after event start_time {st}.")
+
+    # Status 'live' should have at least some score or in-play indicator.
+    if status == "live" and result is not None:
+        hs = result.get("home_score") if isinstance(result, dict) else None
+        aws = result.get("away_score") if isinstance(result, dict) else None
+        if (hs is None or hs == 0) and (aws is None or aws == 0):
+            _add("result", "info",
+                 "status is 'live' but scores are 0-0 — is the event really in-play?")
+
+    # ==================================================================
+    # 6.  Compute result
+    # ==================================================================
+    errors = sum(1 for f in findings if f.severity == "error")
+    warnings = sum(1 for f in findings if f.severity == "warning")
+    valid = errors == 0
+
+    return {
+        "valid": valid,
+        "findings": findings,
+        "error_count": errors,
+        "warning_count": warnings,
+        "sport_code": sc or None,
     }

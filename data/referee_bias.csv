@@ -1,0 +1,201 @@
+match_id,stadium,attendance,home_fouls,away_fouls,home_cards,away_cards
+match_0001,Etihad,45617,13,10,2,1
+match_0002,Vitality Stadium,10557,7,13,1,0
+match_0003,Elland Road,34879,8,10,0,1
+match_0004,Etihad,46928,12,8,1,0
+match_0005,Villa Park,36374,12,11,0,2
+match_0006,Emirates,56243,13,13,1,2
+match_0007,Selhurst Park,22326,11,9,1,1
+match_0008,Selhurst Park,23538,12,9,1,0
+match_0009,Elland Road,32398,5,10,0,0
+match_0010,City Ground,26952,12,11,1,1
+match_0011,City Ground,29054,13,13,0,1
+match_0012,St James' Park,49994,13,14,1,1
+match_0013,St Mary's,27126,3,16,0,1
+match_0014,Elland Road,35258,9,12,1,1
+match_0015,Stamford Bridge,37907,8,9,0,1
+match_0016,London Stadium,53088,7,11,1,0
+match_0017,St Mary's,29636,12,11,0,1
+match_0018,King Power,29791,11,8,0,1
+match_0019,Brentford Community,16801,9,11,1,1
+match_0020,Etihad,44359,11,10,1,1
+match_0021,King Power,29130,11,11,1,1
+match_0022,Vitality Stadium,9297,8,10,0,0
+match_0023,Old Trafford,63607,6,9,1,1
+match_0024,Stamford Bridge,37051,9,11,0,1
+match_0025,Goodison Park,32233,7,6,1,0
+match_0026,Goodison Park,35410,9,12,1,1
+match_0027,Etihad,46320,14,13,0,0
+match_0028,Old Trafford,59559,6,12,0,2
+match_0029,Elland Road,36269,6,9,1,1
+match_0030,Brentford Community,16072,8,11,0,0
+match_0031,Anfield,45205,11,11,0,1
+match_0032,King Power,30878,8,9,0,1
+match_0033,City Ground,25246,14,7,2,1
+match_0034,Tottenham Stadium,54193,8,12,1,1
+match_0035,Amex,26245,2,13,0,1
+match_0036,Tottenham Stadium,53437,9,11,1,0
+match_0037,Etihad,50938,11,17,1,1
+match_0038,Brentford Community,15812,12,7,1,0
+match_0039,Tottenham Stadium,53743,8,7,1,1
+match_0040,Villa Park,38035,8,10,0,1
+match_0041,St Mary's,26406,10,10,0,1
+match_0042,Anfield,50988,10,9,0,0
+match_0043,Villa Park,38293,15,13,2,2
+match_0044,Old Trafford,64987,13,8,1,1
+match_0045,Etihad,44768,10,12,0,1
+match_0046,Amex,27085,7,12,0,1
+match_0047,Craven Cottage,21931,11,14,2,1
+match_0048,Amex,30354,8,6,0,1
+match_0049,Amex,25544,9,6,0,1
+match_0050,Etihad,45390,7,13,2,1
+match_0051,London Stadium,56660,10,10,1,1
+match_0052,Stamford Bridge,36870,4,7,0,1
+match_0053,Stamford Bridge,35573,9,12,0,1
+match_0054,Stamford Bridge,34229,14,12,1,1
+match_0055,Villa Park,39877,10,11,0,1
+match_0056,Molineux,26443,9,10,1,1
+match_0057,City Ground,28673,8,14,0,1
+match_0058,Old Trafford,68027,10,12,1,2
+match_0059,Stamford Bridge,40023,12,10,2,1
+match_0060,St James' Park,47148,9,16,0,2
+match_0061,King Power,28936,6,12,0,1
+match_0062,Brentford Community,14511,15,7,2,0
+match_0063,Brentford Community,16644,9,10,0,1
+match_0064,Stamford Bridge,38367,14,14,0,1
+match_0065,Selhurst Park,22315,12,12,0,1
+match_0066,Tottenham Stadium,60969,11,12,0,2
+match_0067,Goodison Park,31912,6,9,0,1
+match_0068,St Mary's,27336,12,13,2,1
+match_0069,Vitality Stadium,10615,12,10,1,0
+match_0070,St Mary's,26638,8,11,0,1
+match_0071,Etihad,47585,13,9,2,1
+match_0072,Amex,27011,7,10,0,1
+match_0073,Molineux,28546,13,8,1,1
+match_0074,Etihad,45902,11,10,0,1
+match_0075,King Power,31179,9,12,1,1
+match_0076,Goodison Park,33591,9,10,0,1
+match_0077,Molineux,31115,9,6,0,0
+match_0078,King Power,26938,9,9,1,0
+match_0079,Selhurst Park,22685,12,14,1,1
+match_0080,Villa Park,36225,11,12,1,1
+match_0081,St Mary's,29411,11,18,1,2
+match_0082,Goodison Park,35910,8,9,0,1
+match_0083,Brentford Community,15119,8,6,1,0
+match_0084,St Mary's,28741,7,13,1,1
+match_0085,Tottenham Stadium,49723,8,10,0,2
+match_0086,Brentford Community,16769,12,6,1,0
+match_0087,St James' Park,47886,7,6,0,1
+match_0088,King Power,28730,8,9,0,1
+match_0089,Old Trafford,73015,14,17,1,2
+match_0090,Tottenham Stadium,57910,12,12,0,1
+match_0091,Stamford Bridge,33641,10,14,1,2
+match_0092,St James' Park,51365,13,9,1,1
+match_0093,Vitality Stadium,10248,8,11,0,2
+match_0094,Stamford Bridge,32969,11,9,1,0
+match_0095,Villa Park,37688,10,9,0,0
+match_0096,Emirates,56275,8,9,0,1
+match_0097,Elland Road,33933,14,6,1,0
+match_0098,Molineux,27789,13,13,1,0
+match_0099,City Ground,26967,9,12,0,1
+match_0100,King Power,27064,6,13,0,1
+match_0101,Villa Park,39790,10,10,0,0
+match_0102,Amex,31168,7,13,0,1
+match_0103,St Mary's,29885,11,12,1,0
+match_0104,Selhurst Park,21101,10,10,1,0
+match_0105,Tottenham Stadium,51239,14,10,1,1
+match_0106,Anfield,50908,9,9,0,0
+match_0107,Old Trafford,63427,5,11,1,2
+match_0108,Brentford Community,14515,8,15,1,1
+match_0109,Etihad,45954,12,8,1,0
+match_0110,Old Trafford,61503,12,15,0,2
+match_0111,Tottenham Stadium,52440,8,9,0,1
+match_0112,Brentford Community,16397,8,12,1,1
+match_0113,King Power,31285,7,10,1,1
+match_0114,London Stadium,51375,13,13,1,1
+match_0115,Tottenham Stadium,51998,5,13,1,1
+match_0116,St Mary's,31503,7,7,0,0
+match_0117,Amex,27583,7,11,0,1
+match_0118,Stamford Bridge,33637,11,12,1,1
+match_0119,Selhurst Park,21038,9,8,1,0
+match_0120,Emirates,53255,7,15,0,2
+match_0121,Etihad,50592,10,12,1,1
+match_0122,King Power,29031,7,13,0,1
+match_0123,Elland Road,33401,11,13,1,1
+match_0124,Tottenham Stadium,55899,10,18,1,2
+match_0125,Vitality Stadium,10337,9,6,0,0
+match_0126,Elland Road,31301,9,8,1,1
+match_0127,Molineux,28146,7,11,0,1
+match_0128,Selhurst Park,23152,8,13,0,1
+match_0129,Anfield,48633,10,9,1,0
+match_0130,Brentford Community,16871,8,10,1,1
+match_0131,City Ground,24696,9,12,1,1
+match_0132,Craven Cottage,24313,11,7,0,1
+match_0133,St James' Park,43542,10,15,0,1
+match_0134,Emirates,50910,11,11,1,0
+match_0135,St Mary's,26303,6,12,0,2
+match_0136,King Power,30712,4,10,1,1
+match_0137,London Stadium,57723,11,11,1,1
+match_0138,Villa Park,35232,9,15,0,2
+match_0139,St Mary's,26618,8,9,1,2
+match_0140,St Mary's,27740,7,10,0,1
+match_0141,Craven Cottage,23093,7,12,0,1
+match_0142,London Stadium,55995,9,13,0,1
+match_0143,Emirates,48215,14,13,2,1
+match_0144,City Ground,28440,11,8,1,0
+match_0145,Molineux,26668,9,11,1,1
+match_0146,Elland Road,34023,9,9,1,1
+match_0147,Selhurst Park,20903,10,12,2,0
+match_0148,Vitality Stadium,10675,9,8,0,1
+match_0149,Old Trafford,64016,10,7,0,0
+match_0150,Elland Road,34875,13,16,2,1
+match_0151,Emirates,49449,8,10,0,1
+match_0152,King Power,29299,12,10,1,0
+match_0153,Etihad,43369,11,9,1,1
+match_0154,Villa Park,37101,4,13,0,2
+match_0155,Vitality Stadium,10096,9,13,1,2
+match_0156,Old Trafford,62076,12,11,3,1
+match_0157,St James' Park,50172,9,10,1,1
+match_0158,Vitality Stadium,9932,8,11,0,1
+match_0159,St Mary's,31502,9,9,1,1
+match_0160,City Ground,25721,10,6,0,1
+match_0161,Selhurst Park,21417,14,11,1,0
+match_0162,Anfield,51404,7,11,1,1
+match_0163,St Mary's,30961,13,10,1,0
+match_0164,Vitality Stadium,10305,11,9,1,1
+match_0165,Brentford Community,15747,6,14,0,2
+match_0166,St James' Park,47125,6,14,0,1
+match_0167,St James' Park,43727,8,11,1,1
+match_0168,City Ground,25080,11,11,1,1
+match_0169,Etihad,47005,8,13,1,1
+match_0170,St James' Park,44773,11,10,1,1
+match_0171,Stamford Bridge,36390,7,13,0,1
+match_0172,St Mary's,30827,9,12,1,1
+match_0173,King Power,28434,11,10,2,1
+match_0174,Brentford Community,16505,10,11,0,1
+match_0175,Emirates,53036,13,12,1,0
+match_0176,Brentford Community,14603,9,10,0,1
+match_0177,Etihad,45925,12,15,0,1
+match_0178,Villa Park,39792,9,11,1,2
+match_0179,Emirates,52679,8,9,0,0
+match_0180,Vitality Stadium,11093,8,15,0,1
+match_0181,Brentford Community,14841,8,10,0,1
+match_0182,Villa Park,35259,14,9,1,1
+match_0183,City Ground,25761,10,12,1,1
+match_0184,London Stadium,57135,9,13,1,1
+match_0185,Molineux,28068,8,12,0,1
+match_0186,Amex,30403,14,11,1,1
+match_0187,Craven Cottage,22135,10,9,0,1
+match_0188,Elland Road,29670,9,11,1,1
+match_0189,St Mary's,31531,10,10,1,1
+match_0190,Goodison Park,38463,12,10,1,1
+match_0191,St James' Park,43344,9,5,1,0
+match_0192,Etihad,49205,7,10,1,1
+match_0193,Brentford Community,14762,10,10,1,1
+match_0194,Selhurst Park,25119,10,10,0,1
+match_0195,Old Trafford,69835,12,9,0,1
+match_0196,King Power,26756,12,12,1,2
+match_0197,St Mary's,26603,9,11,0,1
+match_0198,Elland Road,32700,7,8,0,1
+match_0199,Stamford Bridge,36147,9,15,0,2
+match_0200,Molineux,26568,11,9,1,0

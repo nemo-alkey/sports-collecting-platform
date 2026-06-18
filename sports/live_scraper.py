@@ -591,3 +591,13 @@ class _TestLiveScraper(BaseLiveScraper):
     """Minimal concrete subclass for testing — implements the abstract method."""
     def _fetch_live_score(self, event_id: str):
         return {}
+
+
+class _TestLiveScraper(BaseLiveScraper):
+    def _fetch_live_score(self, event_id):
+        return {"status": "live", "score": "0-0"}
+
+
+class _TestLiveScraper(BaseLiveScraper):
+    def _fetch_live_score(self, event_id):
+        return {"status": "live", "score": "0-0"}

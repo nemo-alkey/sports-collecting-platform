@@ -335,6 +335,12 @@ class TestEndToEndPipeline(unittest.TestCase):
     # ==================================================================
 
     def test_08_notification_delivery(self):
+        from pipelines.notifications import NotificationService, Alert
+        from datetime import datetime
+        self.notifier = NotificationService()
+        from pipelines.notifications import NotificationService, Alert
+        from datetime import datetime
+        self.notifier = NotificationService()
         for sender in self.notifier._senders:
             sender.send = lambda alert: True
         """NotificationService: send CRITICAL alert → success delivery."""

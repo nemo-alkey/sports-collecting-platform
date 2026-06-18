@@ -1,0 +1,252 @@
+[
+  {
+    "team": "Italy",
+    "fifa_ranking": 1,
+    "power_rating": 78.2
+  },
+  {
+    "team": "Honduras",
+    "fifa_ranking": 2,
+    "power_rating": 71.3
+  },
+  {
+    "team": "Ecuador",
+    "fifa_ranking": 3,
+    "power_rating": 67.3
+  },
+  {
+    "team": "El Salvador",
+    "fifa_ranking": 4,
+    "power_rating": 64.4
+  },
+  {
+    "team": "Jamaica",
+    "fifa_ranking": 5,
+    "power_rating": 62.1
+  },
+  {
+    "team": "Egypt",
+    "fifa_ranking": 6,
+    "power_rating": 60.3
+  },
+  {
+    "team": "Cameroon",
+    "fifa_ranking": 7,
+    "power_rating": 58.8
+  },
+  {
+    "team": "Switzerland",
+    "fifa_ranking": 8,
+    "power_rating": 57.4
+  },
+  {
+    "team": "Paraguay",
+    "fifa_ranking": 9,
+    "power_rating": 56.3
+  },
+  {
+    "team": "Iran",
+    "fifa_ranking": 10,
+    "power_rating": 55.2
+  },
+  {
+    "team": "Uruguay",
+    "fifa_ranking": 11,
+    "power_rating": 54.3
+  },
+  {
+    "team": "Tunisia",
+    "fifa_ranking": 12,
+    "power_rating": 53.4
+  },
+  {
+    "team": "Canada",
+    "fifa_ranking": 13,
+    "power_rating": 52.6
+  },
+  {
+    "team": "Poland",
+    "fifa_ranking": 14,
+    "power_rating": 51.8
+  },
+  {
+    "team": "Ghana",
+    "fifa_ranking": 15,
+    "power_rating": 51.2
+  },
+  {
+    "team": "Mexico",
+    "fifa_ranking": 16,
+    "power_rating": 50.5
+  },
+  {
+    "team": "Peru",
+    "fifa_ranking": 17,
+    "power_rating": 49.9
+  },
+  {
+    "team": "Ivory Coast",
+    "fifa_ranking": 18,
+    "power_rating": 49.3
+  },
+  {
+    "team": "Morocco",
+    "fifa_ranking": 19,
+    "power_rating": 48.8
+  },
+  {
+    "team": "Qatar",
+    "fifa_ranking": 20,
+    "power_rating": 48.3
+  },
+  {
+    "team": "Senegal",
+    "fifa_ranking": 21,
+    "power_rating": 47.8
+  },
+  {
+    "team": "Sweden",
+    "fifa_ranking": 22,
+    "power_rating": 47.3
+  },
+  {
+    "team": "Iraq",
+    "fifa_ranking": 23,
+    "power_rating": 46.9
+  },
+  {
+    "team": "Brazil",
+    "fifa_ranking": 24,
+    "power_rating": 46.5
+  },
+  {
+    "team": "Spain",
+    "fifa_ranking": 25,
+    "power_rating": 46.1
+  },
+  {
+    "team": "Panama",
+    "fifa_ranking": 26,
+    "power_rating": 45.7
+  },
+  {
+    "team": "England",
+    "fifa_ranking": 27,
+    "power_rating": 45.3
+  },
+  {
+    "team": "Serbia",
+    "fifa_ranking": 28,
+    "power_rating": 44.9
+  },
+  {
+    "team": "Japan",
+    "fifa_ranking": 29,
+    "power_rating": 44.6
+  },
+  {
+    "team": "Ukraine",
+    "fifa_ranking": 30,
+    "power_rating": 44.2
+  },
+  {
+    "team": "United Arab Emirates",
+    "fifa_ranking": 31,
+    "power_rating": 43.9
+  },
+  {
+    "team": "Chile",
+    "fifa_ranking": 32,
+    "power_rating": 43.6
+  },
+  {
+    "team": "South Korea",
+    "fifa_ranking": 33,
+    "power_rating": 43.3
+  },
+  {
+    "team": "United States",
+    "fifa_ranking": 34,
+    "power_rating": 43.0
+  },
+  {
+    "team": "Algeria",
+    "fifa_ranking": 35,
+    "power_rating": 42.7
+  },
+  {
+    "team": "Colombia",
+    "fifa_ranking": 36,
+    "power_rating": 42.4
+  },
+  {
+    "team": "New Zealand",
+    "fifa_ranking": 37,
+    "power_rating": 42.1
+  },
+  {
+    "team": "Croatia",
+    "fifa_ranking": 38,
+    "power_rating": 41.9
+  },
+  {
+    "team": "Portugal",
+    "fifa_ranking": 39,
+    "power_rating": 41.6
+  },
+  {
+    "team": "Argentina",
+    "fifa_ranking": 40,
+    "power_rating": 41.4
+  },
+  {
+    "team": "Germany",
+    "fifa_ranking": 41,
+    "power_rating": 41.1
+  },
+  {
+    "team": "Belgium",
+    "fifa_ranking": 42,
+    "power_rating": 40.9
+  },
+  {
+    "team": "Netherlands",
+    "fifa_ranking": 43,
+    "power_rating": 40.6
+  },
+  {
+    "team": "Nigeria",
+    "fifa_ranking": 44,
+    "power_rating": 40.4
+  },
+  {
+    "team": "Australia",
+    "fifa_ranking": 45,
+    "power_rating": 40.2
+  },
+  {
+    "team": "Denmark",
+    "fifa_ranking": 46,
+    "power_rating": 40.0
+  },
+  {
+    "team": "Austria",
+    "fifa_ranking": 47,
+    "power_rating": 40.0
+  },
+  {
+    "team": "France",
+    "fifa_ranking": 48,
+    "power_rating": 40.0
+  },
+  {
+    "team": "Costa Rica",
+    "fifa_ranking": 49,
+    "power_rating": 40.0
+  },
+  {
+    "team": "Saudi Arabia",
+    "fifa_ranking": 50,
+    "power_rating": 40.0
+  }
+]

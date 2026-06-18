@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy import (
     Column, Integer, String, Float, DateTime, Boolean, JSON,
     ForeignKey, UniqueConstraint, CheckConstraint, Index,
+    create_engine,
     func, and_, or_, desc, asc, Table, Text, Enum, event
 )
 from sqlalchemy.orm import relationship, declarative_base, Session
@@ -221,7 +222,6 @@ class Bookmaker(Base):
 
 class Sport(Base):
     __tablename__ = "sport"
-
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String(64), nullable=False)
     code: Mapped[str] = mapped_column(String(16), unique=True, nullable=False, index=True)
@@ -252,7 +252,7 @@ class Competition(Base):
     start_date: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
     end_date: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
     status: Mapped[str] = mapped_column(String(16), default=CompetitionStatus.UPCOMING.value)
-    external_id: Mapped[Optional[str]] = mapped_column(String(128), index=True)
+    external_id: Mapped[Optional[str]] = mapped_column(String(128), index=True, unique=True)
     market_efficiency_rating: Mapped[Optional[float]] = mapped_column(Float)
 
     __table_args__ = (
@@ -290,8 +290,8 @@ class Event(Base):
     round: Mapped[Optional[str]] = mapped_column(String(64))
     external_id: Mapped[Optional[str]] = mapped_column(String(128), index=True)
     weather_conditions: Mapped[Optional[str]] = mapped_column(String(128))
-    home_team_id: Mapped[Optional[int]] = mapped_column(ForeignKey("participant.id", ondelete="SET NULL"), nullable=True)
-    away_team_id: Mapped[Optional[int]] = mapped_column(ForeignKey("participant.id", ondelete="SET NULL"), nullable=True)
+    home_team_id: Mapped[Optional[int]] = mapped_column(ForeignKey("participant.id", use_alter=True, ondelete="SET NULL"), nullable=True)
+    away_team_id: Mapped[Optional[int]] = mapped_column(ForeignKey("participant.id", use_alter=True, ondelete="SET NULL"), nullable=True)
     referee: Mapped[Optional[str]] = mapped_column(String(64))
 
     __table_args__ = (
@@ -321,7 +321,7 @@ class Participant(Base):
     __tablename__ = "participant"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    event_id: Mapped[Optional[int]] = mapped_column(ForeignKey("event.id", ondelete="CASCADE"), nullable=True, index=True)
+    event_id: Mapped[Optional[int]] = mapped_column(ForeignKey("event.id", use_alter=True, ondelete="CASCADE"), nullable=True, index=True)
     competition_id: Mapped[Optional[int]] = mapped_column(ForeignKey("competition.id", ondelete="CASCADE"), nullable=True, index=True)
     participant_type: Mapped[str] = mapped_column(String(16), default=ParticipantType.TEAM.value)
     name: Mapped[str] = mapped_column(String(128), nullable=False)
@@ -366,7 +366,7 @@ class Market(Base):
     __tablename__ = "market"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    event_id: Mapped[Optional[int]] = mapped_column(ForeignKey("event.id", ondelete="CASCADE"), nullable=True, index=True)
+    event_id: Mapped[Optional[int]] = mapped_column(ForeignKey("event.id", use_alter=True, ondelete="CASCADE"), nullable=True, index=True)
     competition_id: Mapped[Optional[int]] = mapped_column(ForeignKey("competition.id", ondelete="CASCADE"), nullable=True, index=True)
     market_type: Mapped[str] = mapped_column(String(32), nullable=False)
     market_name: Mapped[Optional[str]] = mapped_column(String(128))
@@ -444,7 +444,7 @@ class Result(Base):
     __tablename__ = "result"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    event_id: Mapped[int] = mapped_column(ForeignKey("event.id", ondelete="CASCADE"), nullable=False, index=True)
+    event_id: Mapped[int] = mapped_column(ForeignKey("event.id", use_alter=True, ondelete="CASCADE"), nullable=False, index=True)
     winner_participant_id: Mapped[Optional[int]] = mapped_column(ForeignKey("participant.id", ondelete="RESTRICT"), nullable=True)
     result_type: Mapped[str] = mapped_column(String(32), default="FINAL")
     margin: Mapped[Optional[float]] = mapped_column(Float)
@@ -554,7 +554,7 @@ class LineMovement(Base):
     __tablename__ = "line_movement"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    event_id: Mapped[int] = mapped_column(ForeignKey("event.id", ondelete="CASCADE"), nullable=False)
+    event_id: Mapped[int] = mapped_column(ForeignKey("event.id", use_alter=True, ondelete="CASCADE"), nullable=False)
     bookmaker_id: Mapped[int] = mapped_column(ForeignKey("bookmaker.id", ondelete="CASCADE"), nullable=False)
     timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc))
     market_type: Mapped[str] = mapped_column(String(32), nullable=False)
@@ -590,7 +590,7 @@ class OddsSnapshot(Base):
     __tablename__ = "odds_snapshot"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    event_id: Mapped[int] = mapped_column(ForeignKey("event.id", ondelete="CASCADE"), nullable=False, index=True)
+    event_id: Mapped[int] = mapped_column(ForeignKey("event.id", use_alter=True, ondelete="CASCADE"), nullable=False, index=True)
     timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc))
     source: Mapped[Optional[str]] = mapped_column(String(64))         # bookmaker or provider name
     market_type: Mapped[Optional[str]] = mapped_column(String(32))    # WIN / SPREAD / TOTAL / …
@@ -701,7 +701,7 @@ class LiveSnapshot(Base):
     __tablename__ = "live_snapshot"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    event_id: Mapped[int] = mapped_column(ForeignKey("event.id", ondelete="CASCADE"), nullable=False, index=True)
+    event_id: Mapped[int] = mapped_column(ForeignKey("event.id", use_alter=True, ondelete="CASCADE"), nullable=False, index=True)
     timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.datetime.now(datetime.timezone.utc))
     state: Mapped[str] = mapped_column(String(16), nullable=False)    # pre / live / finished …
     home_score: Mapped[float] = mapped_column(Float, default=0.0)
@@ -739,19 +739,10 @@ def init_db(database_url: str = "sqlite:///sports.db", *, echo: bool = False) ->
     engine = create_engine(database_url, echo=echo)
     Base.metadata.create_all(engine)
 
-    __tablename__ = 'sgm_combination'
-    id = Column(Integer, primary_key=True)
-    event_id = Column(String, ForeignKey('event.external_id'), nullable=False)
-    combination_name = Column(String, nullable=False)
-    legs = Column(JSON, nullable=False)
-    combined_odds = Column(Float, nullable=False)
-    fair_odds = Column(Float, nullable=True)
-    scraped_at = Column(DateTime, server_default=func.now())
-
 class SGMCombination(Base):
     __tablename__ = "sgm_combination"
     id = Column(Integer, primary_key=True)
-    event_id = Column(String, ForeignKey("event.external_id"), nullable=False)
+    event_id = Column(Integer, ForeignKey("event.id", use_alter=True), nullable=False)
     combination_name = Column(String, nullable=False)
     legs = Column(JSON, nullable=False)
     combined_odds = Column(Float, nullable=False)
@@ -759,5 +750,12 @@ class SGMCombination(Base):
     scraped_at = Column(DateTime, server_default=func.now())
 
 
-from sqlalchemy import create_engine
+def get_session():
+    """Return a new SQLAlchemy session, respecting SPORTS_DATABASE_URL env var."""
+    import os
+    from sqlalchemy.orm import sessionmaker
 
+    database_url = os.environ.get("SPORTS_DATABASE_URL", "sqlite:///sports.db")
+    engine = create_engine(database_url, echo=False)
+    Session = sessionmaker(bind=engine)
+    return Session()

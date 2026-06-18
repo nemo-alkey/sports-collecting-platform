@@ -1,0 +1,5 @@
+event_id,sport,name,start_time,status
+nrl_1001,NRL,Storm @ Broncos,2026-06-13 07:30 NZST,scheduled
+nrl_1002,NRL,Panthers @ Roosters,2026-06-13 05:00 NZST,scheduled
+nrl_wt_vs_gct,NRL,Wests Tigers vs Gold Coast Titans,2026-06-15 07:00 NZST,scheduled
+mlb_1401,MLB,Minnesota Twins vs St. Louis Cardinals,2026-06-14 06:05 NZST,scheduled

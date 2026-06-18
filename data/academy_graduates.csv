@@ -1,0 +1,298 @@
+club,player,month,quarter,appearances
+Man City,P001,2,Q2,11
+Man City,P002,9,Q1,91
+Man City,P003,4,Q3,67
+Man City,P004,10,Q1,45
+Man City,P005,8,Q4,41
+Man City,P006,10,Q1,0
+Man City,P007,2,Q2,3
+Man City,P008,2,Q2,17
+Man City,P009,11,Q1,11
+Man City,P010,10,Q1,49
+Man City,P011,12,Q2,21
+Man City,P012,2,Q2,38
+Man City,P013,2,Q2,24
+Man City,P014,5,Q3,10
+Man City,P015,3,Q3,62
+Man City,P016,12,Q2,37
+Man City,P017,5,Q3,0
+Man City,P018,12,Q2,13
+Man City,P019,10,Q1,66
+Man City,P020,9,Q1,3
+Man City,P021,10,Q1,62
+Man City,P022,10,Q1,55
+Man City,P023,8,Q4,21
+Man City,P024,1,Q2,25
+Man City,P025,3,Q3,51
+Man City,P026,12,Q2,22
+Man City,P027,11,Q1,29
+Man City,P028,9,Q1,56
+Chelsea,P029,2,Q2,29
+Chelsea,P030,11,Q1,79
+Chelsea,P031,9,Q1,15
+Chelsea,P032,5,Q3,23
+Chelsea,P033,11,Q1,19
+Chelsea,P034,10,Q1,53
+Chelsea,P035,1,Q2,1
+Chelsea,P036,11,Q1,97
+Chelsea,P037,6,Q4,76
+Chelsea,P038,5,Q3,35
+Chelsea,P039,10,Q1,49
+Chelsea,P040,9,Q1,1
+Chelsea,P041,5,Q3,11
+Chelsea,P042,2,Q2,17
+Chelsea,P043,12,Q2,46
+Chelsea,P044,9,Q1,76
+Chelsea,P045,3,Q3,102
+Chelsea,P046,12,Q2,19
+Chelsea,P047,2,Q2,31
+Chelsea,P048,9,Q1,41
+Chelsea,P049,9,Q1,2
+Chelsea,P050,9,Q1,28
+Chelsea,P051,4,Q3,8
+Chelsea,P052,10,Q1,23
+Chelsea,P053,5,Q3,33
+Chelsea,P054,11,Q1,0
+Chelsea,P055,11,Q1,44
+Chelsea,P056,9,Q1,23
+Chelsea,P057,11,Q1,62
+Chelsea,P058,9,Q1,16
+Chelsea,P059,3,Q3,82
+Chelsea,P060,10,Q1,15
+Arsenal,P061,3,Q3,22
+Arsenal,P062,4,Q3,14
+Arsenal,P063,2,Q2,14
+Arsenal,P064,2,Q2,1
+Arsenal,P065,9,Q1,0
+Arsenal,P066,10,Q1,17
+Arsenal,P067,2,Q2,20
+Arsenal,P068,9,Q1,5
+Arsenal,P069,9,Q1,29
+Arsenal,P070,11,Q1,37
+Arsenal,P071,9,Q1,6
+Arsenal,P072,3,Q3,1
+Arsenal,P073,1,Q2,18
+Arsenal,P074,11,Q1,37
+Arsenal,P075,1,Q2,4
+Arsenal,P076,9,Q1,64
+Arsenal,P077,3,Q3,5
+Arsenal,P078,3,Q3,14
+Arsenal,P079,9,Q1,14
+Arsenal,P080,3,Q3,12
+Arsenal,P081,5,Q3,18
+Arsenal,P082,9,Q1,11
+Arsenal,P083,11,Q1,47
+Arsenal,P084,5,Q3,50
+Arsenal,P085,4,Q3,7
+Man Utd,P086,2,Q2,63
+Man Utd,P087,11,Q1,23
+Man Utd,P088,11,Q1,0
+Man Utd,P089,3,Q3,13
+Man Utd,P090,11,Q1,23
+Man Utd,P091,2,Q2,29
+Man Utd,P092,5,Q3,24
+Man Utd,P093,10,Q1,10
+Man Utd,P094,5,Q3,33
+Man Utd,P095,3,Q3,3
+Man Utd,P096,5,Q3,3
+Man Utd,P097,11,Q1,1
+Man Utd,P098,9,Q1,31
+Man Utd,P099,2,Q2,21
+Man Utd,P100,5,Q3,26
+Man Utd,P101,2,Q2,10
+Man Utd,P102,10,Q1,1
+Man Utd,P103,10,Q1,16
+Man Utd,P104,1,Q2,1
+Man Utd,P105,4,Q3,0
+Man Utd,P106,2,Q2,2
+Man Utd,P107,9,Q1,82
+Man Utd,P108,10,Q1,28
+Man Utd,P109,1,Q2,77
+Man Utd,P110,11,Q1,18
+Man Utd,P111,11,Q1,14
+Man Utd,P112,9,Q1,77
+Man Utd,P113,10,Q1,1
+Man Utd,P114,12,Q2,17
+Man Utd,P115,1,Q2,9
+Liverpool,P116,9,Q1,10
+Liverpool,P117,9,Q1,23
+Liverpool,P118,9,Q1,38
+Liverpool,P119,2,Q2,5
+Liverpool,P120,2,Q2,3
+Liverpool,P121,3,Q3,22
+Liverpool,P122,11,Q1,10
+Liverpool,P123,10,Q1,16
+Liverpool,P124,10,Q1,32
+Liverpool,P125,3,Q3,6
+Liverpool,P126,1,Q2,32
+Liverpool,P127,7,Q4,65
+Liverpool,P128,3,Q3,7
+Liverpool,P129,1,Q2,9
+Liverpool,P130,10,Q1,4
+Liverpool,P131,11,Q1,54
+Liverpool,P132,9,Q1,60
+Liverpool,P133,6,Q4,30
+Liverpool,P134,12,Q2,11
+Liverpool,P135,11,Q1,114
+Tottenham,P136,9,Q1,34
+Tottenham,P137,3,Q3,78
+Tottenham,P138,10,Q1,90
+Tottenham,P139,4,Q3,24
+Tottenham,P140,5,Q3,12
+Tottenham,P141,4,Q3,14
+Tottenham,P142,11,Q1,50
+Tottenham,P143,11,Q1,6
+Tottenham,P144,11,Q1,19
+Tottenham,P145,1,Q2,90
+Tottenham,P146,1,Q2,30
+Tottenham,P147,2,Q2,10
+Tottenham,P148,3,Q3,37
+Tottenham,P149,2,Q2,202
+Tottenham,P150,1,Q2,22
+Tottenham,P151,12,Q2,26
+Tottenham,P152,10,Q1,14
+Tottenham,P153,9,Q1,50
+Southampton,P154,11,Q1,21
+Southampton,P155,2,Q2,4
+Southampton,P156,10,Q1,11
+Southampton,P157,12,Q2,26
+Southampton,P158,4,Q3,5
+Southampton,P159,5,Q3,10
+Southampton,P160,5,Q3,13
+Southampton,P161,7,Q4,41
+Southampton,P162,1,Q2,56
+Southampton,P163,7,Q4,13
+Southampton,P164,9,Q1,21
+Southampton,P165,3,Q3,11
+Southampton,P166,3,Q3,5
+Southampton,P167,2,Q2,21
+Southampton,P168,12,Q2,30
+Southampton,P169,1,Q2,55
+Southampton,P170,2,Q2,13
+Southampton,P171,4,Q3,22
+Southampton,P172,3,Q3,3
+Southampton,P173,11,Q1,2
+Southampton,P174,5,Q3,28
+Southampton,P175,11,Q1,19
+Brighton,P176,8,Q4,21
+Brighton,P177,10,Q1,74
+Brighton,P178,6,Q4,45
+Brighton,P179,2,Q2,49
+Brighton,P180,5,Q3,9
+Brighton,P181,11,Q1,11
+Brighton,P182,6,Q4,71
+Brighton,P183,12,Q2,32
+Brighton,P184,9,Q1,6
+Brighton,P185,8,Q4,35
+Brighton,P186,10,Q1,15
+Brighton,P187,3,Q3,17
+Brighton,P188,3,Q3,16
+Brighton,P189,10,Q1,9
+Brighton,P190,11,Q1,29
+West Ham,P191,4,Q3,12
+West Ham,P192,3,Q3,24
+West Ham,P193,2,Q2,9
+West Ham,P194,10,Q1,15
+West Ham,P195,1,Q2,23
+West Ham,P196,10,Q1,2
+West Ham,P197,11,Q1,91
+West Ham,P198,9,Q1,7
+West Ham,P199,9,Q1,76
+West Ham,P200,12,Q2,5
+West Ham,P201,5,Q3,24
+West Ham,P202,5,Q3,4
+West Ham,P203,7,Q4,53
+West Ham,P204,10,Q1,12
+West Ham,P205,1,Q2,42
+West Ham,P206,11,Q1,57
+Crystal Palace,P207,5,Q3,11
+Crystal Palace,P208,4,Q3,46
+Crystal Palace,P209,9,Q1,29
+Crystal Palace,P210,2,Q2,24
+Crystal Palace,P211,4,Q3,23
+Crystal Palace,P212,1,Q2,121
+Crystal Palace,P213,3,Q3,12
+Crystal Palace,P214,4,Q3,85
+Crystal Palace,P215,4,Q3,27
+Crystal Palace,P216,3,Q3,36
+Crystal Palace,P217,2,Q2,25
+Crystal Palace,P218,12,Q2,22
+Crystal Palace,P219,2,Q2,0
+Crystal Palace,P220,7,Q4,23
+Everton,P221,8,Q4,32
+Everton,P222,10,Q1,27
+Everton,P223,5,Q3,20
+Everton,P224,9,Q1,30
+Everton,P225,3,Q3,0
+Everton,P226,10,Q1,6
+Everton,P227,5,Q3,21
+Everton,P228,12,Q2,15
+Everton,P229,4,Q3,26
+Everton,P230,11,Q1,38
+Everton,P231,11,Q1,22
+Everton,P232,5,Q3,118
+Leeds,P233,10,Q1,21
+Leeds,P234,8,Q4,11
+Leeds,P235,9,Q1,134
+Leeds,P236,3,Q3,42
+Leeds,P237,7,Q4,29
+Leeds,P238,1,Q2,18
+Leeds,P239,4,Q3,16
+Leeds,P240,9,Q1,7
+Leeds,P241,5,Q3,44
+Leeds,P242,12,Q2,20
+Leicester,P243,6,Q4,13
+Leicester,P244,11,Q1,28
+Leicester,P245,9,Q1,28
+Leicester,P246,12,Q2,116
+Leicester,P247,12,Q2,4
+Leicester,P248,11,Q1,60
+Leicester,P249,5,Q3,46
+Leicester,P250,3,Q3,4
+Wolves,P251,3,Q3,18
+Wolves,P252,3,Q3,35
+Wolves,P253,3,Q3,34
+Wolves,P254,10,Q1,73
+Wolves,P255,1,Q2,10
+Wolves,P256,9,Q1,23
+Wolves,P257,10,Q1,5
+Fulham,P258,6,Q4,21
+Fulham,P259,8,Q4,2
+Fulham,P260,12,Q2,50
+Fulham,P261,5,Q3,11
+Fulham,P262,1,Q2,5
+Fulham,P263,4,Q3,60
+Brentford,P264,2,Q2,16
+Brentford,P265,7,Q4,55
+Brentford,P266,4,Q3,7
+Brentford,P267,8,Q4,5
+Brentford,P268,10,Q1,58
+Aston Villa,P269,12,Q2,7
+Aston Villa,P270,5,Q3,29
+Aston Villa,P271,11,Q1,27
+Aston Villa,P272,2,Q2,63
+Aston Villa,P273,4,Q3,40
+Aston Villa,P274,2,Q2,42
+Aston Villa,P275,11,Q1,34
+Aston Villa,P276,2,Q2,5
+Aston Villa,P277,11,Q1,68
+Aston Villa,P278,7,Q4,106
+Aston Villa,P279,11,Q1,46
+Newcastle,P280,5,Q3,40
+Newcastle,P281,7,Q4,22
+Newcastle,P282,5,Q3,55
+Newcastle,P283,9,Q1,47
+Newcastle,P284,9,Q1,13
+Newcastle,P285,11,Q1,1
+Newcastle,P286,12,Q2,33
+Newcastle,P287,11,Q1,2
+Newcastle,P288,11,Q1,51
+Burnley,P289,2,Q2,50
+Burnley,P290,5,Q3,1
+Burnley,P291,10,Q1,22
+Burnley,P292,10,Q1,48
+Bournemouth,P293,10,Q1,19
+Bournemouth,P294,1,Q2,4
+Bournemouth,P295,6,Q4,3
+Bournemouth,P296,2,Q2,5
+Bournemouth,P297,5,Q3,0

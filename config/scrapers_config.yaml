@@ -163,3 +163,7 @@ odds_scraping:
     - name: caesars
       type: SQUARE
       voiding_risk: low
+
+selenium:
+  binary: "/usr/bin/chromium-browser"
+  driver: "/usr/bin/chromedriver"
